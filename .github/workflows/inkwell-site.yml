@@ -23,6 +23,26 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: The latest firmware, for installing from the browser
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Served from the site itself: the browser installer cannot fetch
+          # release assets, which GitHub serves without CORS headers.
+          mkdir -p inkwell-site/firmware
+          tag=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern inkwell-sticky-full.bin --dir inkwell-site/firmware --clobber
+          cat > inkwell-site/firmware/manifest.json <<EOF
+          {
+            "name": "Inkwell",
+            "version": "${tag#v}",
+            "new_install_prompt_erase": false,
+            "builds": [
+              { "chipFamily": "ESP32-S3", "parts": [{ "path": "inkwell-sticky-full.bin", "offset": 0 }] }
+            ]
+          }
+          EOF
+          ls -la inkwell-site/firmware
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

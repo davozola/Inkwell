@@ -61,6 +61,8 @@
     .strip img { height:240px; }
   }
 </style>
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<style>.install-h{font-size:18px;margin:28px 0 8px}esp-web-install-button{display:block;margin:14px 0}</style>
 </head>
 <body>
 <div class="wrap">
@@ -114,16 +116,24 @@
 
 <section id="install"><div class="wrap">
   <h2>Install</h2>
-  <p class="sub">You need the reTerminal Sticky, a USB-C cable and a computer with Python.</p>
+  <p class="sub">You need the reTerminal Sticky and a USB-C cable. Your SD card is not touched: settings, books and games stay as they were.</p>
+  <h3 class="install-h">From your browser</h3>
+  <p>In Chrome or Edge on a computer: connect the Sticky by USB, press the button, pick the Sticky's port and wait about a minute.</p>
+  <esp-web-install-button manifest="firmware/manifest.json">
+    <button slot="activate" class="btn solid">Install Inkwell</button>
+    <span slot="unsupported" class="note">Your browser can't talk to USB devices. Open this page in Chrome or Edge on a computer, or use the terminal below.</span>
+    <span slot="not-allowed" class="note">Installing from the browser needs a secure page (https).</span>
+  </esp-web-install-button>
+  <p class="note">If the Sticky doesn't show up in the list, hold its boot button while you plug it in and try again.</p>
+  <h3 class="install-h">From the terminal</h3>
   <ol class="steps">
     <li>Download <code>inkwell-sticky-full.bin</code> from the <a href="https://github.com/davozola/Inkwell/releases/latest">latest release</a>.</li>
     <li>Connect the Sticky by USB and flash it:</li>
   </ol>
 <pre>pip install esptool
-esptool.py --chip esp32s3 --port /dev/cu.usbmodem1101 --baud 921600 \
-  write_flash 0x0 inkwell-sticky-full.bin</pre>
-  <p>The port name depends on your computer: <code>/dev/ttyACM0</code> on Linux, <code>COM5</code> on Windows. Your SD card is not touched.</p>
-  <p class="note">On the Sticky, Inkwell uses one large app slot, so new versions are flashed over USB the same way. Inkwell sends no telemetry to anyone.</p>
+esptool.py --chip esp32s3 --baud 921600 write_flash 0x0 inkwell-sticky-full.bin</pre>
+  <p>If esptool can't find the Sticky, add its port: <code>--port /dev/cu.usbmodem1101</code> on a Mac, <code>/dev/ttyACM0</code> on Linux, <code>COM5</code> on Windows.</p>
+  <p class="note">New versions are installed the same way. Inkwell sends no telemetry to anyone.</p>
 </div></section>
 
 <section id="credits"><div class="wrap">

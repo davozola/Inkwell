@@ -72,7 +72,11 @@ en catalán, castellano o inglés. La lista completa está en
 
 ## Instalar
 
-Necesitas la Sticky, un cable USB-C y [esptool](https://github.com/espressif/esptool).
+**Lo más fácil:** abre la [página de instalación](https://davozola.github.io/Inkwell/#install)
+en Chrome o Edge en un ordenador, conecta la Sticky por USB y pulsa
+**Install Inkwell**. No hay que instalar nada en el ordenador.
+
+**Desde el terminal:** necesitas la Sticky, un cable USB-C y [esptool](https://github.com/espressif/esptool).
 Descarga `inkwell-sticky-full.bin` de la
 [última versión](https://github.com/davozola/Inkwell/releases/latest) y ejecuta:
 

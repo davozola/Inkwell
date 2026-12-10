@@ -104,7 +104,11 @@ big pictures and simple controls. The full list is in [docs/inkwell/apps.md](doc
 
 ## Install
 
-You need the Sticky, a USB-C cable and [esptool](https://github.com/espressif/esptool).
+**The easy way:** open the [install page](https://davozola.github.io/Inkwell/#install)
+in Chrome or Edge on a computer, connect the Sticky by USB and press
+**Install Inkwell**. Nothing to install on your computer.
+
+**From the terminal:** you need the Sticky, a USB-C cable and [esptool](https://github.com/espressif/esptool).
 Download `inkwell-sticky-full.bin` from the
 [latest release](https://github.com/davozola/Inkwell/releases/latest) and run:
 

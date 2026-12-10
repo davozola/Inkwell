@@ -17,6 +17,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   sticky:
@@ -72,6 +73,8 @@ jobs:
           fi
           gh release create "$TAG" out/inkwell-sticky-full.bin --target "$GITHUB_SHA" \
             --title "Inkwell $TAG" --notes-file "$NOTES" --latest
+          # The site serves the newest image to its browser installer.
+          gh workflow run inkwell-site.yml --repo "$GITHUB_REPOSITORY" --ref main
 
       - uses: actions/upload-artifact@v4
         if: ${{ !startsWith(github.ref, 'refs/tags/') && inputs.tag == '' }}
