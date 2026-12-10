@@ -5,6 +5,7 @@
 
 <p align="center">
   <strong>Un compañero de escritorio en tinta electrónica.</strong><br>
+  Firmware libre para la reTerminal Sticky de <a href="https://www.seeedstudio.com/">Seeed</a>.<br><br>
   Reloj, tiempo, tu música, noticias y ochenta juegos y herramientas,<br>
   en una pantalla que descansa en su soporte y aguanta días.
 </p>
@@ -22,7 +23,7 @@
 </p>
 
 Inkwell es un firmware libre para la **Seeed reTerminal Sticky**, la pantalla
-de papel electrónico de 7,5" con táctil, Wi-Fi y Bluetooth. Conserva el magnífico lector de libros
+de papel electrónico de 3,97" con táctil, Wi-Fi y Bluetooth. Conserva el magnífico lector de libros
 [CrossPoint](https://github.com/crosspoint-reader/crosspoint-reader) y los
 juegos de [CrossPlay](https://github.com/ma-r-s/crossplay), y añade lo que
 mejor se le da a una pantalla que se queda quieta: un reloj de sobremesa con

@@ -5,6 +5,7 @@
 
 <p align="center">
   <strong>A desk companion for e-ink.</strong><br>
+  Open-source firmware for the <a href="https://www.seeedstudio.com/">Seeed</a> reTerminal Sticky.<br><br>
   A clock, the weather, your music, the news and eighty games and tools,<br>
   on a screen that sits quietly on its stand and lasts for days.
 </p>
@@ -21,7 +22,7 @@
   <img src="docs/inkwell/hero.png" alt="Inkwell screens: two clock faces, Mysteries, Music Theory and a dot-matrix clock" width="100%">
 </p>
 
-Inkwell is open-source firmware for the **Seeed reTerminal Sticky**, the 7.5"
+Inkwell is open-source firmware for the **Seeed reTerminal Sticky**, the 3.97"
 e-paper panel with touch, Wi-Fi and Bluetooth. It keeps the excellent [CrossPoint](https://github.com/crosspoint-reader/crosspoint-reader)
 e-book reader and the games of [CrossPlay](https://github.com/ma-r-s/crossplay),
 and adds the things a screen that holds still is good at: a desk clock with
