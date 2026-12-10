@@ -96,7 +96,7 @@ Over fifty, from CrossPlay and new ones: Chess, Go, Hive, Tak, Mancala,
 Reversi, Sudoku, Kakuro, Slitherlink, Shikaku, Akari, Hashi, Picross, Murdle,
 Wordle, Connections, Solitaire, Hearts, Lichess tactics, six detective cases,
 and **KIDS**, ten games for small children in English, Spanish or Catalan, with
-big pictures and simple controls. The full list, in Spanish, is in [docs/inkwell/apps-es.md](docs/inkwell/apps-es.md).
+big pictures and simple controls. The full list is in [docs/inkwell/apps.md](docs/inkwell/apps.md).
 
 <p align="center">
   <img src="docs/inkwell/games.png" alt="A selection of Inkwell's games" width="100%">

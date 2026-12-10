@@ -62,8 +62,9 @@ al castellano o al inglés) y Dita (una frase hecha en catalán al día).
 
 **Juegos:** más de cincuenta, de CrossPlay y nuevos: ajedrez, go, Hive, Tak,
 Mancala, sudoku, kakuro, puzles japoneses, Murdle, Wordle, problemas de
-Lichess, seis casos de detectives y **diez juegos en catalán para niños
-pequeños**.
+Lichess, seis casos de detectives y **KIDS**, diez juegos para niños pequeños
+en catalán, castellano o inglés. La lista completa está en
+[docs/inkwell/apps-es.md](docs/inkwell/apps-es.md).
 
 <p align="center">
   <img src="docs/inkwell/games.png" alt="Una selección de juegos de Inkwell" width="100%">
