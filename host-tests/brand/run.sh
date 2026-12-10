@@ -231,7 +231,7 @@ ALLOWED_EXACT = {
     ("src/network/CrossPointWebServer.cpp", '"crosspoint"'):
         "the hostname fallback inside the discovery reply on the next line",
     ("scripts/gen_ot_shaper_machines.py",
-     'values = [int(v, 16) for v in re.findall(r"0x[0-9A-F]{8}", props)]'):
+     'hashlib.sha256(f"CrossPoint/OtSyllableMachines/v1/{name}/{state}".encode("ascii")).digest(), state))'):
         "a hash seed for generated shaper tables; changing it changes the tables",
     ("src/util/FirmwareIdentity.h", '"crosspoint"'):
         "the firmware FAMILY plugin catalogs match against; a protocol value, not a label",
