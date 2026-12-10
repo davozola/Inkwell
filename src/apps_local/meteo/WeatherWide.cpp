@@ -354,7 +354,7 @@ void editorial(const Page& p, const meteoui::ForecastModel& m, const Dress& t) {
 
   // The figure, with air under it before the rule.
   const int figureBase = 262;
-  char temp[8];
+  char temp[12];
   std::snprintf(temp, sizeof(temp), "%d", wx::displayTemp(f.current.temp, fahr));
   const int figureEnd = type(p, t.huge, margin - 8, figureBase, temp);
   ring(p, figureEnd + 26, figureBase - t.huge.capTop + 22, 20, 7);
@@ -417,7 +417,7 @@ void editorial(const Page& p, const meteoui::ForecastModel& m, const Dress& t) {
       if (i > 0) bar(p, x - 7, 312, 1, 108);
       type(p, i == 0 ? t.labelBold : t.label, x + 2, 326,
            i == 0 ? lang::pick("TODAY", "HOY") : weekdayShort(wx::weekday(d.year, d.month, d.day)));
-      char figure[8];
+      char figure[12];
       std::snprintf(figure, sizeof(figure), "%d", wx::displayTemp(d.max, fahr));
       const int after = type(p, t.figure, x + 2, 368, figure);
       std::snprintf(figure, sizeof(figure), "%d", wx::displayTemp(d.min, fahr));
@@ -435,7 +435,7 @@ void editorial(const Page& p, const meteoui::ForecastModel& m, const Dress& t) {
         const int xs[3] = {x + 7, x + 3, x + 11};
         const int ys[3] = {398, 407, 407};
         p.r.fillPolygon(xs, ys, 3, p.ink);
-        char rain[8];
+        char rain[13];
         std::snprintf(rain, sizeof(rain), "%d%%", d.precip % 1000);
         type(p, t.label, x + 20, 416, rain);
       }
@@ -455,7 +455,7 @@ void editorial(const Page& p, const meteoui::ForecastModel& m, const Dress& t) {
 void gauge(const Page& p, const int x, const int y, const int w, const char* name, const int percent) {
   using namespace meteotype;
   type(p, kMono, x, y + 12, name);
-  char value[12];
+  char value[14];
   std::snprintf(value, sizeof(value), "%d %%", percent % 1000);
   type(p, kMonoBold, x + w, y + 12, value, 1);
   const int cells = w / 10;
@@ -489,7 +489,7 @@ void instruments(const Page& p, const meteoui::ForecastModel& m) {
   bar(p, margin, 40, p.w - margin * 2, 1);
 
   // Now.
-  char temp[8];
+  char temp[12];
   std::snprintf(temp, sizeof(temp), "%d", wx::displayTemp(f.current.temp, fahr));
   const int after = type(p, kMonoHuge, margin - 4, 158, temp);
   type(p, kMonoUnit, after + 8, 158 - kMonoHuge.capTop + kMonoUnit.capTop, fahr ? "°F" : "°C");
@@ -570,7 +570,7 @@ void instruments(const Page& p, const meteoui::ForecastModel& m) {
     for (int g = 0; g <= 4; ++g) {
       const int y = py0 + (py1 - py0) * g / 4;
       for (int x = px0; x < px1; x += 8) bar(p, x, y, 1, 1);
-      char mark[8];
+      char mark[12];
       std::snprintf(mark, sizeof(mark), "%d", top - step * g);
       type(p, kMono, px0 - 10, y + 5, mark, 1);
     }
@@ -595,7 +595,7 @@ void instruments(const Page& p, const meteoui::ForecastModel& m) {
       const int y = static_cast<int>(yOf(i));
       disc(p, x, y, 7);
       disc(p, x, y, 4, false);
-      char hour[8];
+      char hour[12];
       std::snprintf(hour, sizeof(hour), "%02d", f.hours[first + i].hour % 100);
       type(p, kMono, x, py1 + 22, hour, 0);
     }

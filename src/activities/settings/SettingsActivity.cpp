@@ -217,11 +217,7 @@ void SettingsActivity::rebuildSettings() {
   // itself either way.
   // INKWELL: nor can the Sticky, which has one large app slot
   // (partitions_sticky.csv) and is updated over USB.
-#if !FREEINK_DEVICE_STICKY
-  if (!BoardConfig::isPicco()) {
-#else
-  if (false) {
-#endif
+  if (!BoardConfig::isPicco() && !BoardConfig::isSticky()) {
     addAction(SettingsSection::General, StrId::STR_CHECK_UPDATES, SettingAction::CheckForUpdates);
     addAction(SettingsSection::General, StrId::STR_SD_FIRMWARE_UPDATE, SettingAction::SdFirmwareUpdate);
   }

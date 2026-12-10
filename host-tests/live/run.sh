@@ -74,7 +74,8 @@ if len(calls) != 5:
 for c in bad:
     print("FAIL live  main.cpp sleeps with startDeepSleepArmed(%s): 0 on a release build, so Live's alarm is dropped (card #620)" % c.strip())
     fails += 1
-allowed = ("timerMicros", "resleepTimerMicros()", "nextWake")
+# resleepAfterTimer is wakejobs::rearmSeconds(nextWake): Live's number, folded with the other wake jobs.
+allowed = ("timerMicros", "resleepTimerMicros()", "nextWake", "resleepAfterTimer")
 for c in calls:
     if c.strip() in bad:
         continue

@@ -28,7 +28,8 @@ fi
 
 # A pack written by the real writer, from a few articles with links, headings,
 # redirects and one article too big for a block.
-if [ -f "$TOOLS/pack_format.py" ]; then
+# The writer compresses with the zstd tool; without it there is no pack to read.
+if [ -f "$TOOLS/pack_format.py" ] && command -v zstd >/dev/null; then
   ZSTD=../../lib/zstd/src
   [ -f "$BUILD_DIR/zstddeclib.o" ] || "${CC:-cc}" -std=c99 -O2 -w -c "$ZSTD/zstddeclib.c" -o "$BUILD_DIR/zstddeclib.o"
   "${CXX:-c++}" -std=c++17 -Wall -Wextra -Werror -O2 -I$SRC -I$ZSTD \

@@ -270,7 +270,7 @@ void buildMenu(toybox::Screen& screen, const Ink& ink, const MenuModel& model) {
   const int width = device.width - 2 * kSide;
   int y = masthead(screen, ink, "RSS", model.right, fui::NO_ACTION);
 
-  char pageText[24];
+  char pageText[26];
   std::snprintf(pageText, sizeof(pageText), "%d / %d", model.page, model.pages);
   // Adding and removing both happen on the phone, so one word says both.
   const Word words[] = {{"Add or remove", ActionAddFeeds},

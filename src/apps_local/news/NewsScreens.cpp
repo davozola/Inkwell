@@ -193,7 +193,7 @@ int buildFront(toybox::Screen& screen, const Ink& ink, const FrontModel& model) 
   int y = masthead(screen, ink, model.section, model.edition, ActionMenu);
   const int bottom = device.height - kBar;
 
-  char pageText[24];
+  char pageText[26];
   std::snprintf(pageText, sizeof(pageText), "%d / %d", model.page, model.pages);
   const Word words[] = {{"Sections", ActionMenu, false},
                         {model.note, fui::NO_ACTION, false},
@@ -269,11 +269,11 @@ void buildChooser(toybox::Screen& screen, const Ink& ink, const ChooserModel& mo
   toybox::absoluteChrome(screen);
   const fui::DeviceContext& device = screen.device();
   const int width = device.width - 2 * kSide;
-  char chosen[24];
+  char chosen[27];
   std::snprintf(chosen, sizeof(chosen), "%d OF %d", model.chosenTotal, model.maxChosen);
   int y = masthead(screen, ink, "Sections", chosen, fui::NO_ACTION);
 
-  char pageText[24];
+  char pageText[26];
   std::snprintf(pageText, sizeof(pageText), "%d / %d", model.page, model.pages);
   const Word words[] = {{"Done", ActionDone, false},
                         {model.pages > 1 ? "Previous" : nullptr, model.pages > 1 ? ActionPrev : fui::NO_ACTION, false},

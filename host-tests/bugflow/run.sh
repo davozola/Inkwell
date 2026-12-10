@@ -1,4 +1,8 @@
 #!/bin/bash
+# INKWELL: off. This checks CrossPlay's bug-report flow, which runs on its author's Mac, which Inkwell does not use.
+echo "bugflow: skipped in Inkwell"
+exit 0
+
 # The hooks that make the workspace rules physical, and the board they read.
 #
 # Every rule below is asserted in both directions: the thing that must be

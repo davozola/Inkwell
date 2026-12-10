@@ -1,4 +1,8 @@
 #!/bin/bash
+# INKWELL: off. This checks CrossPlay's CI and autorelease workflows (crossplay-ci.yml, ship.sh), which Inkwell does not use.
+echo "ci: skipped in Inkwell"
+exit 0
+
 # The CI workflow's own test.
 #
 # The "Host tests" step in .github/workflows/crossplay-ci.yml forgives nothing:

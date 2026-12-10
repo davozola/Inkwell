@@ -22,12 +22,12 @@
 #include "../Shelf.h"
 #include "../deck/DeckFonts.h"
 #include "../ui/AutoRefresh.h"
+#include "../ui/Lang.h"
 #include "../ui/ToyboxFonts.h"
 #include "../ui/ToyboxSerif.h"
 #include "../ui/ToyboxTokens.h"
 #include "VozAudio.h"
 #include "VozNet.h"
-#include "../ui/Lang.h"
 
 namespace df = deckfonts;
 
@@ -63,9 +63,9 @@ const char* failureText(const int status) {
 
 // The kind of a note as the reader reads it; voz::kindTag is what the card keeps.
 const char* kindLabel(const voz::Kind k) {
-  return k == voz::Kind::Idea ? "IDEA" : (k == voz::Kind::Task ? lang::pick("TASK", "TAREA") : lang::pick("NOTE", "NOTA"));
+  return k == voz::Kind::Idea ? "IDEA"
+                              : (k == voz::Kind::Task ? lang::pick("TASK", "TAREA") : lang::pick("NOTE", "NOTA"));
 }
-
 
 using voz::kNotesDir;
 constexpr char kConfigDir[] = "/.crosspoint/voz";
@@ -315,11 +315,15 @@ void VozActivity::message(const char* headline, const char* detail) {
 
 void VozActivity::beginRecording() {
   if (time(nullptr) < kClockSetAfter) {
-    message(lang::pick("No time", "Sin hora"), lang::pick("THE STICKY HAS NO TIME SET, AND EACH NOTE IS NAMED BY WHEN IT WAS RECORDED.", "LA STICKY NO TIENE LA HORA PUESTA, Y CADA NOTA SE NOMBRA POR CUANDO SE GRABÓ."));
+    message(lang::pick("No time", "Sin hora"),
+            lang::pick("THE STICKY HAS NO TIME SET, AND EACH NOTE IS NAMED BY WHEN IT WAS RECORDED.",
+                       "LA STICKY NO TIENE LA HORA PUESTA, Y CADA NOTA SE NOMBRA POR CUANDO SE GRABÓ."));
     return;
   }
   if (!voz::audio::start()) {
-    message(lang::pick("No microphone", "Sin micrófono"), lang::pick("THIS DEVICE CANNOT RECORD, OR THERE IS NO MEMORY LEFT FOR A MINUTE OF SOUND.", "ESTE DISPOSITIVO NO PUEDE GRABAR, O NO QUEDA MEMORIA PARA UN MINUTO DE SONIDO."));
+    message(lang::pick("No microphone", "Sin micrófono"),
+            lang::pick("THIS DEVICE CANNOT RECORD, OR THERE IS NO MEMORY LEFT FOR A MINUTE OF SOUND.",
+                       "ESTE DISPOSITIVO NO PUEDE GRABAR, O NO QUEDA MEMORIA PARA UN MINUTO DE SONIDO."));
     return;
   }
   shownSecond_ = -1;
@@ -344,7 +348,8 @@ void VozActivity::endRecording() {
   char path[48];
   notePath(stamp, "wav", path, sizeof(path));
   if (!voz::audio::save(path)) {
-    message(lang::pick("Not saved", "No se guardó"), lang::pick("THE RECORDING COULD NOT BE WRITTEN TO THE CARD.", "NO SE PUDO ESCRIBIR LA GRABACIÓN EN LA TARJETA."));
+    message(lang::pick("Not saved", "No se guardó"), lang::pick("THE RECORDING COULD NOT BE WRITTEN TO THE CARD.",
+                                                                "NO SE PUDO ESCRIBIR LA GRABACIÓN EN LA TARJETA."));
     return;
   }
   scan();
@@ -360,8 +365,9 @@ void VozActivity::endRecording() {
   if (voz::audio::lastTake().peak < voz::kHeardPeak) {
     // Sent anyway, a silent take comes back as a note the service made up.
     message(lang::pick("Nothing was heard", "No se oyó nada"),
-            lang::pick("THE RECORDING IS SAVED, BUT IT IS SILENT AND WAS NOT SENT. TEST THE MICROPHONE IN SETTINGS.", "LA GRABACIÓN QUEDA GUARDADA, PERO ESTÁ EN SILENCIO Y NO SE HA ENVIADO. "
-            "PRUEBA EL MICRÓFONO EN AJUSTES."));
+            lang::pick("THE RECORDING IS SAVED, BUT IT IS SILENT AND WAS NOT SENT. TEST THE MICROPHONE IN SETTINGS.",
+                       "LA GRABACIÓN QUEDA GUARDADA, PERO ESTÁ EN SILENCIO Y NO SE HA ENVIADO. "
+                       "PRUEBA EL MICRÓFONO EN AJUSTES."));
     return;
   }
   if (keys_[static_cast<int>(service_)][0] == 0) {
@@ -388,7 +394,9 @@ void VozActivity::send(const int index) {
     if (result.isCancelled) {
       step_ = Step::Idle;
       sending_ = -1;
-      message(lang::pick("No Wi-Fi", "Sin Wi-Fi"), lang::pick("THE NOTE IS SAVED. OPEN IT AND TAP SEND WHEN THERE IS A NETWORK.", "LA NOTA QUEDA GUARDADA. ÁBRELA Y TOCA ENVIAR CUANDO HAYA RED."));
+      message(lang::pick("No Wi-Fi", "Sin Wi-Fi"),
+              lang::pick("THE NOTE IS SAVED. OPEN IT AND TAP SEND WHEN THERE IS A NETWORK.",
+                         "LA NOTA QUEDA GUARDADA. ÁBRELA Y TOCA ENVIAR CUANDO HAYA RED."));
       return;
     }
     step_ = Step::Ready;
@@ -497,7 +505,9 @@ void VozActivity::startPhone() {
   if (!server_ || !server_->begin()) {
     LOG_ERR("VOZ", "the phone page did not start");
     stopPhone();
-    message(lang::pick("Could not open", "No se pudo"), lang::pick("THE DEVICE COULD NOT OPEN ITS PAGE. TRY AGAIN IN A MOMENT.", "EL LECTOR NO PUDO ABRIR SU PÁGINA. PRUEBA OTRA VEZ EN UN MOMENTO."));
+    message(lang::pick("Could not open", "No se pudo"),
+            lang::pick("THE DEVICE COULD NOT OPEN ITS PAGE. TRY AGAIN IN A MOMENT.",
+                       "EL LECTOR NO PUDO ABRIR SU PÁGINA. PRUEBA OTRA VEZ EN UN MOMENTO."));
     return;
   }
   server_->setHave(keys_[0][0] != 0, keys_[1][0] != 0);
@@ -548,7 +558,8 @@ void VozActivity::loopPhone() {
   std::snprintf(keys_[i], sizeof(keys_[i]), "%s", key);
   std::memset(key, 0, sizeof(key));
   saveKey(service);
-  phoneStatus_ = service == voz::Service::Gemini ? lang::pick("GEMINI KEY SAVED", "CLAVE DE GEMINI GUARDADA") : lang::pick("OPENAI KEY SAVED", "CLAVE DE OPENAI GUARDADA");
+  phoneStatus_ = service == voz::Service::Gemini ? lang::pick("GEMINI KEY SAVED", "CLAVE DE GEMINI GUARDADA")
+                                                 : lang::pick("OPENAI KEY SAVED", "CLAVE DE OPENAI GUARDADA");
   cleanNext_ = false;
   requestUpdate();
 }
@@ -579,7 +590,8 @@ void VozActivity::testMic() {
 void VozActivity::loop() {
   if (step_ == Step::Ready) {
     step_ = Step::Running;
-    detail_ = service_ == voz::Service::Gemini ? lang::pick("GEMINI IS WRITING THE NOTE", "GEMINI ESCRIBE LA NOTA") : lang::pick("OPENAI IS WRITING THE NOTE", "OPENAI ESCRIBE LA NOTA");
+    detail_ = service_ == voz::Service::Gemini ? lang::pick("GEMINI IS WRITING THE NOTE", "GEMINI ESCRIBE LA NOTA")
+                                               : lang::pick("OPENAI IS WRITING THE NOTE", "OPENAI ESCRIBE LA NOTA");
     // The page must be on the panel before the request blocks.
     cleanNext_ = false;
     requestUpdateAndWait();
@@ -832,13 +844,15 @@ void VozActivity::drawList() {
   putRight(r, toybox::kTileFontId, kSmall, w - kMargin - kHeadWord, 60, lang::pick("PHONE", "MÓVIL"));
   char line[64];
   const int count = static_cast<int>(entries_.size());
-  std::snprintf(line, sizeof(line), "%d %s · %s", count, count == 1 ? lang::pick("NOTE", "NOTA") : lang::pick("NOTES", "NOTAS"),
+  std::snprintf(line, sizeof(line), "%d %s · %s", count,
+                count == 1 ? lang::pick("NOTE", "NOTA") : lang::pick("NOTES", "NOTAS"),
                 kServiceCaps[static_cast<int>(service_)]);
   put(r, toybox::kTileFontId, kSmall, kMargin, 94, line);
   r.fillRect(kMargin, 104, w - 2 * kMargin, 2, true);
 
   if (entries_.empty()) {
-    putCentre(r, df::kItalicSmallFontId, df::kItalicSmallCut, w / 2, 330, lang::pick("No notes yet", "Ninguna nota todavía"));
+    putCentre(r, df::kItalicSmallFontId, df::kItalicSmallCut, w / 2, 330,
+              lang::pick("No notes yet", "Ninguna nota todavía"));
     putCentre(r, toybox::kTileFontId, kSmall, w / 2, 368, lang::pick("TAP RECORD AND SPEAK", "TOCA GRABAR Y HABLA"));
   }
   const int first = page_ * kRowsPerPage;
@@ -909,7 +923,8 @@ void VozActivity::drawRecording() {
   r.fillRect(kMargin, 427, barW * std::min(second, voz::kMaxSeconds) / voz::kMaxSeconds, 7, true);
   put(r, toybox::kTileFontId, kSmall, kMargin, 462, "0:00");
   putRight(r, toybox::kTileFontId, kSmall, w - kMargin, 462, "1:00");
-  putCentre(r, toybox::kTileFontId, kSmall, w / 2, 520, lang::pick("SPEAK CLOSE TO THE SCREEN", "HABLA CERCA DE LA PANTALLA"));
+  putCentre(r, toybox::kTileFontId, kSmall, w / 2, 520,
+            lang::pick("SPEAK CLOSE TO THE SCREEN", "HABLA CERCA DE LA PANTALLA"));
   // What the microphone hears right now: a bar that stays empty is a
   // microphone that is not listening.
   put(r, toybox::kTileFontId, kSmall, kMargin, 578, "NIVEL");
@@ -942,10 +957,13 @@ void VozActivity::drawWorking() {
 void VozActivity::drawPhone() {
   const GfxRenderer& r = renderer;
   const int w = r.getScreenWidth();
-  put(r, df::kItalicFontId, df::kItalicCut, kMargin, 28 + df::kItalicCut.cap, lang::pick("From your phone", "Desde el móvil"));
+  put(r, df::kItalicFontId, df::kItalicCut, kMargin, 28 + df::kItalicCut.cap,
+      lang::pick("From your phone", "Desde el móvil"));
   r.fillRect(kMargin, 104, w - 2 * kMargin, 2, true);
-  put(r, toybox::kTileFontId, kSmall, kMargin, 140, lang::pick("SCAN THE CODE ON THE SAME WI-FI TO READ", "ESCANEA EL CÓDIGO EN LA MISMA WI-FI PARA LEER"));
-  put(r, toybox::kTileFontId, kSmall, kMargin, 164, lang::pick("AND SAVE YOUR NOTES OR PASTE A KEY.", "Y GUARDAR LAS NOTAS O PEGAR UNA CLAVE."));
+  put(r, toybox::kTileFontId, kSmall, kMargin, 140,
+      lang::pick("SCAN THE CODE ON THE SAME WI-FI TO READ", "ESCANEA EL CÓDIGO EN LA MISMA WI-FI PARA LEER"));
+  put(r, toybox::kTileFontId, kSmall, kMargin, 164,
+      lang::pick("AND SAVE YOUR NOTES OR PASTE A KEY.", "Y GUARDAR LAS NOTAS O PEGAR UNA CLAVE."));
 
   constexpr int kCode = 300;
   constexpr int kCodeTop = 200;
@@ -965,7 +983,8 @@ void VozActivity::drawPhone() {
     std::snprintf(line, sizeof(line), "%s: %s", kServiceCaps[i], hint);
     put(r, toybox::kTileFontId, kSmall, kMargin, kCodeTop + kCode + 150 + i * 24, line);
   }
-  put(r, toybox::kTileFontId, kSmall, kMargin, r.getScreenHeight() - 40, lang::pick("TAP TO CLOSE THE PAGE", "TOCA PARA CERRAR LA PÁGINA"));
+  put(r, toybox::kTileFontId, kSmall, kMargin, r.getScreenHeight() - 40,
+      lang::pick("TAP TO CLOSE THE PAGE", "TOCA PARA CERRAR LA PÁGINA"));
 }
 
 void VozActivity::drawMicTest() {
@@ -974,19 +993,25 @@ void VozActivity::drawMicTest() {
   put(r, df::kItalicFontId, df::kItalicCut, kMargin, 28 + df::kItalicCut.cap, lang::pick("Microphone", "Micrófono"));
   r.fillRect(kMargin, 104, w - 2 * kMargin, 2, true);
   if (micTesting_) {
-    put(r, toybox::kTileFontId, kSmall, kMargin, 150, lang::pick("KEEP TALKING, CLOSE TO THE SCREEN,", "HABLA SIN PARAR, CERCA DE LA PANTALLA,"));
-    put(r, toybox::kTileFontId, kSmall, kMargin, 176, lang::pick("UNTIL THIS PAGE CHANGES.", "HASTA QUE CAMBIE ESTA PÁGINA."));
+    put(r, toybox::kTileFontId, kSmall, kMargin, 150,
+        lang::pick("KEEP TALKING, CLOSE TO THE SCREEN,", "HABLA SIN PARAR, CERCA DE LA PANTALLA,"));
+    put(r, toybox::kTileFontId, kSmall, kMargin, 176,
+        lang::pick("UNTIL THIS PAGE CHANGES.", "HASTA QUE CAMBIE ESTA PÁGINA."));
     put(r, toybox::kTileFontId, kSmall, kMargin, 228, "TARDA UNOS DIEZ SEGUNDOS");
     return;
   }
   if (!micTested_) {
-    put(r, toybox::kTileFontId, kSmall, kMargin, 150, lang::pick("THIS DEVICE HAS NO MICROPHONE.", "ESTE APARATO NO TIENE MICRÓFONO."));
-    put(r, toybox::kTileFontId, kSmall, kMargin, r.getScreenHeight() - 40, lang::pick("TAP TO GO BACK", "TOCA PARA VOLVER"));
+    put(r, toybox::kTileFontId, kSmall, kMargin, 150,
+        lang::pick("THIS DEVICE HAS NO MICROPHONE.", "ESTE APARATO NO TIENE MICRÓFONO."));
+    put(r, toybox::kTileFontId, kSmall, kMargin, r.getScreenHeight() - 40,
+        lang::pick("TAP TO GO BACK", "TOCA PARA VOLVER"));
     return;
   }
-  put(r, df::kItalicSmallFontId, df::kItalicSmallCut, kMargin, 160, micBest_ >= 0 ? "Te oye" : lang::pick("Hears nothing", "No oye nada"));
+  put(r, df::kItalicSmallFontId, df::kItalicSmallCut, kMargin, 160,
+      micBest_ >= 0 ? "Te oye" : lang::pick("Hears nothing", "No oye nada"));
   put(r, toybox::kTileFontId, kSmall, kMargin, 196,
-      micBest_ >= 0 ? lang::pick("THE MARKED SETTING IS KEPT.", "SE QUEDA CON EL AJUSTE MARCADO.") : lang::pick("NO SETTING HEARD A VOICE.", "NINGÚN AJUSTE HA OÍDO UNA VOZ."));
+      micBest_ >= 0 ? lang::pick("THE MARKED SETTING IS KEPT.", "SE QUEDA CON EL AJUSTE MARCADO.")
+                    : lang::pick("NO SETTING HEARD A VOICE.", "NINGÚN AJUSTE HA OÍDO UNA VOZ."));
 
   // Every setup and what it heard, so a test that fails still says something.
   put(r, toybox::kTileFontId, kSmall, kMargin, 250, "AJUSTE");
@@ -1012,8 +1037,9 @@ void VozActivity::drawMicTest() {
   if (micFacts_.ran) {
     // The pins driven by hand. Read off a photo of this page, not by eye.
     char line[64];
-    std::snprintf(line, sizeof(line), lang::pick("PINS %d>%d  EN %d/%d  USB %08lX", "PINES %d>%d  EN %d/%d  USB %08lX"), micFacts_.clk, micFacts_.data,
-                  micFacts_.enableHigh, micFacts_.enableLow, static_cast<unsigned long>(micFacts_.usbConf));
+    std::snprintf(line, sizeof(line), lang::pick("PINS %d>%d  EN %d/%d  USB %08lX", "PINES %d>%d  EN %d/%d  USB %08lX"),
+                  micFacts_.clk, micFacts_.data, micFacts_.enableHigh, micFacts_.enableLow,
+                  static_cast<unsigned long>(micFacts_.usbConf));
     put(r, toybox::kTileFontId, kSmall, kMargin, 640, line);
     static const char* const kRuns[] = {"ALTA DIRECTO", "BAJA DIRECTO", "ALTA CRUZADO", "BAJA CRUZADO"};
     for (int i = 0; i < 4; ++i) {
@@ -1022,7 +1048,8 @@ void VozActivity::drawMicTest() {
       put(r, toybox::kTileFontId, kSmall, kMargin, 666 + i * 24, line);
     }
   }
-  put(r, toybox::kTileFontId, kSmall, kMargin, r.getScreenHeight() - 14, lang::pick("TAP TO GO BACK", "TOCA PARA VOLVER"));
+  put(r, toybox::kTileFontId, kSmall, kMargin, r.getScreenHeight() - 14,
+      lang::pick("TAP TO GO BACK", "TOCA PARA VOLVER"));
 }
 
 void VozActivity::drawMessage() {
@@ -1079,9 +1106,12 @@ void VozActivity::layoutDetail() {
     const int failure = e.failure;
     const char* why = failure == 1 ? lang::pick("NOT SENT YET.", "TODAVÍA NO SE HA ENVIADO.") : failureText(failure);
     add(toybox::kTileFontId, 30, why);
-    const char* what = keys_[static_cast<int>(service_)][0] == 0
-                           ? lang::pick("The service key is missing. Add it in Settings and send the note again.", "Falta la clave del servicio. Añádela en Ajustes y vuelve a enviar la nota.")
-                           : lang::pick("The recording is saved on the card. Tap Send to have it transcribed.", "La grabación está guardada en la tarjeta. Toca Enviar para que se transcriba.");
+    const char* what =
+        keys_[static_cast<int>(service_)][0] == 0
+            ? lang::pick("The service key is missing. Add it in Settings and send the note again.",
+                         "Falta la clave del servicio. Añádela en Ajustes y vuelve a enviar la nota.")
+            : lang::pick("The recording is saved on the card. Tap Send to have it transcribed.",
+                         "La grabación está guardada en la tarjeta. Toca Enviar para que se transcriba.");
     block(toybox::kReadingFontId, 34, what);
   }
 
@@ -1113,7 +1143,8 @@ void VozActivity::drawDetail() {
   char length[12];
   clockText(e.seconds, length, sizeof(length));
   char head[64];
-  std::snprintf(head, sizeof(head), "%s · %s · %s", e.done ? kindLabel(e.kind) : lang::pick("NOT TRANSCRIBED", "SIN TRANSCRIBIR"), when, length);
+  std::snprintf(head, sizeof(head), "%s · %s · %s",
+                e.done ? kindLabel(e.kind) : lang::pick("NOT TRANSCRIBED", "SIN TRANSCRIBIR"), when, length);
   put(r, toybox::kTileFontId, kSmall, kMargin, 46, head);
   r.fillRect(kMargin, 58, w - 2 * kMargin, 2, true);
 
@@ -1143,9 +1174,10 @@ void VozActivity::drawDetail() {
   // The footer: erase, the page, send.
   r.fillRect(kMargin, h - kFooter, w - 2 * kMargin, 1, true);
   const int base = h - kFooter / 2 + kSmall.cap / 2;
-  put(r, toybox::kTileFontId, kSmall, kMargin, base, confirmErase_ ? lang::pick("DELETE? TAP AGAIN", "¿BORRAR? TOCA OTRA VEZ") : lang::pick("DELETE", "BORRAR"));
+  put(r, toybox::kTileFontId, kSmall, kMargin, base,
+      confirmErase_ ? lang::pick("DELETE? TAP AGAIN", "¿BORRAR? TOCA OTRA VEZ") : lang::pick("DELETE", "BORRAR"));
   if (pages > 1 && !confirmErase_) {
-    char page[16];
+    char page[26];
     std::snprintf(page, sizeof(page), "%d / %d", detailPage_ + 1, pages);
     putCentre(r, toybox::kTileFontId, kSmall, w / 2, base, page);
   }
@@ -1159,7 +1191,8 @@ void VozActivity::drawSettings() {
   r.fillRect(kMargin, 104, w - 2 * kMargin, 2, true);
 
   put(r, toybox::kTileFontId, kSmall, kMargin, 140, lang::pick("WHO WRITES THE NOTES", "QUIÉN ESCRIBE LAS NOTAS"));
-  const char* const notes[] = {lang::pick("FREE TO START · ONE REQUEST", "GRATIS PARA EMPEZAR · UNA PETICIÓN"), lang::pick("PAID · TWO REQUESTS", "DE PAGO · DOS PETICIONES")};
+  const char* const notes[] = {lang::pick("FREE TO START · ONE REQUEST", "GRATIS PARA EMPEZAR · UNA PETICIÓN"),
+                               lang::pick("PAID · TWO REQUESTS", "DE PAGO · DOS PETICIONES")};
   for (int i = 0; i < 2; ++i) {
     const int top = 160 + i * 95;
     const bool chosen = static_cast<int>(service_) == i;
@@ -1177,13 +1210,16 @@ void VozActivity::drawSettings() {
     char hint[32];
     keyHintText(keys_[i], hint, sizeof(hint));
     put(r, toybox::kTileFontId, kSmall, kMargin, top + 62, hint);
-    putRight(r, toybox::kTileFontId, kSmall, w - kMargin, top + 34, keys_[i][0] ? "CAMBIAR" : lang::pick("ADD", "AÑADIR"));
+    putRight(r, toybox::kTileFontId, kSmall, w - kMargin, top + 34,
+             keys_[i][0] ? "CAMBIAR" : lang::pick("ADD", "AÑADIR"));
   }
   dottedRow(r, 592, kMargin, w - kMargin);
 
   // A key is forty characters or more: the phone pastes it.
-  put(r, toybox::kSerifTileFontId, kTile, kMargin, 634, lang::pick("Paste them from your phone", "Pegarlas desde el móvil"));
-  put(r, toybox::kTileFontId, kSmall, kMargin, 662, lang::pick("SCAN A CODE AND PASTE THE KEY", "ESCANEA UN CÓDIGO Y PEGA LA CLAVE"));
+  put(r, toybox::kSerifTileFontId, kTile, kMargin, 634,
+      lang::pick("Paste them from your phone", "Pegarlas desde el móvil"));
+  put(r, toybox::kTileFontId, kSmall, kMargin, 662,
+      lang::pick("SCAN A CODE AND PASTE THE KEY", "ESCANEA UN CÓDIGO Y PEGA LA CLAVE"));
   putRight(r, toybox::kTileFontId, kSmall, w - kMargin, 634, "ABRIR");
   dottedRow(r, 690, kMargin, w - kMargin);
   put(r, toybox::kSerifTileFontId, kTile, kMargin, 728, lang::pick("Microphone", "Micrófono"));

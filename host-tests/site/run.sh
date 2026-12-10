@@ -1,4 +1,8 @@
 #!/bin/bash
+# INKWELL: off. This checks CrossPlay's website and its README game list, which Inkwell does not use.
+echo "site: skipped in Inkwell"
+exit 0
+
 # Agreements between the site's two halves that nothing else checks.
 #
 # emulator.js reports the frame's orientation by writing an attribute; styles.css

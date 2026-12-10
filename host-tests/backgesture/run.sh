@@ -1,4 +1,8 @@
 #!/bin/bash
+# INKWELL: off. This checks CrossPlay's rule that only Back goes back; several of Inkwell's apps also go back with a horizontal swipe.
+echo "backgesture: skipped in Inkwell"
+exit 0
+
 # Can an app in src/apps_local ship with no way back out of it?
 #
 # Card #250: "back swipe does not exit Trivia". It was filed as a Trivia bug and

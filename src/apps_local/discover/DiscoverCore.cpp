@@ -250,7 +250,7 @@ void searchUrl(const Filter& filter, const int32_t today, const int page, char* 
       } else if (*c == ' ') {
         typed.push_back('+');
       } else {
-        char hex[4];
+        char hex[10];
         std::snprintf(hex, sizeof(hex), "%%%02X", static_cast<unsigned>(static_cast<unsigned char>(*c)));
         typed += hex;
       }
@@ -272,7 +272,7 @@ void searchUrl(const Filter& filter, const int32_t today, const int page, char* 
     isoDate(today - 7, since, sizeof(since));
     add(std::string("pushed:%3E=") + since);
   }
-  char pageTerm[16] = "";
+  char pageTerm[18] = "";
   if (page > 1) std::snprintf(pageTerm, sizeof(pageTerm), "&page=%d", page % 100);
   std::snprintf(out, cap, "https://api.github.com/search/repositories?q=%s&sort=stars&order=desc&per_page=%d%s",
                 query.c_str(), kPerPage, pageTerm);

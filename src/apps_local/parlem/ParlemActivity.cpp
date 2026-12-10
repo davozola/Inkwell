@@ -361,7 +361,7 @@ void ParlemActivity::drawDiccionari() {
   const int screenH = renderer.getScreenHeight();
   const int bottom = screenH - kBar;
 
-  char number[8];
+  char number[12];
   std::snprintf(number, sizeof(number), "%d", parlem::placeIn(state_.index, state_.section) + 1);
   const int numberW = renderer.getTextWidth(deckfonts::kNumeralFontId, number);
   if (numberW <= kColumn - 24) {
@@ -449,7 +449,7 @@ void ParlemActivity::drawMenu() {
     } else {
       renderer.drawRect(x, y, cellW, cellH - kMenuGap, true);
     }
-    char count[8];
+    char count[12];
     std::snprintf(count, sizeof(count), "%d", parlem::countIn(section));
     renderer.drawText(NOTOSERIF_12_FONT_ID, x + 16, y + textTop, parlem::sectionName(section, english()), !chosen);
     renderer.drawText(NOTOSERIF_12_FONT_ID, x + cellW - 16 - renderer.getTextWidth(NOTOSERIF_12_FONT_ID, count),

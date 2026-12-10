@@ -71,7 +71,8 @@ constexpr char kTabPath[] = "/.crosspoint/discover/tab";
 constexpr char kNotesDir[] = "/.crosspoint/discover/notes";
 // Watched from the first run: the reader this firmware is built on, and the
 // fork it is.
-constexpr const char* kWatchedAtFirst[] = {"crosspoint-reader/crosspoint-reader", "ma-r-s/crossplay", "davozola/Inkwell"};
+constexpr const char* kWatchedAtFirst[] = {"crosspoint-reader/crosspoint-reader", "ma-r-s/crossplay",
+                                           "davozola/Inkwell"};
 // A rising search reads further pages until it has this many nobody has seen.
 constexpr int kMaxFound = 30;
 constexpr int kMaxSearchPages = 3;
@@ -973,7 +974,7 @@ void DiscoverActivity::buildList(toybox::Screen& screen) {
   // Where the reader is: the search, the versions watched for, the ones kept.
   int news = 0;
   for (int i = 0; i < watchedCount_; ++i) news += dc::isNew(watched_[static_cast<size_t>(i)]) ? 1 : 0;
-  char releases[16] = "RELEASES";
+  char releases[22] = "RELEASES";
   if (news > 0) std::snprintf(releases, sizeof(releases), "RELEASES  %d", news % 100);
   const char* const tabNames[3] = {"SEARCH", releases, "KEPT"};
   y = lab::tabs(screen, y, tabNames, 3, static_cast<int>(tab_), ActionTab) + 6;

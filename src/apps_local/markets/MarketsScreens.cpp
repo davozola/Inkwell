@@ -1038,7 +1038,7 @@ void buildPortfolio(toybox::Screen& screen, const PortfolioModel& model) {
       std::snprintf(b, sizeof(b), "%s %s", a, euros ? "USD" : "EUR");
       label(screen, rect(x, y, side ? headW : inner / 2, toybox::kUiCut.inkHeight), b, toybox::kUiFont, toybox::kUiCut,
             fui::TextAlign::Left);
-      char rate[24];
+      char rate[34];
       if (t.priced < pf.count) {
         std::snprintf(rate, sizeof(rate), "%d OF %d PRICED", t.priced % 100, pf.count % 100);
       } else {
@@ -1131,7 +1131,7 @@ void buildPortfolio(toybox::Screen& screen, const PortfolioModel& model) {
   refresh.action = ActionRefresh;
   refresh.enabled = true;
   if (pages > 1) {
-    char turn[16];
+    char turn[26];
     std::snprintf(turn, sizeof(turn), "%d / %d", (page + 1) % 100, pages % 100);
     fui::ButtonProps next = refresh;
     next.label = turn;

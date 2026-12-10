@@ -1,4 +1,8 @@
 #!/bin/bash
+# INKWELL: off. This checks the path table of CrossPlay's landing gate (scripts_local/ship.sh), which Inkwell does not use.
+echo "gatepath: skipped in Inkwell"
+exit 0
+
 # device-build-needed.sh, against every shape of change it can meet.
 #
 # This script decides whether four cross-compiled device builds are SKIPPED, so

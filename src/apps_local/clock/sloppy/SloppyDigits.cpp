@@ -93,7 +93,7 @@ inline void transformLocal(float lx, float ly, const DigitParams& p, int& outX, 
 // GfxRenderer::drawPixel() logs every off-panel write as a "GFX !! Outside
 // range" error (lib/GfxRenderer/GfxRenderer.cpp:241-244). Clipping at the
 // call site keeps that diagnostic useful for real bugs while silencing the
-// expected spill — the on-screen pixel set is unchanged either way.
+// expected spill; the on-screen pixel set is unchanged either way.
 inline bool clipSegmentToRect(int& x0, int& y0, int& x1, int& y1,  //
                               int xMin, int yMin, int xMax, int yMax) {
   auto outcode = [&](int x, int y) {

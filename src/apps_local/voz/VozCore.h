@@ -206,7 +206,7 @@ inline void jsonEscape(const char* s, std::string& out) {
         break;
       default:
         if (c < 0x20) {
-          char u[8];
+          char u[11];
           std::snprintf(u, sizeof(u), "\\u%04x", c);
           out += u;
         } else {

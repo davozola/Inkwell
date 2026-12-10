@@ -1,4 +1,8 @@
 #!/bin/bash
+# INKWELL: off. This checks the layout of CrossPlay's README (game counts and tables), which Inkwell does not use.
+echo "docsclaims: skipped in Inkwell"
+exit 0
+
 # The claims the front-door docs make about this repository, checked against the
 # repository.
 #

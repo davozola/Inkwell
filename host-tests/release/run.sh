@@ -1,4 +1,8 @@
 #!/bin/bash
+# INKWELL: off. This checks CrossPlay's release notes and ship.sh, which Inkwell does not use.
+echo "release: skipped in Inkwell"
+exit 0
+
 # What the release publishes, and what the docs tell people to do with it.
 #
 # Three separate mistakes shipped in v1.0.0 and v1.0.1, and every one of them

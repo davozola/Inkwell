@@ -258,7 +258,8 @@ void DitaActivity::drawCartell() {
   const int caFont = fit(renderer, kBig, 4, Face::BOLD, s.ca, width, 3, ca);
   const int esFont = fit(renderer, kMid, 2, Face::ITALIC, s.es, width, 2, es);
   if (s.kind == dita::Extra::Literal) {
-    const std::string quoted = lang::spanish() ? std::string("\xC2\xAB") + s.extra + "\xC2\xBB" : std::string("\"") + s.extra + "\"";
+    const std::string quoted =
+        lang::spanish() ? std::string("\xC2\xAB") + s.extra + "\xC2\xBB" : std::string("\"") + s.extra + "\"";
     wrap(renderer, toybox::kSerifTileFontId, Face::REGULAR, quoted.c_str(), width, extra);
   } else if (s.kind == dita::Extra::Note) {
     wrap(renderer, toybox::kSerifTileFontId, Face::REGULAR, s.extra, width, extra);
@@ -283,7 +284,7 @@ void DitaActivity::drawDiccionari() {
   const int screenW = renderer.getScreenWidth();
   const int screenH = renderer.getScreenHeight();
 
-  char number[8];
+  char number[12];
   std::snprintf(number, sizeof(number), "%d", state_.index + 1);
   const int numberW = renderer.getTextWidth(deckfonts::kNumeralFontId, number);
   if (numberW <= kColumn - 24) {

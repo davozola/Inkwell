@@ -17,11 +17,11 @@ attribution, for non-commercial use. So:
 
 Two calls are made, both `GET`, both unauthenticated:
 
-1. `https://news.kagi.com/api/batches/latest/categories` — the batch's date
+1. `https://news.kagi.com/api/batches/latest/categories`: the batch's date
    and the UUID it gives each category. The UUIDs change with every batch, so
    this cannot be skipped.
 2. `https://news.kagi.com/api/batches/latest/categories/<uuid>/stories?limit=12`
-   — one per chosen section. No `lang` (`lang=source` was refused with a 4xx on
+   (one per chosen section). No `lang` (`lang=source` was refused with a 4xx on
    2026-11-19).
 
 ## The sections
