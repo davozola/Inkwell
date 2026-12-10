@@ -22,7 +22,7 @@
 
 namespace jukebox {
 
-constexpr char kProduct[] = "CrossPlay Jukebox";
+constexpr char kProduct[] = "Inkwell Jukebox";
 constexpr char kVersion[] = "1";
 constexpr char kLinkUrl[] = "https://plex.tv/link";
 constexpr int kPlayerPort = 32500;

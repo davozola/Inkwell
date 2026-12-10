@@ -217,7 +217,13 @@ void SettingsActivity::rebuildSettings() {
   // asset isn't published yet just report no update available. The Picco's
   // stock layout has one app slot (partitions_picco.csv), so it cannot update
   // itself either way.
+  // INKWELL: nor can the Sticky, which has one large app slot
+  // (partitions_sticky.csv) and is updated over USB.
+#if !FREEINK_DEVICE_STICKY
   if (!BoardConfig::isPicco()) {
+#else
+  if (false) {
+#endif
     addAction(SettingsSection::General, StrId::STR_CHECK_UPDATES, SettingAction::CheckForUpdates);
     addAction(SettingsSection::General, StrId::STR_SD_FIRMWARE_UPDATE, SettingAction::SdFirmwareUpdate);
   }

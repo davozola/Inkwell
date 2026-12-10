@@ -81,8 +81,8 @@ El puerto depende del ordenador (`/dev/ttyACM0` en Linux, `COM5` en Windows).
 La tarjeta SD no se toca.
 
 > **A tener en cuenta.** En la Sticky, Inkwell usa un único hueco de app grande
-> en vez de dos, así que se actualiza solo por USB. No uses **Check for
-> updates** en Ajustes: instalaría CrossPlay encima de Inkwell.
+> en vez de dos, así que las versiones nuevas se graban igual, por USB. Inkwell
+> no envía datos de uso a nadie.
 
 ## Créditos
 

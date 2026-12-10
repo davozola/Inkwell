@@ -41,6 +41,9 @@ jobs:
       - name: Build the Sticky
         run: pio run -e gh_release_sticky
 
+      - name: Build the X4 Pro
+        run: pio run -e gh_release_x4pro
+
       - name: Merge into one image at 0x0
         run: |
           B=.pio/build/gh_release_sticky
@@ -51,6 +54,7 @@ jobs:
           || ~/.platformio/penv/bin/python ~/.platformio/packages/tool-esptoolpy/esptool.py --chip esp32s3 merge_bin \
             -o out/inkwell-sticky-full.bin --flash_mode keep --flash_size keep --flash_freq keep \
             0x0 $B/bootloader.bin 0x8000 $B/partitions.bin 0x10000 $B/firmware.bin
+          cp .pio/build/gh_release_x4pro/firmware.bin out/firmware.bin
           ls -l out
 
       - name: Publish the release
@@ -58,13 +62,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "${{ github.ref_name }}" out/inkwell-sticky-full.bin \
+          gh release create "${{ github.ref_name }}" out/inkwell-sticky-full.bin out/firmware.bin \
             --title "Inkwell ${{ github.ref_name }}" \
-            --notes "Flash with: esptool.py --chip esp32s3 --baud 921600 write_flash 0x0 inkwell-sticky-full.bin"
+            --notes "reTerminal Sticky: flash inkwell-sticky-full.bin at 0x0 with esptool (esptool.py --chip esp32s3 --baud 921600 write_flash 0x0 inkwell-sticky-full.bin). Xteink X4 Pro: firmware.bin, which the device's Check for updates installs."
 
       - uses: actions/upload-artifact@v4
         if: ${{ !startsWith(github.ref, 'refs/tags/') }}
         with:
           name: inkwell-sticky
-          path: out/inkwell-sticky-full.bin
+          path: out/
           retention-days: 7

@@ -69,12 +69,12 @@ bool heapTooLow() {
 // What every Plex endpoint wants to know about who is asking. The token is
 // added by the caller, and is never logged.
 void identify(freeink::SecureHttpClient& http, const Config& config) {
-  http.setUserAgent("CrossPlay-Jukebox/" CROSSPOINT_VERSION);
+  http.setUserAgent("Inkwell-Jukebox/" CROSSPOINT_VERSION);
   http.addHeader("X-Plex-Product", kProduct);
   http.addHeader("X-Plex-Version", kVersion);
   http.addHeader("X-Plex-Client-Identifier", config.clientId);
-  http.addHeader("X-Plex-Device-Name", "CrossPlay");
-  http.addHeader("X-Plex-Platform", "CrossPlay");
+  http.addHeader("X-Plex-Device-Name", "Inkwell");
+  http.addHeader("X-Plex-Platform", "Inkwell");
 }
 
 // The path alone: a query can carry nothing secret here, but a log line that

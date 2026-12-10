@@ -18,9 +18,11 @@
 
 namespace release_sources {
 
+// INKWELL: one source, Inkwell's own releases on GitHub. CrossPlay's site and
+// releases are Mario's, and a device asking them would install CrossPlay over
+// Inkwell and be counted on his board.
 constexpr const char* const kUrls[] = {
-    "https://crossplay.ma-r-s.com/api/latest",
-    "https://api.github.com/repos/ma-r-s/crossplay/releases/latest",
+    "https://api.github.com/repos/davozola/Inkwell/releases/latest",
 };
 constexpr int kCount = static_cast<int>(sizeof(kUrls) / sizeof(kUrls[0]));
 

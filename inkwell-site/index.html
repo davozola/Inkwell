@@ -120,7 +120,7 @@
 esptool.py --chip esp32s3 --port /dev/cu.usbmodem1101 --baud 921600 \
   write_flash 0x0 inkwell-sticky-full.bin</pre>
   <p>The port name depends on your computer: <code>/dev/ttyACM0</code> on Linux, <code>COM5</code> on Windows. Your SD card is not touched.</p>
-  <p class="note">On the Sticky, Inkwell uses one large app slot, so updates are by USB only. Don't use <em>Check for updates</em> in Settings: it would install CrossPlay over Inkwell.</p>
+  <p class="note">On the Sticky, Inkwell uses one large app slot, so new versions are flashed over USB the same way. Inkwell sends no telemetry to anyone.</p>
 </div></section>
 
 <section id="credits"><div class="wrap">

@@ -114,8 +114,8 @@ The port name depends on your computer (`/dev/ttyACM0` on Linux, `COM5` on
 Windows). Your SD card is not touched.
 
 > **Good to know.** On the Sticky Inkwell uses one large app slot instead of
-> two, so it updates over USB only. Don't use **Check for updates** in
-> Settings: it would install CrossPlay over Inkwell.
+> two, so new versions are flashed over USB the same way. Inkwell sends no
+> telemetry to anyone.
 
 ### Build it yourself
 

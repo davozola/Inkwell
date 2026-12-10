@@ -215,13 +215,11 @@ void capturePanic(const bool reasonRecorded) {
 // Does a request to `url` carry the headers? The toggle, the host, and never
 // the simulator: it has no MAC, no board and no battery, and a run of the
 // suite must not count as a user.
+// INKWELL: never. The services that counted devices are CrossPlay's, not
+// Inkwell's, and Inkwell reports to nobody.
 bool reporting(const char* url) {
-#if defined(SIMULATOR)
   (void)url;
   return false;
-#else
-  return reportsTo(enabled(), url);
-#endif
 }
 
 // The toggle is read at every entry point rather than polled from loop():

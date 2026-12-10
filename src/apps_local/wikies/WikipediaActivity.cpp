@@ -59,7 +59,7 @@ const char* monthName(const int m) {
   return lang::spanish() ? kMonths[i] : kEn[i];
 }
 // Wikimedia asks every client to say who it is.
-constexpr const char* kAgent = "crossplay-wikipedia/1.0 (e-ink reader; https://github.com/davozola/crossplay)";
+constexpr const char* kAgent = "inkwell-wikipedia/1.0 (e-ink reader; https://github.com/davozola/Inkwell)";
 // Articles kept on the card. A long one is a few hundred KB with its laid-out
 // pages, so this is some tens of MB at the very most.
 constexpr int kCachedArticles = 200;

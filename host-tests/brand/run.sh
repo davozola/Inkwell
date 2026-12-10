@@ -325,8 +325,8 @@ guide_bad = [
 check(not guide_bad, "USER_GUIDE.md says CrossPlay throughout, not just its heading",
       "\n       " + "\n       ".join(guide_bad) if guide_bad else "")
 
-check('STR_CROSSPLAY: "CrossPlay"' in read("lib/I18n/translations/english.yaml"),
-      "the wordmark string is CrossPlay")
+check('STR_CROSSPLAY: "Inkwell"' in read("lib/I18n/translations/english.yaml"),
+      "the wordmark string is Inkwell")
 missing = [n for n in langs if "STR_CROSSPLAY:" not in read(f"lib/I18n/translations/{n}")]
 check(not missing, "every language defines the wordmark", ", ".join(missing))
 
@@ -376,18 +376,9 @@ check(not re.search(r"[ \t]+$", logo, re.MULTILINE),
       "the generated header has no trailing whitespace for the formatter to strip")
 check(logo.rstrip().endswith("};"), "the generated header closes the way clang-format leaves it")
 
-# The device mark and the site mark are one shape; identity.md tells maintainers
-# to change one and change the others, so their geometry must agree.
-site = read("site/assets/logo.svg")
-sw = float(re.search(r'stroke-width="([\d.]+)"', site).group(1))
-mx, my, mrun = re.search(r'd="M([\d.]+) ([\d.]+)V[\d.]+h(-?[\d.]+)"', site).groups()
-scale = 120 / float(re.search(r'viewBox="0 0 (\d+)', site).group(1))
-arm_units = (float(my) - sw / 2)
-site_arm = round((float(my) + sw / 2 - (float(mx) - sw / 2)) * scale)
-script = read("scripts/generate_logo.py")
-dev_arm = int(re.search(r"^ARM = (\d+)", script, re.MULTILINE).group(1))
-check(dev_arm == site_arm, "the device bracket is the same length as the site's",
-      f"device ARM={dev_arm}px, site mark scales to {site_arm}px -- the marks would differ")
+# INKWELL: the device mark is Inkwell's own now (scripts/generate_logo.py), not
+# CrossPlay's bracket mark from site/assets/logo.svg, so there is no geometry to
+# keep in step with the CrossPlay site.
 
 for rel in ("src/activities/boot_sleep/BootActivity.cpp", "src/activities/boot_sleep/SleepActivity.cpp"):
     src = read(rel)

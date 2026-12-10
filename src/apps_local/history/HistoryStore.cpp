@@ -24,7 +24,7 @@ const char* dir() {
 const char* stagedPath() {
   return lang::spanish() ? "/.crosspoint/efemerides/answer.tmp" : "/.crosspoint/efemerides-en/answer.tmp";
 }
-constexpr char kAgent[] = "crossplay-efemerides/1.0 (e-ink reader; https://github.com/davozola/crossplay)";
+constexpr char kAgent[] = "inkwell-onthisday/1.0 (e-ink reader; https://github.com/davozola/Inkwell)";
 
 // One feed, fetched to the card and read from it a piece at a time: the
 // answer for a full day's events runs to megabytes.
