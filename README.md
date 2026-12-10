@@ -58,7 +58,7 @@ or Spanish when the device is set to Spanish or Catalan.
 | **The Batch** | DeepLearning.AI's weekly newsletter, story by story. |
 | **Wikipedia** | Wikipedia in English or Spanish, following the device language, with trending and featured articles, cached on the SD card. |
 | **Discover** | New and trending GitHub repositories by topic, with release tracking and QR codes. |
-| **On This Day, Learn** | On this day in history, and a five-minute lesson a day (in Spanish for now). |
+| **On This Day** | What happened on this day in history, from Wikipedia. |
 
 ### Music
 
@@ -82,16 +82,16 @@ or Spanish when the device is set to Spanish or Catalan.
 
 | | |
 | --- | --- |
-| **Parlem** | Catalan for beginners: 300 useful phrases in twelve sections, with a Spanish translation and a tip for each. |
-| **Dita** | A Catalan saying a day, with its meaning and a literal translation. |
+| **Parlem** | Catalan for beginners: 300 useful phrases in twelve sections, with an English (or Spanish) translation and a tip for each. |
+| **Dita** | A Catalan saying a day, with its meaning in English (or Spanish) and a word-for-word translation. |
 
 ### Games
 
 Over fifty, from CrossPlay and new ones: Chess, Go, Hive, Tak, Mancala,
 Reversi, Sudoku, Kakuro, Slitherlink, Shikaku, Akari, Hashi, Picross, Murdle,
 Wordle, Connections, Solitaire, Hearts, Lichess tactics, six detective cases,
-and **ten games in Catalan for small children** with big pictures and simple
-controls. The full list, in Spanish, is in [docs/inkwell/apps-es.md](docs/inkwell/apps-es.md).
+and **KIDS**, ten games for small children in English, Spanish or Catalan, with
+big pictures and simple controls. The full list, in Spanish, is in [docs/inkwell/apps-es.md](docs/inkwell/apps-es.md).
 
 <p align="center">
   <img src="docs/inkwell/games.png" alt="A selection of Inkwell's games" width="100%">

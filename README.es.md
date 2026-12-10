@@ -43,7 +43,7 @@ o meteoblue), Markets (acciones, ETF y bitcoin, con tu cartera), Casa
 de dominio público tramados para la pantalla).
 
 **Lectura:** el lector completo de CrossPoint, News sobre Kagi News, RSS,
-The Batch, Wikipedia en español, Discover (GitHub), Efemérides y Aprende.
+The Batch, Wikipedia en español, Discover (GitHub) y Efemérides.
 
 **Música:** Jukebox (mando de Plexamp), Liner Notes (enciclopedia de tu propia
 colección), guías de firmwares de la M-VAVE FM-1 y Music Theory.
@@ -52,8 +52,8 @@ colección), guías de firmwares de la M-VAVE FM-1 y Music Theory.
 teclado por Bluetooth para Mac y Windows), Voz (notas de voz con Gemini u
 OpenAI y tu propia clave) y una calculadora financiera tipo HP-12C.
 
-**Idiomas:** Parlem (catalán para principiantes, 300 frases) y Dita (una
-frase hecha en catalán al día).
+**Idiomas:** Parlem (catalán para principiantes, 300 frases con su traducción
+al castellano o al inglés) y Dita (una frase hecha en catalán al día).
 
 **Juegos:** más de cincuenta, de CrossPlay y nuevos: ajedrez, go, Hive, Tak,
 Mancala, sudoku, kakuro, puzles japoneses, Murdle, Wordle, problemas de
