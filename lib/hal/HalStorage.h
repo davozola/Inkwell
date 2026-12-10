@@ -40,6 +40,10 @@ class HalStorage {
   // False means unavailable, including a failed scan; zero can also be a valid result.
   bool sdUsedBytes(uint64_t& usedBytes);
   // Read the entire file at `path` into a String. Returns empty string on failure.
+  // FORK CHANGE: kept after upstream dropped them as unused; the apps use them.
+  std::vector<String> listFiles(const char* path = "/", int maxFiles = 200);
+  // Read up to `bufferSize-1` bytes into `buffer`, null-terminating it. Returns bytes read.
+  size_t readFileToBuffer(const char* path, char* buffer, size_t bufferSize, size_t maxBytes = 0);
   String readFile(const char* path);
   // Low-memory helpers:
   // Stream the file contents to a `Print` (e.g. `Serial`, or any `Print`-derived object).
@@ -80,6 +84,7 @@ class HalStorage {
 
   bool openFileForRead(const char* moduleName, const char* path, HalFile& file);
   bool openFileForRead(const char* moduleName, const std::string& path, HalFile& file);
+  bool openFileForRead(const char* moduleName, const String& path, HalFile& file);
   bool openFileForWrite(const char* moduleName, const char* path, HalFile& file);
   bool openFileForWrite(const char* moduleName, const std::string& path, HalFile& file);
   bool openFileForWrite(const char* moduleName, const String& path, HalFile& file);

@@ -110,8 +110,8 @@ static constexpr uint64_t kTimerWakeMicros = static_cast<uint64_t>(CROSSPLAY_TIM
 #if FREEINK_DEVICE_PICCO && !defined(SIMULATOR)
 #include "network/WolfsslPsramAllocators.h"
 #endif
-#include "nvs.h"
 #include "network/CrossPointWebServer.h"
+#include "nvs.h"
 #include "platform/UsbSerialJtagHandoff.h"
 #include "sync/SyncEngine.h"
 #include "util/ButtonNavigator.h"
@@ -1567,10 +1567,6 @@ void loop() {
             pacedLine("\nERR SCREENSHOT truncated\n", 1000);
           }
         }
-        logSerial.printf("SCREENSHOT_START:%d\n", bufferSize);
-        uint8_t* buf = display.getFrameBuffer();
-        logSerial.write(buf, bufferSize);
-        logSerial.printf("SCREENSHOT_END\n");
 #ifdef CROSSPOINT_SERIAL_TEST_HOOKS
       } else if (cmd.startsWith("KEY ")) {
         // CMD:KEY CONFIRM|BACK|HOME|NEXT|PREV: one click, as from a page turner.

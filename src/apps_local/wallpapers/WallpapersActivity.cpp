@@ -2169,7 +2169,7 @@ void WallpapersActivity::startAddServer() {
                wallpapersui::ActionDismiss);
     return;
   }
-  addServer_->begin();
+  addServer_->begin(renderer);
   if (!addServer_->isRunning()) {
     stopAddServer();
     showNotice("COULD NOT START", "The reader could not open its web server. Try again in a moment.", "TRY AGAIN",

@@ -4,11 +4,29 @@
 #include <EpdFontFamily.h>
 #include <Logging.h>
 
-#include "ToyboxTokens.h"
+#include <optional>
+
 #include "SerifFontIds.h"
+#include "ToyboxTokens.h"
 #include "fonts/instrument_10.h"
 #include "fonts/instrument_13.h"
 #include "fonts/instrument_24.h"
+#include "fonts/notoserif_12_bold.h"
+#include "fonts/notoserif_12_bolditalic.h"
+#include "fonts/notoserif_12_italic.h"
+#include "fonts/notoserif_12_regular.h"
+#include "fonts/notoserif_14_bold.h"
+#include "fonts/notoserif_14_bolditalic.h"
+#include "fonts/notoserif_14_italic.h"
+#include "fonts/notoserif_14_regular.h"
+#include "fonts/notoserif_16_bold.h"
+#include "fonts/notoserif_16_bolditalic.h"
+#include "fonts/notoserif_16_italic.h"
+#include "fonts/notoserif_16_regular.h"
+#include "fonts/notoserif_18_bold.h"
+#include "fonts/notoserif_18_bolditalic.h"
+#include "fonts/notoserif_18_italic.h"
+#include "fonts/notoserif_18_regular.h"
 #include "fonts/reading_serif_11.h"
 #include "fonts/reading_serif_13.h"
 #include "fonts/reading_serif_14.h"
@@ -20,22 +38,6 @@
 #include "fonts/toybox_30.h"
 #include "fonts/toybox_44.h"
 #include "fonts/toybox_64.h"
-#include "fonts/notoserif_12_regular.h"
-#include "fonts/notoserif_12_bold.h"
-#include "fonts/notoserif_12_italic.h"
-#include "fonts/notoserif_12_bolditalic.h"
-#include "fonts/notoserif_14_regular.h"
-#include "fonts/notoserif_14_bold.h"
-#include "fonts/notoserif_14_italic.h"
-#include "fonts/notoserif_14_bolditalic.h"
-#include "fonts/notoserif_16_regular.h"
-#include "fonts/notoserif_16_bold.h"
-#include "fonts/notoserif_16_italic.h"
-#include "fonts/notoserif_16_bolditalic.h"
-#include "fonts/notoserif_18_regular.h"
-#include "fonts/notoserif_18_bold.h"
-#include "fonts/notoserif_18_italic.h"
-#include "fonts/notoserif_18_bolditalic.h"
 
 namespace toybox {
 namespace {
@@ -146,7 +148,7 @@ FontMetrics metricsFor(const int fontId) {
   metrics.ascender = data->ascender;
   // 'H' stands in for cap height: a flat-topped capital with no overshoot, so it
   // measures the band the eye actually aligns to.
-  if (const EpdGlyph* glyph = family.getGlyph('H'); glyph != nullptr) {
+  if (const std::optional<EpdGlyph> glyph = family.getGlyph('H')) {
     metrics.capTop = glyph->top;
     metrics.capHeight = glyph->height;
   }
@@ -191,8 +193,8 @@ void verifyCutMetrics() {
       {"reading_serif_bold_16", &reading_serif_bold_16, &readingBoldFamily, &toybox::kReadingBoldCut},
   };
   for (const Pair& pair : pairs) {
-    const EpdGlyph* glyph = pair.family->getGlyph('H');
-    const int ink = glyph != nullptr ? glyph->height : 0;
+    const std::optional<EpdGlyph> glyph = pair.family->getGlyph('H');
+    const int ink = glyph ? glyph->height : 0;
     if (pair.data->advanceY == pair.cut->lineHeight && pair.data->ascender == pair.cut->ascender &&
         ink == pair.cut->inkHeight) {
       continue;
