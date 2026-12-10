@@ -3,7 +3,15 @@
 #include <Arduino.h>
 #include <GfxRenderer.h>
 #include <Logging.h>
+#include <HalClock.h>
 #include <WiFi.h>
+#if !defined(SIMULATOR)
+#include <esp_attr.h>
+#else
+#define RTC_DATA_ATTR
+#endif
+
+#include <ctime>
 
 #include "../../DevMode.h"
 #include "../../MappedInputManager.h"
@@ -13,13 +21,44 @@
 
 namespace autorefresh {
 
+namespace {
+
+// The Sticky's PCF8563 keeps time on its own crystal, which wanders by seconds
+// to minutes a day depending on the part and the temperature. Nothing set it
+// again after the one sync from Settings, so the clock drifted for good. Now
+// any app that is already on the network for its own reasons (Today, Weather,
+// Markets...) puts the clock right when the last good sync is six hours old.
+// Kept in RTC memory: it survives deep sleep, and a cold boot just syncs once.
+RTC_DATA_ATTR int64_t lastClockSync = 0;
+RTC_DATA_ATTR int64_t lastClockTry = 0;
+constexpr int64_t kSyncEvery = 6 * 3600;
+constexpr int64_t kRetryAfter = 3600;
+
+void keepClockTrue() {
+  if (WiFi.status() != WL_CONNECTED || !halClock.isAvailable()) return;
+  const int64_t now = static_cast<int64_t>(time(nullptr));
+  const bool stale = lastClockSync == 0 || now - lastClockSync >= kSyncEvery || now < lastClockSync;
+  const bool resting = lastClockTry != 0 && now >= lastClockTry && now - lastClockTry < kRetryAfter;
+  if (!stale || resting) return;
+  lastClockTry = now;
+  if (halClock.syncFromNTP()) {
+    lastClockSync = static_cast<int64_t>(time(nullptr));
+    LOG_INF("AUTO", "clock put right from the network");
+  }
+}
+
+}  // namespace
+
 bool canJoinAlone() {
   WIFI_STORE.loadFromFile();
   return !WIFI_STORE.getLastConnectedSsid().empty();
 }
 
 bool joinSaved() {
-  if (WiFi.status() == WL_CONNECTED) return true;
+  if (WiFi.status() == WL_CONNECTED) {
+    keepClockTrue();
+    return true;
+  }
   if (devmode::holdsRadio()) return false;
   WIFI_STORE.loadFromFile();
   const std::string ssid = WIFI_STORE.getLastConnectedSsid();
@@ -33,6 +72,7 @@ bool joinSaved() {
   while (millis() - started < kJoinMs) {
     if (WiFi.status() == WL_CONNECTED) {
       LOG_INF("AUTO", "joined the saved network in %lu ms", static_cast<unsigned long>(millis() - started));
+      keepClockTrue();
       return true;
     }
     delay(100);
@@ -57,6 +97,7 @@ void drawUpdatingMark(GfxRenderer& renderer) {
 Radio::Radio() {
   lease_.emplace(message_);
   online_ = lease_->held() && WiFi.status() == WL_CONNECTED;
+  if (online_) keepClockTrue();
   if (!online_) LOG_INF("AUTO", "no network for this round: %s", message_.c_str());
 }
 
