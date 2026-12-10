@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/inkwell/hero.png" alt="Inkwell screens: two clock faces, FM-1 guides, Music Theory and Misterios" width="100%">
+  <img src="docs/inkwell/hero.png" alt="Inkwell screens: two clock faces, Mysteries, Music Theory and a dot-matrix clock" width="100%">
 </p>
 
 Inkwell is open-source firmware for the **Seeed reTerminal Sticky**, the 7.5"
@@ -47,6 +47,10 @@ or Spanish when the device is set to Spanish or Catalan.
 | **Room** | Room temperature and humidity from the Sticky's own sensor, with the last 24 hours. |
 | **Pomodoro** | Focus timer that keeps counting and rings even when you are in another app. |
 | **Wallpapers** | 66 public-domain prints (Hokusai, Hiroshige, Dürer, Piranesi, Rembrandt…) dithered for e-paper, for the sleep screen; one fixed, or a new one each sleep or each hour. |
+
+<p align="center">
+  <img src="docs/inkwell/live.png" alt="Inkwell on the stand: two Today pages, the Barcelona forecast, Markets and a third Today design" width="100%">
+</p>
 
 ### Reading
 

@@ -11,6 +11,8 @@
 
 #if !defined(SIMULATOR)
 #include <BatteryMonitor.h>
+#else
+#include <WiFi.h>
 #endif
 
 #if defined(FREEINK_NET_WOLFSSL)
@@ -171,9 +173,16 @@ void releaseWifi() {
   }
 }
 #else
-// The simulator has the laptop's network and no radio to own. Named rather than
-// ifdef'd at each call site so the two builds read as one flow.
-bool joinWifi(std::string&) { return true; }
+// The simulator has the laptop's network and no radio to own: its WiFi joins
+// at once, so the apps that check WiFi.status() see a network. Named rather
+// than ifdef'd at each call site so the two builds read as one flow.
+bool joinWifi(std::string&) {
+  if (WiFi.status() != WL_CONNECTED) {
+    WiFi.mode(WIFI_STA);
+    WiFi.begin("Simulator", nullptr);
+  }
+  return true;
+}
 void releaseWifi() {}
 #endif
 

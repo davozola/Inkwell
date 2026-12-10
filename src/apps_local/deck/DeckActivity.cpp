@@ -442,7 +442,7 @@ void DeckActivity::drawAsk() {
   base += 16;
   r.fillRect(kMargin + 6, base, kSide - kMargin - 20, 2, true);
   base += 28;
-  for (const char* line : {lang::pick("SHORTCUTS", "LOS ATAJOS"), "CAMBIAN", lang::pick("FOR YOUR", "SEGÚN EL"), "SISTEMA"}) {
+  for (const char* line : {lang::pick("SHORTCUTS", "LOS ATAJOS"), lang::pick("CHANGE", "CAMBIAN"), lang::pick("WITH YOUR", "SEGÚN EL"), lang::pick("SYSTEM", "SISTEMA")}) {
     put(r, toybox::kTileFontId, kSmallCut, kMargin + 6, base, line);
     base += 20;
   }
