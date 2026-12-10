@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inkwell · A desk companion for e-ink</title>
+<meta name="description" content="Open-source firmware for the Seeed reTerminal Sticky: clock, weather, news, music, Bluetooth tools and fifty games on a quiet e-paper screen.">
+<meta property="og:title" content="Inkwell · A desk companion for e-ink">
+<meta property="og:description" content="Open-source firmware for the Seeed reTerminal Sticky.">
+<meta property="og:image" content="https://davozola.github.io/Inkwell/shots/hero.png">
+<link rel="icon" href="logo-light.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#f4f1ea; --ink:#141414; --mute:#5f5b54; --rule:#d9d4c9; --card:#fbfaf6; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.6 Inter, system-ui, sans-serif; }
+  a { color:inherit; text-underline-offset:3px; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 28px; }
+  nav { display:flex; align-items:center; justify-content:space-between; padding:22px 0; }
+  nav .brand { display:flex; align-items:center; gap:10px; font:600 20px Fraunces, serif; text-decoration:none; }
+  nav .brand img { width:30px; height:30px; }
+  nav .links a { margin-left:22px; text-decoration:none; color:var(--mute); font-size:15px; }
+  nav .links a:hover { color:var(--ink); }
+  header.hero { padding:56px 0 24px; display:grid; grid-template-columns:1.05fr 1fr; gap:48px; align-items:center; }
+  h1 { font:600 clamp(42px,6vw,72px)/1.02 Fraunces, serif; letter-spacing:-0.02em; margin:0 0 20px; }
+  .lede { font-size:20px; color:var(--mute); max-width:30em; margin:0 0 28px; }
+  .btns { display:flex; gap:12px; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:12px 20px; border:1.5px solid var(--ink); border-radius:999px; text-decoration:none; font-weight:600; font-size:15px; }
+  .btn.solid { background:var(--ink); color:var(--paper); }
+  .device { background:#e6e2d8; border-radius:22px; padding:18px; box-shadow:0 30px 60px -30px rgba(0,0,0,.35); }
+  .device img { display:block; width:100%; border-radius:6px; border:1px solid #cfc9bc; background:#fff; }
+  .strip { display:flex; gap:16px; overflow-x:auto; padding:40px 0 8px; scroll-snap-type:x mandatory; }
+  .strip figure { flex:0 0 auto; margin:0; scroll-snap-align:start; }
+  .strip img { height:300px; border:1px solid var(--rule); border-radius:8px; background:#fff; display:block; }
+  .strip figcaption { font-size:13px; color:var(--mute); margin-top:8px; }
+  section { padding:72px 0; border-top:1px solid var(--rule); }
+  h2 { font:600 clamp(30px,3.6vw,42px)/1.1 Fraunces, serif; margin:0 0 12px; letter-spacing:-0.01em; }
+  .sub { color:var(--mute); margin:0 0 36px; max-width:40em; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:18px; }
+  .card { background:var(--card); border:1px solid var(--rule); border-radius:14px; padding:20px 22px; }
+  .card h3 { font:600 19px Fraunces, serif; margin:0 0 6px; }
+  .card p { margin:0; color:var(--mute); font-size:15px; }
+  .games { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:14px; margin-top:28px; }
+  .games img { width:100%; border:1px solid var(--rule); border-radius:8px; background:#fff; display:block; }
+  pre { background:var(--ink); color:#f4f1ea; padding:20px 22px; border-radius:12px; overflow-x:auto; font:14px/1.6 "JetBrains Mono", monospace; }
+  code { font-family:"JetBrains Mono", monospace; font-size:.9em; }
+  ol.steps { padding-left:20px; } ol.steps li { margin:8px 0; }
+  .note { border-left:3px solid var(--ink); padding:4px 0 4px 16px; color:var(--mute); }
+  .credits { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  footer { padding:40px 0 60px; color:var(--mute); font-size:14px; border-top:1px solid var(--rule); }
+  @media (max-width:820px) {
+    header.hero { grid-template-columns:1fr; padding-top:24px; }
+    nav .links a:not(.gh) { display:none; }
+    .credits { grid-template-columns:1fr; }
+    .strip img { height:240px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="#"><img src="logo-light.svg" alt="">Inkwell</a>
+    <div class="links">
+      <a href="#apps">Apps</a><a href="#games">Games</a><a href="#install">Install</a><a href="#credits">Credits</a>
+      <a class="gh" href="https://github.com/davozola/Inkwell">GitHub</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <h1>A desk companion for e-ink.</h1>
+      <p class="lede">Open-source firmware for the Seeed reTerminal Sticky. A clock, the weather, your music, the news, Bluetooth tools and fifty games, on a screen that sits quietly on its stand and lasts for days.</p>
+      <div class="btns">
+        <a class="btn solid" href="#install">Install it</a>
+        <a class="btn" href="https://github.com/davozola/Inkwell">View on GitHub</a>
+      </div>
+    </div>
+    <div class="device"><img src="shots/hero-device.png" alt="Inkwell's Noir clock face on the Sticky, in landscape"></div>
+  </header>
+
+  <div class="strip" id="strip"><figure><img src="shots/reloj.png" alt="Reloj · Editorial" loading="lazy"><figcaption>Reloj · Editorial</figcaption></figure><figure><img src="shots/reloj_1.png" alt="Reloj · Dot matrix" loading="lazy"><figcaption>Reloj · Dot matrix</figcaption></figure><figure><img src="shots/reloj_2.png" alt="Reloj · Poster" loading="lazy"><figcaption>Reloj · Poster</figcaption></figure><figure><img src="shots/reloj_4.png" alt="Reloj · Noir" loading="lazy"><figcaption>Reloj · Noir</figcaption></figure><figure><img src="shots/hoy_2.png" alt="Hoy · La Jornada" loading="lazy"><figcaption>Hoy · La Jornada</figcaption></figure><figure><img src="shots/casa.png" alt="Casa" loading="lazy"><figcaption>Casa</figcaption></figure><figure><img src="shots/pomodoro.png" alt="Pomodoro" loading="lazy"><figcaption>Pomodoro</figcaption></figure><figure><img src="shots/presenter.png" alt="Presenter" loading="lazy"><figcaption>Presenter</figcaption></figure><figure><img src="shots/voz.png" alt="Voz" loading="lazy"><figcaption>Voz</figcaption></figure><figure><img src="shots/rpn.png" alt="RPN 12C" loading="lazy"><figcaption>RPN 12C</figcaption></figure><figure><img src="shots/theory.png" alt="Music Theory" loading="lazy"><figcaption>Music Theory</figcaption></figure><figure><img src="shots/fmguide.png" alt="FM-1 Guías" loading="lazy"><figcaption>FM-1 Guías</figcaption></figure></div>
+</div>
+
+<section id="apps"><div class="wrap">
+  <h2>Made for the stand</h2>
+  <p class="sub">Everything runs on the device. No companion app, no account with us, no server in the middle. Apps that use the internet refresh in the background and always open on what they saved last.</p>
+  <div class="grid">
+    <div class="card"><h3>Hoy</h3><p>Time, weather, markets, sea state and this day in history on one page. Ten designs, portrait or landscape.</p></div>
+    <div class="card"><h3>Reloj</h3><p>Ten clock faces, each with its own typography, from editorial serif to dot matrix and terminal.</p></div>
+    <div class="card"><h3>Weather &amp; Naval</h3><p>Desk forecasts from Open-Meteo, and a sailor's view of wind, waves and swell, with meteoblue if you have a key.</p></div>
+    <div class="card"><h3>Markets</h3><p>Stocks, ETFs and Bitcoin in a four-panel dashboard, plus a portfolio of what you own.</p></div>
+    <div class="card"><h3>News &amp; RSS</h3><p>Kagi News by topic and your own feeds, in a calm reading layout with favourites saved to the card.</p></div>
+    <div class="card"><h3>Jukebox</h3><p>A Plexamp remote with cover art, queue, browse and a volume slider. Nothing to install on the player.</p></div>
+    <div class="card"><h3>Liner Notes</h3><p>An encyclopaedia of your own record collection, with a button that plays the album.</p></div>
+    <div class="card"><h3>Presenter &amp; Deck</h3><p>A Bluetooth slide clicker with a talk timer, and a Stream Deck of shortcut pages for Mac and Windows.</p></div>
+    <div class="card"><h3>Voz</h3><p>Voice notes transcribed and summarised with your own Gemini or OpenAI key. Read and export them from your phone.</p></div>
+    <div class="card"><h3>Parlem &amp; Dita</h3><p>Catalan for beginners, 300 useful phrases with tips, and a Catalan saying a day.</p></div>
+    <div class="card"><h3>Books</h3><p>The full CrossPoint e-book reader: EPUB, fonts, dictionary and KOReader sync.</p></div>
+    <div class="card"><h3>And more</h3><p>Pomodoro, room climate, Wikipedia, GitHub Discover, FM-1 synth guides, an HP-12C, music theory and public-domain wallpapers.</p></div>
+  </div>
+</div></section>
+
+<section id="games"><div class="wrap">
+  <h2>Fifty games, and ten for little ones</h2>
+  <p class="sub">Chess, Go, Hive, Tak, Mancala, Sudoku, Kakuro, Japanese logic puzzles, Murdle, Wordle, Lichess tactics, detective cases, and ten picture games in Catalan for small children with big drawings and simple controls.</p>
+  <div class="games" id="games-grid"><img src="shots/chess.png" alt="Chess" loading="lazy"><img src="shots/kakuro.png" alt="Kakuro" loading="lazy"><img src="shots/picross.png" alt="Picross" loading="lazy"><img src="shots/hive.png" alt="Hive" loading="lazy"><img src="shots/mastermind.png" alt="Mastermind" loading="lazy"><img src="shots/sudoku.png" alt="Sudoku" loading="lazy"><img src="shots/tak.png" alt="Tak" loading="lazy"><img src="shots/misterios.png" alt="Misterios" loading="lazy"><img src="shots/el_talp.png" alt="El Talp" loading="lazy"><img src="shots/parelles.png" alt="Parelles" loading="lazy"><img src="shots/memoria.png" alt="Memoria" loading="lazy"></div>
+</div></section>
+
+<section id="install"><div class="wrap">
+  <h2>Install</h2>
+  <p class="sub">You need the reTerminal Sticky, a USB-C cable and a computer with Python.</p>
+  <ol class="steps">
+    <li>Download <code>inkwell-sticky-full.bin</code> from the <a href="https://github.com/davozola/Inkwell/releases/latest">latest release</a>.</li>
+    <li>Connect the Sticky by USB and flash it:</li>
+  </ol>
+<pre>pip install esptool
+esptool.py --chip esp32s3 --port /dev/cu.usbmodem1101 --baud 921600 \
+  write_flash 0x0 inkwell-sticky-full.bin</pre>
+  <p>The port name depends on your computer: <code>/dev/ttyACM0</code> on Linux, <code>COM5</code> on Windows. Your SD card is not touched.</p>
+  <p class="note">On the Sticky, Inkwell uses one large app slot, so updates are by USB only. Don't use <em>Check for updates</em> in Settings: it would install CrossPlay over Inkwell.</p>
+</div></section>
+
+<section id="credits"><div class="wrap">
+  <h2>Built on great work</h2>
+  <p class="sub">Inkwell would not exist without two projects. If you enjoy it, give them a star.</p>
+  <div class="credits">
+    <div class="card"><h3><a href="https://github.com/crosspoint-reader/crosspoint-reader">CrossPoint Reader</a></h3><p>The e-book reader, the display and touch drivers, fonts, sync and device support, by the CrossPoint Reader organization and its contributors.</p></div>
+    <div class="card"><h3><a href="https://github.com/ma-r-s/crossplay">CrossPlay</a> by <a href="https://github.com/ma-r-s">Mario Ruiz</a></h3><p>The app and games platform, the shelf and most of the games. Inkwell began as a fork of CrossPlay, and much of what you see is Mario's work.</p></div>
+  </div>
+  <p class="sub" style="margin-top:28px">Data from Open-Meteo, meteoblue, Kagi News, Lichess (CC0) and Wikipedia; wallpapers from the Art Institute of Chicago's public-domain collection. Inkwell is an independent project, not affiliated with Seeed Studio, Plex, Kagi or any service it talks to.</p>
+</div></section>
+
+<footer><div class="wrap">Inkwell · MIT licensed · <a href="https://github.com/davozola/Inkwell">github.com/davozola/Inkwell</a></div></footer>
+</body>
+</html>
