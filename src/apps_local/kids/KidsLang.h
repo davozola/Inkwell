@@ -114,7 +114,7 @@ inline const char* say(const char* catalan) {
       {"ELS PUNTS DIUEN", "THE DOTS SHOW", "LOS PUNTOS DICEN"},
       {"MARCA EL SEGUENT", "MARK THE NEXT ONE", "MARCA EL SIGUIENTE"},
       {"FORATS", "HOLES", "AGUJEROS"},
-      {"QUI SURT", "WHO POPS UP", "QUIEN SALE"},
+      {"QUI SURT", "WHO", "QUIEN SALE"},
       {"S'AMAGA", "HIDES IN", "SE ESCONDE"},
       {"SO", "SOUND", "SONIDO"},
       {"ACTIVAT", "ON", "ACTIVADO"},
