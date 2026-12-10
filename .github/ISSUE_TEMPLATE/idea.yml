@@ -1,0 +1,16 @@
+name: An idea
+description: A new app, a game, or a change to one that exists.
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What would it do, and when would you use it?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why on this screen
+      description: What makes it a good fit for a small e-paper display that sits on a desk?

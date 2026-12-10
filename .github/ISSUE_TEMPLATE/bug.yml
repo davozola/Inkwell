@@ -1,0 +1,44 @@
+name: Something isn't working
+description: An app, a game or the device misbehaves.
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Inkwell version
+      description: The release you installed.
+      placeholder: "1.2.0"
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: Which app or game
+      placeholder: "Weather"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to make it happen again
+      placeholder: |
+        1. Open Weather
+        2. Tap Refresh
+        3. ...
+  - type: dropdown
+    id: language
+    attributes:
+      label: Device language
+      options: [English, Spanish, Catalan, Other]
+  - type: textarea
+    id: extra
+    attributes:
+      label: Photo or anything else
+      description: A photo of the screen helps a lot.
