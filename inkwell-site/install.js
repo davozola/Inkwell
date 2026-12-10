@@ -5,8 +5,10 @@ import { ESPLoader, Transport } from "./vendor/esptool.js";
 import { md5 } from "./md5.js";
 
 // Updates only rewrite what changed: the image is compared with the flash in
-// blocks of this size (a whole number of 4 KB sectors) and equal blocks are skipped.
-const BLOCK = 256 * 1024;
+// blocks of this size (a whole number of 4 KB sectors) and equal blocks are
+// skipped. Each comparison is a round trip, so blocks are large: a changed
+// block costs a little more to write, an unchanged one much less to check.
+const BLOCK = 1024 * 1024;
 
 const button = document.getElementById("install-button");
 const status = document.getElementById("install-status");
@@ -34,10 +36,18 @@ async function fetchImage() {
 
 // The blocks of the image that differ from the flash, joined into runs.
 async function changedParts(loader, image) {
+  // The same version already installed: one comparison says so.
+  try {
+    if ((await loader.flashMd5sum(image.address, image.data.length)) === md5(image.data)) return [];
+  } catch {
+    // compare block by block below
+  }
   const runs = [];
+  const blocks = Math.ceil(image.data.length / BLOCK);
   for (let off = 0; off < image.data.length; off += BLOCK) {
     const chunk = image.data.subarray(off, Math.min(off + BLOCK, image.data.length));
     fill.style.width = `${((off / image.data.length) * 100).toFixed(1)}%`;
+    say(`Checking what is already on the Sticky: ${off / BLOCK + 1} of ${blocks}…`);
     let same = false;
     try {
       same = (await loader.flashMd5sum(image.address + off, chunk.length)) === md5(chunk);
