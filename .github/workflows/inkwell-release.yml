@@ -45,6 +45,9 @@ jobs:
           key: pio-${{ runner.os }}-${{ hashFiles('platformio.ini') }}
 
       - name: Build the Sticky
+        # -k: report every file that fails, not just the first.
+        env:
+          SCONSFLAGS: -k
         run: pio run -e gh_release_sticky
 
       - name: Merge into one image at 0x0
