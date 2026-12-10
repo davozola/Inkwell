@@ -11,6 +11,7 @@
 
 #include "../Shelf.h"
 #include "../deck/DeckFonts.h"
+#include "../ui/Lang.h"
 #include "../ui/SerifFontIds.h"
 #include "../ui/ToyboxFonts.h"
 #include "../ui/ToyboxTokens.h"
@@ -103,6 +104,9 @@ constexpr int kMenuCols = 2;
 constexpr int kMenuRows = (parlem::kSectionCount + kMenuCols - 1) / kMenuCols;
 constexpr int kMenuEdge = 24;
 constexpr int kMenuGap = 8;
+
+// Translations and tips in English unless the device reads Spanish or Catalan.
+bool english() { return !lang::spanish(); }
 
 }  // namespace
 
@@ -273,7 +277,7 @@ struct ParlemActivity::Set {
 // The page in the largest cuts whose lines fit `width` and whose block fits
 // `room`. The phrase is bold in every style, so it is measured bold.
 bool ParlemActivity::set(const int width, const int room, Set& out) const {
-  const parlem::Phrase& p = parlem::kPhrases[state_.index];
+  const parlem::Phrase p = parlem::phraseAt(state_.index, english());
   for (int i = 0; i < kTierCount; ++i) {
     out.tier = kTiers[i];
     wrap(renderer, out.tier.ca, Face::BOLD, p.ca, width, out.ca);
@@ -294,21 +298,21 @@ void ParlemActivity::drawButtons(const bool ink) {
     renderer.drawText(toybox::kTileFontId, x + (w - renderer.getTextWidth(toybox::kTileFontId, label)) / 2, textTop,
                       label, ink);
   };
-  button(kMargin, kMenuW, "SECCIONES");
+  button(kMargin, kMenuW, lang::pick("SECTIONS", "SECCIONES"));
   button(renderer.getScreenWidth() - kMargin - kTipW, kTipW, "TIP");
 }
 
 // A white page: the phrase large and bold from the left margin, a short rule
 // and the Spanish under it.
 void ParlemActivity::drawEditorial() {
-  const parlem::Phrase& p = parlem::kPhrases[state_.index];
+  const parlem::Phrase p = parlem::phraseAt(state_.index, english());
   const int width = renderer.getScreenWidth() - 2 * kMargin;
   const int height = renderer.getScreenHeight();
 
   char meta[32];
   std::snprintf(meta, sizeof(meta), "%d / %d", parlem::placeIn(state_.index, state_.section) + 1,
                 parlem::countIn(state_.section));
-  renderer.drawText(toybox::kTileFontId, kMargin, 24, parlem::kTopics[p.topic]);
+  renderer.drawText(toybox::kTileFontId, kMargin, 24, parlem::topicName(p.topic, english()));
   renderer.drawText(toybox::kTileFontId, kMargin + width - renderer.getTextWidth(toybox::kTileFontId, meta), 24, meta);
 
   constexpr int kTop = 52;
@@ -327,11 +331,11 @@ void ParlemActivity::drawEditorial() {
 
 // A black poster: everything centred and in white.
 void ParlemActivity::drawCartell() {
-  const parlem::Phrase& p = parlem::kPhrases[state_.index];
+  const parlem::Phrase p = parlem::phraseAt(state_.index, english());
   const int screenW = renderer.getScreenWidth();
   const int screenH = renderer.getScreenHeight();
   renderer.fillRect(0, 0, screenW, screenH, true);
-  const char* topic = parlem::kTopics[p.topic];
+  const char* topic = parlem::topicName(p.topic, english());
   renderer.drawText(toybox::kTileFontId, (screenW - renderer.getTextWidth(toybox::kTileFontId, topic)) / 2, 24, topic,
                     false);
 
@@ -352,7 +356,7 @@ void ParlemActivity::drawCartell() {
 // A card from a box of them: its number and topic down a column, the phrase
 // beside it with a rule across before the Spanish.
 void ParlemActivity::drawDiccionari() {
-  const parlem::Phrase& p = parlem::kPhrases[state_.index];
+  const parlem::Phrase p = parlem::phraseAt(state_.index, english());
   const int screenW = renderer.getScreenWidth();
   const int screenH = renderer.getScreenHeight();
   const int bottom = screenH - kBar;
@@ -367,9 +371,9 @@ void ParlemActivity::drawDiccionari() {
     renderer.drawText(NOTOSERIF_18_FONT_ID, (kColumn - w) / 2, 140, number, true, Face::BOLD);
   }
   char of[16];
-  std::snprintf(of, sizeof(of), "DE %d", parlem::countIn(state_.section));
+  std::snprintf(of, sizeof(of), lang::pick("OF %d", "DE %d"), parlem::countIn(state_.section));
   renderer.drawText(toybox::kTileFontId, (kColumn - renderer.getTextWidth(toybox::kTileFontId, of)) / 2, 240, of);
-  const char* topic = parlem::kTopics[p.topic];
+  const char* topic = parlem::topicName(p.topic, english());
   renderer.drawText(toybox::kTileFontId, (kColumn - renderer.getTextWidth(toybox::kTileFontId, topic)) / 2, 40, topic);
   renderer.fillRect(kColumn, 36, 2, bottom - 36 - 16, true);
 
@@ -390,11 +394,11 @@ void ParlemActivity::drawDiccionari() {
 
 // The tip: the phrase again, smaller, and what there is to know about it.
 void ParlemActivity::drawTip() {
-  const parlem::Phrase& p = parlem::kPhrases[state_.index];
+  const parlem::Phrase p = parlem::phraseAt(state_.index, english());
   const int width = renderer.getScreenWidth() - 2 * kMargin;
   const int height = renderer.getScreenHeight();
   renderer.drawText(toybox::kTileFontId, kMargin, 24, "TIP");
-  const char* back = "TOCA PARA VOLVER";
+  const char* back = lang::pick("TAP TO GO BACK", "TOCA PARA VOLVER");
   renderer.drawText(toybox::kTileFontId, kMargin + width - renderer.getTextWidth(toybox::kTileFontId, back), 24, back);
 
   std::vector<std::string> ca;
@@ -430,8 +434,8 @@ void ParlemActivity::drawMenu() {
   const int screenW = renderer.getScreenWidth();
   const int cellW = (screenW - 2 * kMenuEdge - (kMenuCols - 1) * kMenuGap) / kMenuCols;
   const int cellH = (renderer.getScreenHeight() - kMenuTop - 12) / kMenuRows;
-  renderer.drawText(NOTOSERIF_12_FONT_ID, kMenuEdge, 10, "Secciones", true, Face::BOLD);
-  const char* back = "ATRÁS PARA VOLVER";
+  renderer.drawText(NOTOSERIF_12_FONT_ID, kMenuEdge, 10, lang::pick("Sections", "Secciones"), true, Face::BOLD);
+  const char* back = lang::pick("BACK TO RETURN", "ATRÁS PARA VOLVER");
   renderer.drawText(toybox::kTileFontId, screenW - kMenuEdge - renderer.getTextWidth(toybox::kTileFontId, back), 24,
                     back);
 
@@ -447,7 +451,7 @@ void ParlemActivity::drawMenu() {
     }
     char count[8];
     std::snprintf(count, sizeof(count), "%d", parlem::countIn(section));
-    renderer.drawText(NOTOSERIF_12_FONT_ID, x + 16, y + textTop, parlem::sectionName(section), !chosen);
+    renderer.drawText(NOTOSERIF_12_FONT_ID, x + 16, y + textTop, parlem::sectionName(section, english()), !chosen);
     renderer.drawText(NOTOSERIF_12_FONT_ID, x + cellW - 16 - renderer.getTextWidth(NOTOSERIF_12_FONT_ID, count),
                       y + textTop, count, !chosen);
   }
