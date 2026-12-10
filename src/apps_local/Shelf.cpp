@@ -47,7 +47,6 @@
 #include "kakuro/KakuroActivity.h"
 #include "kids/KidsActivity.h"
 #include "knucklebones/KnucklebonesActivity.h"
-#include "learn/LearnActivity.h"
 #include "linernotes/LinerNotesActivity.h"
 #include "logic/LogicActivity.h"
 #include "mancala/MancalaActivity.h"
@@ -99,7 +98,7 @@ namespace {
 // item's `category` is an index into its folder's list; the folder screen adds
 // a tab before them (the favourites and what was last opened) and one after
 // (everything).
-constexpr const char* kGameTabs[] = {"TABLERO", "CARTAS", "LOGICA", "PALABRA", "GRUPO", "ILYA", "A DOS"};
+constexpr const char* kGameTabs[] = {"TABLERO", "CARTAS", "LOGICA", "PALABRA", "GRUPO", "KIDS", "A DOS"};
 // A DOS cuts across the kinds: the games two people can play on this one
 // screen, each of which keeps its own tab as well.
 constexpr uint8_t kTwo = 6;
@@ -188,33 +187,33 @@ constexpr shelf::Item kGames[] = {
      "Problemas de Lichess desde un paquete en la tarjeta: la dificultad sigue tu nivel, con pistas, reto diario y "
      "estadísticas."},
     {"MISTERIOS", &icon_mystery_32, &MysteryActivity::create, 2, false, "Seis casos de detective",
-     "En castellano: interrogas a cuatro sospechosos, registras tres lugares y acusas cuando tienes motivo, ocasión y "
+     "Interrogas a cuatro sospechosos, registras tres lugares y acusas cuando tienes motivo, ocasión y "
      "coartada rota."},
-    {"ILYA", &icon_kids_32, &KidsActivity::create, 5, false, "Los diez juegos, con dibujos",
-     "La página que usa el niño: los diez juegos en catalán, cada uno con su dibujo para tocar. Cada juego tiene "
-     "además su propia entrada en esta pestaña."},
-    {"DIBUIXOS", &icon_ilya_cards_32, &KidsActivity::createCards, 5, false, "Ilya: láminas con su nombre",
-     "Un dibujo grande y su nombre en catalán; se pasa de uno a otro con un toque."},
-    {"ON ES?", &icon_ilya_find_32, &KidsActivity::createFind, 5, false, "Ilya: busca el dibujo",
+    {"KIDS", &icon_kids_32, &KidsActivity::create, 5, false, "Los diez juegos, con dibujos",
+     "La página para los más pequeños: los diez juegos, cada uno con su dibujo para tocar, en castellano, catalán o "
+     "inglés según el idioma del lector. Cada juego tiene además su propia entrada en esta pestaña."},
+    {"DIBUIXOS", &icon_ilya_cards_32, &KidsActivity::createCards, 5, false, "Láminas con su nombre",
+     "Un dibujo grande y su nombre; se pasa de uno a otro con un toque."},
+    {"ON ES?", &icon_ilya_find_32, &KidsActivity::createFind, 5, false, "Busca el dibujo",
      "Se pide un dibujo por su nombre y hay que tocarlo entre cuatro. Un fallo no cuesta nada: se vuelve a "
      "preguntar."},
-    {"PARELLES", &icon_ilya_match_32, &KidsActivity::createMatch, 5, false, "Ilya: toca el que es igual",
+    {"PARELLES", &icon_ilya_match_32, &KidsActivity::createMatch, 5, false, "Toca el que es igual",
      "Se enseña un dibujo y hay que tocar el que es igual entre cuatro."},
-    {"LLETRES", &icon_ilya_letters_32, &KidsActivity::createLetters, 5, false, "Ilya: el abecedario",
-     "Cada letra, en grande, con un dibujo cuyo nombre en catalán empieza por ella."},
-    {"NOMBRES", &icon_ilya_count_32, &KidsActivity::createCount, 5, false, "Ilya: cuenta hasta seis",
+    {"LLETRES", &icon_ilya_letters_32, &KidsActivity::createLetters, 5, false, "El abecedario",
+     "Cada letra, en grande, con un dibujo cuyo nombre empieza por ella."},
+    {"NOMBRES", &icon_ilya_count_32, &KidsActivity::createCount, 5, false, "Cuenta hasta seis",
      "Salen de uno a seis dibujos y hay que tocar el número que son."},
-    {"EL TALP", &icon_ilya_mole_32, &KidsActivity::createMole, 5, false, "Ilya: toca al topo",
+    {"EL TALP", &icon_ilya_mole_32, &KidsActivity::createMole, 5, false, "Toca al topo",
      "El topo asoma por un agujero y hay que tocarlo. Se elige cuántos agujeros, quién asoma, cuánto tarda en "
      "esconderse y si suena."},
-    {"MEMORIA", &icon_ilya_memory_32, &KidsActivity::createMemory, 5, false, "Ilya: parejas boca abajo",
+    {"MEMORIA", &icon_ilya_memory_32, &KidsActivity::createMemory, 5, false, "Parejas boca abajo",
      "Levanta dos cartas y recuerda dónde está cada una. De 6 a 24 cartas, nueve temas, para uno o dos jugadores.",
      kTwo},
-    {"SUMES", &icon_ilya_sums_32, &KidsActivity::createSums, 5, false, "Ilya: contar, sumar y restar",
+    {"SUMES", &icon_ilya_sums_32, &KidsActivity::createSums, 5, false, "Contar, sumar y restar",
      "Contar, sumar, restar, más o menos y qué número falta, hasta 5, 10 o 20."},
-    {"LABERINT", &icon_ilya_maze_32, &KidsActivity::createMaze, 5, false, "Ilya: sal del laberinto",
+    {"LABERINT", &icon_ilya_maze_32, &KidsActivity::createMaze, 5, false, "Sal del laberinto",
      "Un laberinto nuevo cada vez, en cuatro tamaños, con pistas y estrellas."},
-    {"PUNTS", &icon_ilya_dots_32, &KidsActivity::createDots, 5, false, "Ilya: une los puntos",
+    {"PUNTS", &icon_ilya_dots_32, &KidsActivity::createDots, 5, false, "Une los puntos",
      "Cuarenta y cuatro dibujos para unir, en tres dificultades, con números, letras o de dos en dos."},
     {"PINTA", &icon_pinta_32, &PaintActivity::create, 5, false, "Pintar con el dedo",
      "Trazo fino, trazo gordo, sellos de dibujos, goma y hoja nueva. Sin letras."},
@@ -239,9 +238,8 @@ constexpr shelf::Item kApps[] = {
     {"DISCOVER", &icon_discover_32, &DiscoverActivity::create, 1, true, "Lo nuevo de GitHub",
      "Repositorios nuevos con más estrellas, filtrados por tema, lenguaje y antigüedad; con ficha, README y lista de "
      "guardados."},
-    {"APRENDE", &icon_learn_32, &LearnActivity::create, 2, false, "Una lección de 5 min al día",
-     "Una idea de matemáticas, economía, electrónica o IA con un ejemplo y una pregunta. Cuarenta lecciones y racha "
-     "diaria."},
+    // APRENDE (learn/) is off the shelf for now: its lessons are not yet up to
+    // the rest. The code stays, to come back once they are.
     {"EFEMERIDES", &icon_history_32, &HistoryActivity::create, 0, true, "Qué pasó un día como hoy",
      "Un hecho de ciencia, uno de historia y uno de cultura en portada, y la lista completa del día detrás. De "
      "Wikipedia en español."},

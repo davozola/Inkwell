@@ -15,6 +15,7 @@
 #include "../ui/ToyboxTheme.h"
 #include "KidsDots.h"
 #include "KidsPictures.h"
+#include "KidsLang.h"
 
 namespace kidsmoreui {
 
@@ -210,7 +211,7 @@ void drawWin(GfxRenderer& r, const int pictureIndex, const char* big, const char
   pictureIn(r, pictureIndex, cx, 330, 288);
   text(r, kLarge, cx, 540, big);
   if (small[0]) text(r, kUi, cx, 620, small);
-  text(r, kTile, cx, bottom - 20, "TOCA PER TORNAR A JUGAR");
+  text(r, kTile, cx, bottom - 20, kids::say("TOCA PER TORNAR A JUGAR"));
 }
 
 bool inside(const int x, const int y, const int rx, const int ry, const int rw, const int rh) {
@@ -220,7 +221,7 @@ bool inside(const int x, const int y, const int rx, const int ry, const int rw, 
 // --- MEMORIA -------------------------------------------------------------------
 
 class MemoryMini final : public Mini {
-  const char* title() const override { return "MEMORIA"; }
+  const char* title() const override { return kids::say("MEMORIA"); }
   const char* file() const override { return "/.crosspoint/ilya-memoria.cfg"; }
   const Option* options() const override { return memory::kOptions; }
   int optionCount() const override { return memory::OptCount; }
@@ -316,21 +317,21 @@ class MemoryMini final : public Mini {
       char line[48];
       if (game_.players == 2) {
         if (game_.score[0] == game_.score[1]) {
-          std::snprintf(line, sizeof(line), "EMPAT: %d A %d", game_.score[0] % 100, game_.score[1] % 100);
+          std::snprintf(line, sizeof(line), kids::say("EMPAT: %d A %d"), game_.score[0] % 100, game_.score[1] % 100);
         } else {
-          std::snprintf(line, sizeof(line), "GUANYA EL JUGADOR %d", game_.score[0] > game_.score[1] ? 1 : 2);
+          std::snprintf(line, sizeof(line), kids::say("GUANYA EL JUGADOR %d"), game_.score[0] > game_.score[1] ? 1 : 2);
         }
       } else {
-        std::snprintf(line, sizeof(line), "EN %d INTENTS", game_.moves % 1000);
+        std::snprintf(line, sizeof(line), kids::say("EN %d INTENTS"), game_.moves % 1000);
       }
-      drawWin(r, 21, "MOLT BE!", line, bottom(r));
+      drawWin(r, 21, kids::say("MOLT BE!"), line, bottom(r));
       return;
     }
     // The head: whose turn, or how many tries.
     char head[40];
     if (game_.players == 2) {
       for (int p = 0; p < 2; ++p) {
-        std::snprintf(head, sizeof(head), "JUGADOR %d: %d", p + 1, game_.score[p] % 100);
+        std::snprintf(head, sizeof(head), kids::say("JUGADOR %d: %d"), p + 1, game_.score[p] % 100);
         const int x = p == 0 ? toybox::kMargin : width / 2 + 4;
         const int w = width / 2 - toybox::kMargin - 4;
         const bool turn = game_.turn == p;
@@ -338,11 +339,11 @@ class MemoryMini final : public Mini {
         text(r, kTile, x + w / 2, 6 + (kTopBar - 10) / 2, head, !turn);
       }
     } else if (game_.peeking) {
-      text(r, kTile, width / 2, kTopBar / 2, "MIRA-LES BE I TOCA PER AMAGAR-LES");
+      text(r, kTile, width / 2, kTopBar / 2, kids::say("MIRA-LES BE I TOCA PER AMAGAR-LES"));
     } else {
-      std::snprintf(head, sizeof(head), "PARELLES %d DE %d", game_.found % 100, (game_.count / 2) % 100);
+      std::snprintf(head, sizeof(head), kids::say("PARELLES %d DE %d"), game_.found % 100, (game_.count / 2) % 100);
       textLeft(r, kTile, toybox::kMargin, kTopBar / 2, head);
-      std::snprintf(head, sizeof(head), "INTENTS %d", game_.moves % 1000);
+      std::snprintf(head, sizeof(head), kids::say("INTENTS %d"), game_.moves % 1000);
       r.drawText(
           toybox::kTileFontId, width - toybox::kMargin - r.getTextWidth(toybox::kTileFontId, head),
           kTopBar / 2 - toybox::kTileCut.inkHeight / 2 - (toybox::kTileCut.ascender - toybox::kTileCut.inkHeight), head,
@@ -376,7 +377,7 @@ class MemoryMini final : public Mini {
 // --- SUMES ---------------------------------------------------------------------
 
 class SumsMini final : public Mini {
-  const char* title() const override { return "SUMES"; }
+  const char* title() const override { return kids::say("SUMES"); }
   const char* file() const override { return "/.crosspoint/ilya-sumes.cfg"; }
   const Option* options() const override { return sums::kOptions; }
   int optionCount() const override { return sums::OptCount; }
@@ -458,11 +459,11 @@ class SumsMini final : public Mini {
     const int inner = width - 2 * toybox::kMargin;
     const int cx = width / 2;
     const sums::Round& q = round_;
-    const char* ask = "QUANTS N'HI HA?";
-    if (q.kind == sums::Kind::Add) ask = "QUANTS EN FAN?";
-    if (q.kind == sums::Kind::Take) ask = "QUANTS EN QUEDEN?";
-    if (q.kind == sums::Kind::More) ask = q.fewer ? "ON N'HI HA MENYS?" : "ON N'HI HA MES?";
-    if (q.kind == sums::Kind::Missing) ask = "QUIN NOMBRE FALTA?";
+    const char* ask = kids::say("QUANTS N'HI HA?");
+    if (q.kind == sums::Kind::Add) ask = kids::say("QUANTS EN FAN?");
+    if (q.kind == sums::Kind::Take) ask = kids::say("QUANTS EN QUEDEN?");
+    if (q.kind == sums::Kind::More) ask = q.fewer ? kids::say("ON N'HI HA MENYS?") : kids::say("ON N'HI HA MES?");
+    if (q.kind == sums::Kind::Missing) ask = kids::say("QUIN NOMBRE FALTA?");
     text(r, kUi, cx, kTopBar / 2 + 14, ask);
 
     if (q.kind == sums::Kind::More) {
@@ -579,7 +580,7 @@ class SumsMini final : public Mini {
 // --- LABERINT ------------------------------------------------------------------
 
 class MazeMini final : public Mini {
-  const char* title() const override { return "LABERINT"; }
+  const char* title() const override { return kids::say("LABERINT"); }
   const char* file() const override { return "/.crosspoint/ilya-laberint.cfg"; }
   const Option* options() const override { return maze::kOptions; }
   int optionCount() const override { return maze::OptCount; }
@@ -634,11 +635,11 @@ class MazeMini final : public Mini {
     if (maze_.done()) {
       char line[48];
       if (maze_.starCount > 0) {
-        std::snprintf(line, sizeof(line), "%d PASSOS I %d ESTRELLES", maze_.steps % 10000, maze_.taken % 10);
+        std::snprintf(line, sizeof(line), kids::say("%d PASSOS I %d ESTRELLES"), maze_.steps % 10000, maze_.taken % 10);
       } else {
-        std::snprintf(line, sizeof(line), "EN %d PASSOS", maze_.steps % 10000);
+        std::snprintf(line, sizeof(line), kids::say("EN %d PASSOS"), maze_.steps % 10000);
       }
-      drawWin(r, pair_.goal, "HAS ARRIBAT!", line, bottom(r));
+      drawWin(r, pair_.goal, kids::say("HAS ARRIBAT!"), line, bottom(r));
       return;
     }
     char head[32];
@@ -649,12 +650,12 @@ class MazeMini final : public Mini {
         if (i >= maze_.taken) star(r, sx, kTopBar / 2, 8, false);
       }
     } else {
-      std::snprintf(head, sizeof(head), "PASSOS %d", maze_.steps % 10000);
+      std::snprintf(head, sizeof(head), kids::say("PASSOS %d"), maze_.steps % 10000);
       textLeft(r, kTile, toybox::kMargin, kTopBar / 2, head);
     }
     const int hintW = 150;
     r.drawRoundedRect(width - toybox::kMargin - hintW, 5, hintW, kTopBar - 10, 2, 8, true);
-    text(r, kTile, width - toybox::kMargin - hintW / 2, kTopBar / 2, "UNA PISTA");
+    text(r, kTile, width - toybox::kMargin - hintW / 2, kTopBar / 2, kids::say("UNA PISTA"));
 
     const Board b = board(r);
     const int wall = b.cell >= 70 ? 5 : b.cell >= 50 ? 4 : 3;
@@ -702,7 +703,7 @@ class MazeMini final : public Mini {
 // --- PUNTS ---------------------------------------------------------------------
 
 class DotsMini final : public Mini {
-  const char* title() const override { return "PUNTS"; }
+  const char* title() const override { return kids::say("PUNTS"); }
   const char* file() const override { return "/.crosspoint/ilya-punts.cfg"; }
   const Option* options() const override { return dots::kOptions; }
   int optionCount() const override { return dots::OptCount; }
@@ -776,14 +777,14 @@ class DotsMini final : public Mini {
       const char* word = kids::wordOf(picture);
       text(r, fitting(r, word, width - 2 * toybox::kMargin, 120, kHuge), cx, kTop + 96 * kScale + 90, word);
       starRow(r, stars_, cx, bottom(r) - 60);
-      text(r, kTile, cx, bottom(r) - 18, "TOCA PER FER-NE UN ALTRE");
+      text(r, kTile, cx, bottom(r) - 18, kids::say("TOCA PER FER-NE UN ALTRE"));
       return;
     }
 
     char head[40];
-    std::snprintf(head, sizeof(head), "PUNT %d DE %d", (game_.joined + 1) % 100, count % 100);
+    std::snprintf(head, sizeof(head), kids::say("PUNT %d DE %d"), (game_.joined + 1) % 100, count % 100);
     textLeft(r, kTile, toybox::kMargin, kTopBar / 2, head);
-    const char* ask = "QUE SORTIRA?";
+    const char* ask = kids::say("QUE SORTIRA?");
     r.drawText(toybox::kTileFontId, width - toybox::kMargin - r.getTextWidth(toybox::kTileFontId, ask),
                kTopBar / 2 - toybox::kTileCut.inkHeight / 2 - (toybox::kTileCut.ascender - toybox::kTileCut.inkHeight),
                ask, true);
@@ -844,14 +845,14 @@ class DotsMini final : public Mini {
 const char* nameOf(const Which which) {
   switch (which) {
     case Which::Sums:
-      return "SUMES";
+      return kids::say("SUMES");
     case Which::Maze:
-      return "LABERINT";
+      return kids::say("LABERINT");
     case Which::Dots:
-      return "PUNTS";
+      return kids::say("PUNTS");
     case Which::Memory:
     default:
-      return "MEMORIA";
+      return kids::say("MEMORIA");
   }
 }
 
@@ -959,14 +960,14 @@ void Mini::draw(toybox::Screen& screen, GfxRenderer& renderer) {
     const Option& option = options()[i];
     lab::button(screen, lab::rect(x, y, inner, rowH), "", static_cast<fui::ActionId>(ActionOption + i), 0, false,
                 false);
-    lab::caption(screen, x + 18, y + 12, inner - 36, option.name);
-    lab::value(screen, x + 18, y + 12 + toybox::kTileCut.inkHeight + 10, inner - 36, option.values[values_[i]]);
+    lab::caption(screen, x + 18, y + 12, inner - 36, kids::say(option.name));
+    lab::value(screen, x + 18, y + 12 + toybox::kTileCut.inkHeight + 10, inner - 36, kids::say(option.values[values_[i]]));
     y += rowH + 10;
   }
   const int playH = 96;
   const int playY = bottom(renderer) - playH;
   if (playY - y >= 110) picture(renderer, face(), width / 2, y + (playY - y) / 2, 1);
-  lab::button(screen, lab::rect(x, playY, inner, playH), "JUGAR", ActionPlay, 0, true, false);
+  lab::button(screen, lab::rect(x, playY, inner, playH), kids::say("JUGAR"), ActionPlay, 0, true, false);
 }
 
 }  // namespace kidsmoreui

@@ -92,26 +92,24 @@ constexpr English kEnglish[] = {
      "and stats."},
     {"MISTERIOS", "MYSTERIES", "Six detective cases",
      "Question four suspects, search three places and accuse once you have motive, means and a broken alibi."},
-    {"ILYA", nullptr, "Ten picture games for little ones",
-     "The page a small child uses: ten games in Catalan, each with its own picture to tap. Each game also has its "
-     "own entry in this tab."},
-    {"DIBUIXOS", nullptr, "Ilya: pictures and their names",
-     "A big picture and its name in Catalan; one tap moves to the next."},
-    {"ON ES?", nullptr, "Ilya: find the picture",
+    {"KIDS", nullptr, "Ten picture games for little ones",
+     "The page for the youngest: ten games, each with its own picture to tap, in English, Spanish or Catalan "
+     "following the device language. Each game also has its own entry in this tab."},
+    {"DIBUIXOS", nullptr, "Pictures and their names", "A big picture and its name; one tap moves to the next."},
+    {"ON ES?", nullptr, "Find the picture",
      "A picture is asked for by name and you tap it among four. A miss costs nothing: it just asks again."},
-    {"PARELLES", nullptr, "Ilya: tap the one that matches", "A picture is shown and you tap the matching one among four."},
-    {"LLETRES", nullptr, "Ilya: the alphabet",
-     "Each letter, big, with a picture whose Catalan name starts with it."},
-    {"NOMBRES", nullptr, "Ilya: count to six", "One to six pictures appear and you tap how many there are."},
-    {"EL TALP", nullptr, "Ilya: whack the mole",
+    {"PARELLES", nullptr, "Tap the one that matches", "A picture is shown and you tap the matching one among four."},
+    {"LLETRES", nullptr, "The alphabet", "Each letter, big, with a picture whose name starts with it."},
+    {"NOMBRES", nullptr, "Count to six", "One to six pictures appear and you tap how many there are."},
+    {"EL TALP", nullptr, "Whack the mole",
      "The mole pops out of a hole and you tap it. Choose how many holes, who pops out, how fast it hides and "
      "whether it makes a sound."},
-    {"MEMORIA", nullptr, "Ilya: pairs face down",
+    {"MEMORIA", nullptr, "Pairs face down",
      "Turn over two cards and remember where each one is. 6 to 24 cards, nine themes, one or two players."},
-    {"SUMES", nullptr, "Ilya: count, add, take away",
+    {"SUMES", nullptr, "Count, add, take away",
      "Counting, adding, taking away, more or less and the missing number, up to 5, 10 or 20."},
-    {"LABERINT", nullptr, "Ilya: find the way out", "A new maze every time, in four sizes, with hints and stars."},
-    {"PUNTS", nullptr, "Ilya: join the dots",
+    {"LABERINT", nullptr, "Find the way out", "A new maze every time, in four sizes, with hints and stars."},
+    {"PUNTS", nullptr, "Join the dots",
      "Forty-four pictures to join, in three levels, by numbers, letters or counting in twos."},
     {"PINTA", nullptr, "Finger painting", "Thin line, thick line, picture stamps, eraser and a new page. No letters."},
     {"SLITHERLINK", nullptr, "One closed loop between dots",
@@ -210,13 +208,24 @@ const English* find(const char* key) {
 }
 
 constexpr const char* kTabsEn[][2] = {
-    {"TABLERO", "BOARD"}, {"CARTAS", "CARDS"}, {"LOGICA", "LOGIC"},  {"PALABRA", "WORDS"}, {"GRUPO", "PARTY"},
+    {"TABLERO", "BOARD"}, {"CARTAS", "CARDS"}, {"LOGICA", "LOGIC"},  {"PALABRA", "WORDS"}, {"GRUPO", "PARTY"}, {"KIDS", "KIDS"},
     {"A DOS", "TWO"},     {"INFO", "INFO"},    {"LEER", "READ"},     {"APRENDER", "LEARN"}, {"UTIL", "TOOLS"},
 };
 
 }  // namespace
 
 const char* titleOf(const Item& item) {
+  // The children's games carry their own names in each language: Catalan, the
+  // identity, Spanish and English.
+  static const char* const kKids[][3] = {
+      {"DIBUIXOS", "DIBUJOS", "PICTURES"}, {"ON ES?", "BUSCA", "FIND IT"},     {"PARELLES", "PAREJAS", "MATCH"},
+      {"LLETRES", "LETRAS", "LETTERS"},    {"NOMBRES", "NUMEROS", "NUMBERS"}, {"EL TALP", "EL TOPO", "THE MOLE"},
+      {"MEMORIA", "MEMORIA", "MEMORY"},    {"SUMES", "SUMAS", "SUMS"},        {"LABERINT", "LABERINTO", "MAZE"},
+      {"PUNTS", "PUNTOS", "DOTS"},         {"PINTA", "PINTA", "PAINT"},
+  };
+  for (const auto& k : kKids) {
+    if (strcmp(k[0], item.title) == 0) return lang::catalan() ? k[0] : lang::spanish() ? k[1] : k[2];
+  }
   if (lang::spanish()) return item.title;
   const English* e = find(item.title);
   return e && e->title ? e->title : item.title;

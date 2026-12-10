@@ -16,7 +16,8 @@ const char* wordOf(int picture);
 
 enum class Game : uint8_t { Cards = 0, Find = 1, Match = 2, Letters = 3, Count = 4, Mole = 5 };
 constexpr int kGames = 6;
-const char* gameName(Game game);
+const char* gameName(Game game);  // in the current language (KidsLang.h)
+const char* gameNameCa(Game game);  // the Catalan one, which is also its identity
 // The picture that stands for a game on the menu; -1 for one that draws its own.
 int gamePicture(Game game);
 

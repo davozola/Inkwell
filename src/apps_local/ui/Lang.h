@@ -13,6 +13,12 @@ inline bool spanish() {
   return l == Language::ES || l == Language::CA || l == Language::CAV;
 }
 
+// Catalan or Valencian, for the few apps that have a Catalan of their own.
+inline bool catalan() {
+  const Language l = I18N.getLanguage();
+  return l == Language::CA || l == Language::CAV;
+}
+
 inline const char* pick(const char* en, const char* es) { return spanish() ? es : en; }
 
 }  // namespace lang

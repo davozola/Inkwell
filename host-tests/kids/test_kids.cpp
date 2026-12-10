@@ -3,8 +3,10 @@
 
 #include <cstdio>
 #include <cstring>
+#include <initializer_list>
 
 #include "KidsCore.h"
+#include "KidsLang.h"
 
 namespace {
 int failures = 0;
@@ -19,10 +21,13 @@ void check(const bool ok, const char* what) {
 int main() {
   using namespace kids;
 
+  // The words, letters and names hold in each of the three languages.
+  for (const Lang language : {Lang::Catalan, Lang::Spanish, Lang::English}) {
+  setLang(language);
   for (int i = 0; i < kPictures; ++i) {
     const char* w = wordOf(i);
     check(w[0] != 0, "every picture has a word");
-    for (const char* c = w; *c; ++c) check(*c >= 'A' && *c <= 'Z', "words are plain capitals");
+    for (const char* c = w; *c; ++c) check((*c >= 'A' && *c <= 'Z') || (*c == ' ' && c != w), "words are plain capitals");
     for (int k = 0; k < i; ++k) check(std::strcmp(w, wordOf(k)) != 0, "no word twice");
   }
   check(wordOf(-1)[0] == 0 && wordOf(kPictures)[0] == 0, "out of range is empty");
@@ -35,6 +40,15 @@ int main() {
     check(gameName(static_cast<Game>(g))[0] != 0, "every game is named");
     check(gamePicture(static_cast<Game>(g)) < kPictures, "every game has a picture");
   }
+  check(letterCount() >= 18, "at least eighteen letters");
+  }
+  setLang(Lang::Catalan);
+  setLang(Lang::English);
+  check(std::strcmp(say("EL TALP"), "THE MOLE") == 0 && std::strcmp(wordOf(0), "CAT") == 0, "english");
+  setLang(Lang::Spanish);
+  check(std::strcmp(say("MOLT BE!"), "MUY BIEN!") == 0 && std::strcmp(wordOf(23), "ARBOLITO") == 0, "spanish");
+  setLang(Lang::Catalan);
+  check(std::strcmp(say("MOLT BE!"), "MOLT BE!") == 0 && std::strcmp(wordOf(0), "GAT") == 0, "catalan");
 
   Rng rng;
   rng.state = 42;

@@ -1,5 +1,7 @@
 #include "KidsCore.h"
 
+#include "KidsLang.h"
+
 namespace kids {
 
 namespace {
@@ -12,6 +14,21 @@ constexpr const char* kWords[kPictures] = {
     "REGAL",   "GUITARRA", "GALETA", "PIZZA",     "DAU",    "MAPA",    "NOTA",   "IMANT",    "JOC",
 };
 
+constexpr const char* kWordsEs[kPictures] = {
+    "GATO",   "PERRO",  "PEZ",      "PAJARITO", "CONEJO",      "TORTUGA",  "CARACOL",  "ARDILLA", "RATA",
+    "GUSANO", "MANZANA", "CEREZA",  "ZANAHORIA", "COCHE",      "TREN",     "BICI",     "BARCO",   "COHETE",
+    "TRACTOR", "SOL",    "LUNA",    "ESTRELLA", "FLOR",        "ARBOLITO", "CASA",     "CORAZONCITO", "LLAVE",
+    "HELADO", "HUEVO",   "LIBRO",   "CAMA",     "OJO",         "HOJA",     "FUEGO",    "GOTA",    "CAMPANA",
+    "REGALO", "GUITARRA", "GALLETA", "PIZZA",   "DADO",        "MAPA",     "NOTA",     "IMANCITO", "MANDO",
+};
+constexpr const char* kWordsEn[kPictures] = {
+    "CAT",     "DOG",    "FISH",   "BIRD",   "RABBIT",  "TURTLE", "SNAIL",  "SQUIRREL", "RAT",
+    "WORM",    "APPLE",  "CHERRY", "CARROT", "CAR",     "TRAIN",  "BIKE",   "BOAT",     "ROCKET",
+    "TRACTOR", "SUN",    "MOON",   "STAR",   "FLOWER",  "TREE",   "HOUSE",  "HEART",    "KEY",
+    "ICE CREAM", "EGG",  "BOOK",   "BED",    "EYE",     "LEAF",   "FIRE",   "DROP",     "BELL",
+    "PRESENT", "GUITAR", "COOKIE", "PIZZA",  "DICE",    "MAP",    "NOTE",   "MAGNET",   "GAMEPAD",
+};
+
 // One picture a letter, the plainest word for it.
 struct Letter {
   char letter;
@@ -22,12 +39,38 @@ constexpr Letter kLetters[] = {
     {'M', 41}, {'N', 42}, {'O', 3},  {'P', 10}, {'R', 8},  {'S', 19}, {'T', 14}, {'U', 31}, {'V', 16},
 };
 constexpr int kLetterCount = sizeof(kLetters) / sizeof(kLetters[0]);
+constexpr Letter kLettersEs[] = {
+    {'A', 7},  {'B', 16}, {'C', 24}, {'D', 40}, {'E', 21}, {'F', 22}, {'G', 0},  {'H', 28}, {'I', 43},
+    {'L', 20}, {'M', 10}, {'N', 42}, {'O', 31}, {'P', 1},  {'R', 8},  {'S', 19}, {'T', 14}, {'Z', 12},
+};
+constexpr Letter kLettersEn[] = {
+    {'A', 10}, {'B', 29}, {'C', 0},  {'D', 1},  {'E', 28}, {'F', 2},  {'G', 37}, {'H', 24}, {'I', 27},
+    {'K', 26}, {'L', 32}, {'M', 20}, {'N', 42}, {'P', 39}, {'R', 4},  {'S', 19}, {'T', 14}, {'W', 9},
+};
+
+const Letter* letters(int& count) {
+  if (gLang == Lang::Spanish) {
+    count = sizeof(kLettersEs) / sizeof(kLettersEs[0]);
+    return kLettersEs;
+  }
+  if (gLang == Lang::English) {
+    count = sizeof(kLettersEn) / sizeof(kLettersEn[0]);
+    return kLettersEn;
+  }
+  count = kLetterCount;
+  return kLetters;
+}
 
 }  // namespace
 
-const char* wordOf(const int picture) { return picture >= 0 && picture < kPictures ? kWords[picture] : ""; }
+const char* wordOf(const int picture) {
+  if (picture < 0 || picture >= kPictures) return "";
+  return (gLang == Lang::Spanish ? kWordsEs : gLang == Lang::English ? kWordsEn : kWords)[picture];
+}
 
-const char* gameName(const Game game) {
+const char* gameName(const Game game) { return say(gameNameCa(game)); }
+
+const char* gameNameCa(const Game game) {
   switch (game) {
     case Game::Find:
       return "ON ES?";
@@ -130,9 +173,21 @@ Round dealCount(Rng& rng, const int avoidCount) {
   return r;
 }
 
-int letterCount() { return kLetterCount; }
-char letterAt(const int index) { return index >= 0 && index < kLetterCount ? kLetters[index].letter : '?'; }
-int pictureOfLetter(const int index) { return index >= 0 && index < kLetterCount ? kLetters[index].picture : 0; }
+int letterCount() {
+  int n = 0;
+  letters(n);
+  return n;
+}
+char letterAt(const int index) {
+  int n = 0;
+  const Letter* l = letters(n);
+  return index >= 0 && index < n ? l[index].letter : '?';
+}
+int pictureOfLetter(const int index) {
+  int n = 0;
+  const Letter* l = letters(n);
+  return index >= 0 && index < n ? l[index].picture : 0;
+}
 
 int step(const int current, const int direction, const int size) {
   if (size <= 0) return 0;

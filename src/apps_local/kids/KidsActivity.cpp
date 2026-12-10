@@ -10,6 +10,8 @@
 #include "../ui/ToyboxFonts.h"
 #include "../ui/ToyboxTheme.h"
 #include "MoleScreens.h"
+#include "../ui/Lang.h"
+#include "KidsLang.h"
 
 // The Buzzer library is in the device builds' lib_deps; the browser build does
 // not have it, and a board without a buzzer links stubs whose begin() is false.
@@ -77,6 +79,7 @@ std::unique_ptr<Activity> KidsActivity::createDots(GfxRenderer& renderer, Mapped
 
 void KidsActivity::onEnter() {
   Activity::onEnter();
+  kids::setLang(lang::catalan() ? kids::Lang::Catalan : lang::spanish() ? kids::Lang::Spanish : kids::Lang::English);
   toybox::ensureFonts(renderer);
   rng_.state = static_cast<uint32_t>(millis()) * 2654435761u + 1u;
   view_ = View::Menu;
@@ -452,7 +455,7 @@ void KidsActivity::render(RenderLock&&) {
   }
 
   interactionsReady_ = true;
-  toybox::reportOverflow(interactions_, "Ilya");
+  toybox::reportOverflow(interactions_, "Kids");
   const auto labels = mappedInput.mapLabels("Back", "", "", "");
   GUI.drawButtonHints(renderer, labels.btn1, labels.btn2, labels.btn3, labels.btn4);
   if ((view_ == View::MolePlay || view_ == View::Mini) && !cleanNext_ && ++fastPaints_ >= kCleanAfterPaints) {

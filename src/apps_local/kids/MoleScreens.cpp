@@ -7,6 +7,7 @@
 #include "../ui/ToyboxFormat.h"
 #include "../ui/ToyboxLab.h"
 #include "MoleArt.h"
+#include "KidsLang.h"
 
 namespace moleui {
 
@@ -152,7 +153,7 @@ void drawIcon(GfxRenderer& renderer, const int cx, const int cy) {
 }
 
 void buildSetup(toybox::Screen& screen, GfxRenderer& renderer, const mole::Config& config) {
-  lab::chrome(screen, "EL TALP");
+  lab::chrome(screen, kids::say("EL TALP"));
   const int width = screen.device().width;
   const int x = toybox::kMargin;
   const int inner = width - x * 2;
@@ -170,13 +171,13 @@ void buildSetup(toybox::Screen& screen, GfxRenderer& renderer, const mole::Confi
   int y = heroTop + 208 + 6;
   const int rowH = 58;
   const int gap = 8;
-  choice(screen, renderer, lab::rect(x, y, inner, rowH), "FORATS", mole::holesName(config), ActionHoles);
+  choice(screen, renderer, lab::rect(x, y, inner, rowH), kids::say("FORATS"), mole::holesName(config), ActionHoles);
   y += rowH + gap;
-  choice(screen, renderer, lab::rect(x, y, inner, rowH), "QUI SURT", mole::whoName(config), ActionWho);
+  choice(screen, renderer, lab::rect(x, y, inner, rowH), kids::say("QUI SURT"), mole::whoName(config), ActionWho);
   y += rowH + gap;
-  choice(screen, renderer, lab::rect(x, y, inner, rowH), "S'AMAGA", mole::hidesName(config), ActionHides);
+  choice(screen, renderer, lab::rect(x, y, inner, rowH), kids::say("S'AMAGA"), mole::hidesName(config), ActionHides);
   y += rowH + gap;
-  choice(screen, renderer, lab::rect(x, y, inner, rowH), "SO", config.sound ? "ACTIVAT" : "APAGAT", ActionSound);
+  choice(screen, renderer, lab::rect(x, y, inner, rowH), kids::say("SO"), config.sound ? kids::say("ACTIVAT") : kids::say("APAGAT"), ActionSound);
   y += rowH + gap + 4;
 
   // And the one button the player presses.
@@ -190,11 +191,11 @@ void buildSetup(toybox::Screen& screen, GfxRenderer& renderer, const mole::Confi
   screen.button(b, play);
   lab::box(screen, play.x, play.y, play.width, play.height, fui::Paint::solid(fui::Color::Black), kRadius);
   bigText(renderer, toybox::kLargeFontId, toybox::kLargeCut, width / 2,
-          play.y + (play.height - toybox::kLargeCut.inkHeight) / 2, "JUGA!", false);
+          play.y + (play.height - toybox::kLargeCut.inkHeight) / 2, kids::say("JUGA!"), false);
 }
 
 void drawMeadow(toybox::Screen& screen, GfxRenderer& renderer, const mole::Game& game) {
-  lab::chrome(screen, "EL TALP");
+  lab::chrome(screen, kids::say("EL TALP"));
   // The stars so far, in the band, large enough to read from a lap.
   if (game.stars > 0) {
     char count[toybox::kIntChars + 1];
@@ -267,10 +268,10 @@ void drawParty(toybox::Screen& screen, GfxRenderer& renderer, const mole::Game& 
   const int height = screen.device().height;
   const int cx = width / 2;
   // The biggest cut the words fit in.
-  if (renderer.getTextWidth(toybox::kHugeFontId, "MOLT BE!") <= width - toybox::kMargin * 2) {
-    bigText(renderer, toybox::kHugeFontId, toybox::kHugeCut, cx, 70, "MOLT BE!");
+  if (renderer.getTextWidth(toybox::kHugeFontId, kids::say("MOLT BE!")) <= width - toybox::kMargin * 2) {
+    bigText(renderer, toybox::kHugeFontId, toybox::kHugeCut, cx, 70, kids::say("MOLT BE!"));
   } else {
-    bigText(renderer, toybox::kLargeFontId, toybox::kLargeCut, cx, 84, "MOLT BE!");
+    bigText(renderer, toybox::kLargeFontId, toybox::kLargeCut, cx, 84, kids::say("MOLT BE!"));
   }
 
   // The one who took the tenth bop, none the worse for it, in a ring of stars.

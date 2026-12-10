@@ -7,6 +7,7 @@
 #include "KidsMore.h"
 #include "KidsPictures.h"
 #include "MoleScreens.h"
+#include "KidsLang.h"
 
 namespace kidsui {
 
@@ -173,7 +174,7 @@ void starRow(toybox::Screen& screen, const int stars, const int y, const int wid
 }  // namespace
 
 void buildMenu(toybox::Screen& screen, const MenuModel& model) {
-  chrome(screen, "ILYA");
+  chrome(screen, "KIDS");
   const fui::DeviceContext device = screen.device();
   const int inner = device.width - toybox::kMargin * 2;
   const int top = toybox::kChromeHeight + 10;
@@ -205,7 +206,7 @@ void buildMenu(toybox::Screen& screen, const MenuModel& model) {
 void buildCard(toybox::Screen& screen, const CardModel& model) {
   char counter[toybox::kOfCounterChars];
   std::snprintf(counter, sizeof(counter), "%d / %d", model.index + 1, model.total);
-  chrome(screen, model.letter ? "LLETRES" : "DIBUIXOS", counter);
+  chrome(screen, model.letter ? kids::say("LLETRES") : kids::say("DIBUIXOS"), counter);
   const fui::DeviceContext device = screen.device();
   const int width = device.width;
   const int top = toybox::kChromeHeight;
@@ -297,7 +298,7 @@ void buildRound(toybox::Screen& screen, const RoundModel& model) {
   int y = top + 12;
   int gridTop = 0;
   if (model.game == kids::Game::Find) {
-    label(screen, rect(toybox::kMargin, y, inner, toybox::kTileCut.inkHeight), "ON ES?", toybox::kTileFont,
+    label(screen, rect(toybox::kMargin, y, inner, toybox::kTileCut.inkHeight), kids::say("ON ES?"), toybox::kTileFont,
           toybox::kTileCut);
     bigText(screen, model.faces, Face::Huge, rect(toybox::kMargin, y + 30, inner, toybox::kHugeCut.inkHeight),
             kids::wordOf(r.target));

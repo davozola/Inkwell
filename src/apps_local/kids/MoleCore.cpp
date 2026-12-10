@@ -1,4 +1,5 @@
 #include "MoleCore.h"
+#include "KidsLang.h"
 
 namespace mole {
 
@@ -53,21 +54,21 @@ const char* holesName(const Config& config) { return config.holes == 0 ? "4" : (
 const char* whoName(const Config& config) {
   switch (config.who) {
     case 0:
-      return "TALP";
+      return kids::say("TALP");
     case 1:
-      return "CONILL";
+      return kids::say("CONILL");
     case 2:
-      return "GRANOTA";
+      return kids::say("GRANOTA");
     case 3:
-      return "POLLET";
+      return kids::say("POLLET");
     default:
-      return "TOTS";
+      return kids::say("TOTS");
   }
 }
 
 const char* hidesName(const Config& config) {
   constexpr const char* kNames[kHideChoices] = {"MAI", "6 S", "4 S", "3 S", "2 S"};
-  return kNames[config.hides < kHideChoices ? config.hides : 0];
+  return kids::say(kNames[config.hides < kHideChoices ? config.hides : 0]);
 }
 
 uint32_t stayMs(const Config& config) {

@@ -4767,7 +4767,7 @@ inline constexpr Shot kShots[] = {
     {"MANCALA", kShot31, sizeof(kShot31)},
     {"TACTICS", kShot32, sizeof(kShot32)},
     {"MISTERIOS", kShot33, sizeof(kShot33)},
-    {"ILYA", kShot34, sizeof(kShot34)},
+    {"KIDS", kShot34, sizeof(kShot34)},
     {"PINTA", kShot35, sizeof(kShot35)},
     {"SLITHERLINK", kShot36, sizeof(kShot36)},
     {"SHIKAKU", kShot37, sizeof(kShot37)},

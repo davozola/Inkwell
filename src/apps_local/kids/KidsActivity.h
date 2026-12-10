@@ -16,7 +16,7 @@ class KidsActivity final : public Activity {
   // `only` is the menu's number for one game (KidsCore's six, then KidsMore's
   // four) when the shelf opened that game by itself; kMenu for the page of all.
   KidsActivity(GfxRenderer& renderer, MappedInputManager& mappedInput, const int8_t only = kMenu)
-      : Activity("Ilya", renderer, mappedInput), only_(only) {}
+      : Activity("Kids", renderer, mappedInput), only_(only) {}
   ~KidsActivity() override = default;
 
   static constexpr int8_t kMenu = -1;
