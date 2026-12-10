@@ -22,8 +22,7 @@
 </p>
 
 Inkwell es un firmware libre para la **Seeed reTerminal Sticky**, la pantalla
-de papel electrónico de 7,5" con táctil, Wi-Fi y Bluetooth. También se compila
-para la **Xteink X4 Pro**. Conserva el magnífico lector de libros
+de papel electrónico de 7,5" con táctil, Wi-Fi y Bluetooth. Conserva el magnífico lector de libros
 [CrossPoint](https://github.com/crosspoint-reader/crosspoint-reader) y los
 juegos de [CrossPlay](https://github.com/ma-r-s/crossplay), y añade lo que
 mejor se le da a una pantalla que se queda quieta: un reloj de sobremesa con

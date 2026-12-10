@@ -22,8 +22,7 @@
 </p>
 
 Inkwell is open-source firmware for the **Seeed reTerminal Sticky**, the 7.5"
-e-paper panel with touch, Wi-Fi and Bluetooth. It also builds for the
-**Xteink X4 Pro**. It keeps the excellent [CrossPoint](https://github.com/crosspoint-reader/crosspoint-reader)
+e-paper panel with touch, Wi-Fi and Bluetooth. It keeps the excellent [CrossPoint](https://github.com/crosspoint-reader/crosspoint-reader)
 e-book reader and the games of [CrossPlay](https://github.com/ma-r-s/crossplay),
 and adds the things a screen that holds still is good at: a desk clock with
 ten faces, a morning page for the stand, sailing forecasts, a Plexamp remote,
@@ -123,7 +122,7 @@ Windows). Your SD card is not touched.
 pip install platformio
 git clone --recursive https://github.com/davozola/Inkwell
 cd inkwell
-pio run -e gh_release_sticky     # or -e x4pro
+pio run -e gh_release_sticky
 ```
 
 ## Credits
