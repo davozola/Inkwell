@@ -61,8 +61,8 @@
     .strip img { height:240px; }
   }
 </style>
-<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
-<style>.install-h{font-size:18px;margin:28px 0 8px}esp-web-install-button{display:block;margin:14px 0}</style>
+<script type="module" src="install.js"></script>
+<style>.install-h{font-size:18px;margin:28px 0 8px}#install-button{cursor:pointer}#install-button:disabled{opacity:.5;cursor:default}.install-bar{height:8px;border:1.5px solid var(--ink);border-radius:99px;overflow:hidden;max-width:420px;margin:10px 0}#install-fill{height:100%;width:0;background:var(--ink);transition:width .3s}</style>
 </head>
 <body>
 <div class="wrap">
@@ -118,13 +118,11 @@
   <h2>Install</h2>
   <p class="sub">You need the reTerminal Sticky and a USB-C cable. Your SD card is not touched: settings, books and games stay as they were.</p>
   <h3 class="install-h">From your browser</h3>
-  <p>In Chrome or Edge on a computer: connect the Sticky by USB, press the button, pick the Sticky's port and wait about a minute.</p>
-  <esp-web-install-button manifest="firmware/manifest.json">
-    <button slot="activate" class="btn solid">Install Inkwell</button>
-    <span slot="unsupported" class="note">Your browser can't talk to USB devices. Open this page in Chrome or Edge on a computer, or use the terminal below.</span>
-    <span slot="not-allowed" class="note">Installing from the browser needs a secure page (https).</span>
-  </esp-web-install-button>
-  <p class="note">If the Sticky doesn't show up in the list, hold its boot button while you plug it in and try again.</p>
+  <p>In Chrome or Edge on a computer: connect the Sticky by USB, press the button, pick the Sticky's port (it shows up as <code>usbmodem</code>) and keep the page open until it says done.</p>
+  <p><button id="install-button" class="btn solid" type="button">Install Inkwell</button></p>
+  <div id="install-bar" class="install-bar" hidden><div id="install-fill"></div></div>
+  <p id="install-status" class="note" aria-live="polite"></p>
+  <p class="note">If the Sticky doesn't show up in the list, wake it up first: it switches USB off while asleep. If it still doesn't, hold its boot button while you plug it in.</p>
   <h3 class="install-h">From the terminal</h3>
   <ol class="steps">
     <li>Download <code>inkwell-sticky-full.bin</code> from the <a href="https://github.com/davozola/Inkwell/releases/latest">latest release</a>.</li>
