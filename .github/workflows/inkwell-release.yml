@@ -1,13 +1,19 @@
 name: Inkwell release
 
-# Push a tag like v1.0.0 and this builds the reTerminal Sticky image, merges
-# it into one file to flash at 0x0, and publishes it as a GitHub release.
+# Push a tag like v1.0.0, or run it by hand with a tag, and this builds the
+# reTerminal Sticky image, merges it into one file to flash at 0x0, and
+# publishes it as a GitHub release. Run by hand with no tag, it only builds.
 
 on:
   push:
     tags:
       - 'v*'
   workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to create from this commit (e.g. v1.0.0); empty = build only'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -54,16 +60,21 @@ jobs:
           ls -l out
 
       - name: Publish the release
-        if: startsWith(github.ref, 'refs/tags/')
+        if: startsWith(github.ref, 'refs/tags/') || inputs.tag != ''
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag != '' && inputs.tag || github.ref_name }}
         run: |
-          gh release create "${{ github.ref_name }}" out/inkwell-sticky-full.bin \
-            --title "Inkwell ${{ github.ref_name }}" \
-            --notes "reTerminal Sticky: flash inkwell-sticky-full.bin at 0x0 with esptool (esptool.py --chip esp32s3 --baud 921600 write_flash 0x0 inkwell-sticky-full.bin)."
+          NOTES="docs/inkwell/releases/$TAG.md"
+          if [ ! -f "$NOTES" ]; then
+            NOTES=$(mktemp)
+            echo "reTerminal Sticky: flash inkwell-sticky-full.bin at 0x0 with esptool (esptool.py --chip esp32s3 --baud 921600 write_flash 0x0 inkwell-sticky-full.bin)." > "$NOTES"
+          fi
+          gh release create "$TAG" out/inkwell-sticky-full.bin --target "$GITHUB_SHA" \
+            --title "Inkwell $TAG" --notes-file "$NOTES" --latest
 
       - uses: actions/upload-artifact@v4
-        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+        if: ${{ !startsWith(github.ref, 'refs/tags/') && inputs.tag == '' }}
         with:
           name: inkwell-sticky
           path: out/
