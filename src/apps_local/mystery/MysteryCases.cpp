@@ -674,7 +674,7 @@ constexpr Case kCaseList[kCases] = {
 // the same order, so a saved notebook reads the same in either language.
 constexpr Case kCaseListEn[kCases] = {
     {
-        "THE LAST TASTING",
+        "LAST TASTING",
         "Ferrer winery, in the Penedes. The end-of-harvest dinner finished at ten. At eleven the foreman found Ramon Ferrer, the owner, dead in the barrel room: a blow to the head and the door locked. Nobody has left the estate. Four people had unfinished business with him tonight.",
         {
             {"ELVIRA FERRER",

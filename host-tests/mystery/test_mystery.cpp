@@ -159,7 +159,7 @@ int main() {
   check(!restore(back, blob, kSaveBytes), "unknown version");
   check(std::strcmp(rankName(1), "INSPECTOR JEFE") == 0 && std::strcmp(rankName(0), "SIN RESOLVER") == 0, "rank names");
   setEnglish(true);
-  check(std::strcmp(rankName(1), "CHIEF INSPECTOR") == 0 && std::strcmp(caseAt(0).title, "THE LAST TASTING") == 0,
+  check(std::strcmp(rankName(1), "CHIEF INSPECTOR") == 0 && std::strcmp(caseAt(0).title, "LAST TASTING") == 0,
         "english");
   setEnglish(false);
 
