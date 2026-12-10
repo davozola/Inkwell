@@ -163,7 +163,7 @@ class EveryWriteStaysInTheSlot(unittest.TestCase):
     def test_upstreams_update_entries_stay_hidden_on_the_picco(self):
         settings = (ROOT / "src/activities/settings/SettingsActivity.cpp").read_text()
         block = re.search(
-            r"if \(!BoardConfig::isPicco\(\)\) \{(.*?)\n  \}", settings, re.S
+            r"if \(!BoardConfig::isPicco\(\)(?: && !BoardConfig::isSticky\(\))?\) \{(.*?)\n  \}", settings, re.S
         )
         self.assertIsNotNone(block, "Check for updates is no longer behind !isPicco()")
         self.assertIn("SettingAction::CheckForUpdates", block.group(1))
