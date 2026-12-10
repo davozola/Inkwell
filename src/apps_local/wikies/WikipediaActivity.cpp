@@ -34,11 +34,21 @@ namespace fui = freeink::ui;
 namespace {
 
 constexpr const char* kTag = "WIKI";
-constexpr const char* kCacheRoot = "/.crosspoint/wikipedia-es";
-constexpr const char* kIndexPath = "/.crosspoint/wikipedia-es/index";
-constexpr const char* kStatePath = "/.crosspoint/wikipedia-es/state.json";
-constexpr const char* kStagedPath = "/.crosspoint/wikipedia-es/answer.tmp";
-constexpr const char* kIncomingPath = "/.crosspoint/wikipedia-es/incoming.part";
+// Each edition keeps its own shelf of articles: the Spanish one where it always
+// was, the English one beside it.
+const char* cacheRoot() { return lang::spanish() ? "/.crosspoint/wikipedia-es" : "/.crosspoint/wikipedia-en"; }
+const char* indexPath() {
+  return lang::spanish() ? "/.crosspoint/wikipedia-es/index" : "/.crosspoint/wikipedia-en/index";
+}
+const char* statePath() {
+  return lang::spanish() ? "/.crosspoint/wikipedia-es/state.json" : "/.crosspoint/wikipedia-en/state.json";
+}
+const char* stagedPath() {
+  return lang::spanish() ? "/.crosspoint/wikipedia-es/answer.tmp" : "/.crosspoint/wikipedia-en/answer.tmp";
+}
+const char* incomingPath() {
+  return lang::spanish() ? "/.crosspoint/wikipedia-es/incoming.part" : "/.crosspoint/wikipedia-en/incoming.part";
+}
 constexpr int kListMax = 24;
 constexpr const char* kMonths[] = {"enero", "febrero", "marzo",      "abril",   "mayo",      "junio",
                                    "julio", "agosto",  "septiembre", "octubre", "noviembre", "diciembre"};
@@ -114,7 +124,8 @@ void WikiesActivity::onEnter() {
   toybox::ensureFonts(renderer);
   keyboardShown_ = false;
   ensureDir("/.crosspoint");
-  ensureDir(kCacheRoot);
+  wikies::setEnglish(!lang::spanish());
+  ensureDir(cacheRoot());
   loadIndex();
   loadState();
   refreshFooter();
@@ -231,12 +242,12 @@ bool WikiesActivity::fetchSmall(const std::string& url, std::string& body, const
   }
   const std::vector<HttpDownloader::Header> headers = {{"User-Agent", kAgent}, {"Accept", "application/json"}};
   const bool ok =
-      HttpDownloader::downloadToFile(url, kStagedPath, nullptr, nullptr, "", "", headers) == HttpDownloader::OK;
+      HttpDownloader::downloadToFile(url, stagedPath(), nullptr, nullptr, "", "", headers) == HttpDownloader::OK;
   if (!ok) LOG_ERR(kTag, "fetch failed, status %d: %s", HttpDownloader::lastStatus(), url.c_str());
   if (ok) {
     HalFile in;
     auto buffer = makeUniqueNoThrow<char[]>(1024);
-    if (buffer && Storage.openFileForRead(kTag, kStagedPath, in)) {
+    if (buffer && Storage.openFileForRead(kTag, stagedPath(), in)) {
       while (body.size() < cap) {
         const int n = in.read(reinterpret_cast<uint8_t*>(buffer.get()), 1024);
         if (n <= 0) break;
@@ -244,7 +255,7 @@ bool WikiesActivity::fetchSmall(const std::string& url, std::string& body, const
       }
     }
   }
-  if (Storage.exists(kStagedPath)) Storage.remove(kStagedPath);
+  if (Storage.exists(stagedPath())) Storage.remove(stagedPath());
   radioUsedMs_ = static_cast<uint32_t>(millis());
   return ok && !body.empty();
 }
@@ -263,15 +274,15 @@ WikiesActivity::Fail WikiesActivity::download(uint32_t& id, const std::string& t
   const uint32_t start = millis();
   const std::string url = id != 0 ? wikies::articleUrl(id) : wikies::articleUrlByTitle(titleHint);
   const std::vector<HttpDownloader::Header> headers = {{"User-Agent", kAgent}, {"Accept", "application/json"}};
-  if (HttpDownloader::downloadToFile(url, kStagedPath, nullptr, nullptr, "", "", headers) != HttpDownloader::OK) {
+  if (HttpDownloader::downloadToFile(url, stagedPath(), nullptr, nullptr, "", "", headers) != HttpDownloader::OK) {
     LOG_ERR(kTag, "article %lu: fetch failed, status %d", static_cast<unsigned long>(id), HttpDownloader::lastStatus());
-    if (Storage.exists(kStagedPath)) Storage.remove(kStagedPath);
+    if (Storage.exists(stagedPath())) Storage.remove(stagedPath());
     return Fail::Network;
   }
   radioUsedMs_ = static_cast<uint32_t>(millis());
   const uint32_t fetched = millis();
 
-  if (Storage.exists(kIncomingPath)) Storage.remove(kIncomingPath);
+  if (Storage.exists(incomingPath())) Storage.remove(incomingPath());
   bool ok = false;
   bool missing = false;
   uint32_t pageId = 0;
@@ -280,13 +291,13 @@ WikiesActivity::Fail WikiesActivity::download(uint32_t& id, const std::string& t
     HalFile in;
     HalFile outFile;
     auto buffer = makeUniqueNoThrow<char[]>(2048);
-    if (!buffer || !Storage.openFileForRead(kTag, kStagedPath, in) ||
-        !Storage.openFileForWrite(kTag, kIncomingPath, outFile)) {
+    if (!buffer || !Storage.openFileForRead(kTag, stagedPath(), in) ||
+        !Storage.openFileForWrite(kTag, incomingPath(), outFile)) {
       LOG_ERR(kTag, "article %lu: could not stage", static_cast<unsigned long>(id));
     } else {
       FileSink sink(outFile);
       wikies::ExtractReader reader(sink);
-      reader.setCredit(lang::pick("Text from Spanish Wikipedia, under the CC BY-SA 4.0 licence.", "Texto de Wikipedia en español, bajo licencia CC BY-SA 4.0."));
+      reader.setCredit(lang::pick("Text from Wikipedia, under the CC BY-SA 4.0 licence.", "Texto de Wikipedia en español, bajo licencia CC BY-SA 4.0."));
       while (true) {
         const int n = in.read(reinterpret_cast<uint8_t*>(buffer.get()), 2048);
         if (n <= 0) break;
@@ -307,7 +318,7 @@ WikiesActivity::Fail WikiesActivity::download(uint32_t& id, const std::string& t
               static_cast<unsigned>(reader.headings().size()));
     }
   }
-  Storage.remove(kStagedPath);
+  Storage.remove(stagedPath());
   if (ok && id == 0) {
     id = pageId;
     if (id == 0) {
@@ -318,11 +329,11 @@ WikiesActivity::Fail WikiesActivity::download(uint32_t& id, const std::string& t
   if (ok) {
     const std::string dir = dirFor(id);
     removeArticleCache(dir);
-    ok = ensureDir(dir.c_str()) && Storage.rename(kIncomingPath, (dir + "/article.html").c_str()) &&
+    ok = ensureDir(dir.c_str()) && Storage.rename(incomingPath(), (dir + "/article.html").c_str()) &&
          writeFile((dir + "/meta").c_str(), meta);
     if (!ok) removeArticleCache(dir);
   }
-  if (Storage.exists(kIncomingPath)) Storage.remove(kIncomingPath);
+  if (Storage.exists(incomingPath())) Storage.remove(incomingPath());
   if (!ok) return missing ? Fail::Missing : Fail::Card;
   return Fail::None;
 }
@@ -541,7 +552,8 @@ void WikiesActivity::runFeed() {
   } else {
     // A different stretch of the list each time: it starts at a random pair
     // of letters and, near the end of the alphabet, wraps to the beginning.
-    const char* category = feed_ == Feed::Featured ? "Wikipedia:Artículos destacados" : "Wikipedia:Artículos buenos";
+    const char* category = feed_ == Feed::Featured ? lang::pick("Featured articles", "Wikipedia:Artículos destacados")
+                                                    : lang::pick("Good articles", "Wikipedia:Artículos buenos");
     const uint32_t r = esp_random();
     const char start[3] = {static_cast<char>('A' + r % 26), static_cast<char>('A' + (r >> 8) % 26), 0};
     if (fetchSmall(wikies::categoryUrl(category, start), body, kMaxSmallAnswer)) {
@@ -564,7 +576,7 @@ void WikiesActivity::runFeed() {
 // ---------------------------------------------------------------- the card
 
 std::string WikiesActivity::dirFor(const uint32_t id) const {
-  return std::string(kCacheRoot) + "/" + std::to_string(id);
+  return std::string(cacheRoot()) + "/" + std::to_string(id);
 }
 
 bool WikiesActivity::isCached(const uint32_t id) const {
@@ -600,7 +612,7 @@ bool WikiesActivity::loadMeta() {
 // "id<TAB>title" a line, most recently opened first.
 void WikiesActivity::loadIndex() {
   saved_.clear();
-  const std::string text = readFile(kIndexPath, 32 * 1024);
+  const std::string text = readFile(indexPath(), 32 * 1024);
   size_t pos = 0;
   while (pos < text.size()) {
     const size_t nl = text.find('\n', pos);
@@ -625,7 +637,7 @@ void WikiesActivity::saveIndex() const {
     text += hit.title;
     text += '\n';
   }
-  writeFile(kIndexPath, text);
+  writeFile(indexPath(), text);
 }
 
 void WikiesActivity::touchIndex(const uint32_t id, const std::string& title) {
@@ -649,16 +661,16 @@ void WikiesActivity::touchIndex(const uint32_t id, const std::string& title) {
 
 void WikiesActivity::loadState() {
   state_ = wikipedia::State{};
-  const std::string json = readFile(kStatePath, 8 * 1024);
+  const std::string json = readFile(statePath(), 8 * 1024);
   if (!json.empty()) state_.fromJson(json.data(), json.size());
 }
 
-void WikiesActivity::saveState() { writeFile(kStatePath, state_.toJson()); }
+void WikiesActivity::saveState() { writeFile(statePath(), state_.toJson()); }
 
 void WikiesActivity::refreshFooter() {
   char line[64];
   if (saved_.empty()) {
-    snprintf(line, sizeof(line), "%s", lang::pick("SPANISH WIKIPEDIA", "WIKIPEDIA EN ESPANOL"));
+    snprintf(line, sizeof(line), "%s", lang::pick("WIKIPEDIA IN ENGLISH", "WIKIPEDIA EN ESPANOL"));
   } else {
     snprintf(line, sizeof(line), lang::pick("%d %s ON THE CARD", "%d %s EN LA TARJETA"), static_cast<int>(saved_.size()),
              saved_.size() == 1 ? lang::pick("ARTICLE", "ARTICULO") : lang::pick("ARTICLES", "ARTICULOS"));

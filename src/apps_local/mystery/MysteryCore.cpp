@@ -85,7 +85,8 @@ int rankOf(const Progress& p) {
 
 const char* rankName(const int rank) {
   static const char* const kNames[5] = {"SIN RESOLVER", "INSPECTOR JEFE", "INSPECTOR", "SUBINSPECTOR", "AGENTE"};
-  return kNames[rank < 0 || rank > 4 ? 0 : rank];
+  static const char* const kNamesEn[5] = {"UNSOLVED", "CHIEF INSPECTOR", "INSPECTOR", "SERGEANT", "CONSTABLE"};
+  return (english() ? kNamesEn : kNames)[rank < 0 || rank > 4 ? 0 : rank];
 }
 
 void restart(Progress& p) {

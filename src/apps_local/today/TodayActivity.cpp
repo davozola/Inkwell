@@ -69,6 +69,7 @@ std::unique_ptr<Activity> TodayActivity::create(GfxRenderer& renderer, MappedInp
 void TodayActivity::onEnter() {
   Activity::onEnter();
   clockcore::setEnglish(!lang::spanish());
+  history::setEnglish(!lang::spanish());
   toybox::ensureFonts(renderer);
   data_ = makeUniqueNoThrow<todaystore::Snapshot>();
   if (!data_) {

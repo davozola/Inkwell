@@ -91,8 +91,7 @@ constexpr English kEnglish[] = {
      "Lichess puzzles from a pack on the card: the difficulty follows your rating, with hints, a daily challenge "
      "and stats."},
     {"MISTERIOS", "MYSTERIES", "Six detective cases",
-     "Question four suspects, search three places and accuse once you have motive, means and a broken alibi. In "
-     "Spanish for now."},
+     "Question four suspects, search three places and accuse once you have motive, means and a broken alibi."},
     {"ILYA", nullptr, "Ten picture games for little ones",
      "The page a small child uses: ten games in Catalan, each with its own picture to tap. Each game also has its "
      "own entry in this tab."},

@@ -13,6 +13,13 @@
 
 namespace history {
 
+// Which edition the feed is read from and the words come out in: English, or
+// Spanish by default. Set from the reader's language by the code that fetches
+// and draws; the core stays free of the settings for the host tests.
+void setEnglish(bool english);
+bool english();
+
+
 enum class Kind : uint8_t { Science = 0, History = 1, Culture = 2 };
 constexpr int kKinds = 3;
 const char* kindName(Kind kind);  // "CIENCIA"

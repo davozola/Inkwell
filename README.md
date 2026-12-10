@@ -57,7 +57,7 @@ or Spanish when the device is set to Spanish or Catalan.
 | **News** | A calm reader for [Kagi News](https://news.kagi.com): pick your topics, read full stories, keep favourites on the card. |
 | **RSS** | Your own feeds in the same clean reading layout, set up from your phone with a QR code. |
 | **The Batch** | DeepLearning.AI's weekly newsletter, story by story. |
-| **Wikipedia** | Spanish Wikipedia with trending and featured articles, cached on the SD card (more languages coming). |
+| **Wikipedia** | Wikipedia in English or Spanish, following the device language, with trending and featured articles, cached on the SD card. |
 | **Discover** | New and trending GitHub repositories by topic, with release tracking and QR codes. |
 | **On This Day, Learn** | On this day in history, and a five-minute lesson a day (in Spanish for now). |
 

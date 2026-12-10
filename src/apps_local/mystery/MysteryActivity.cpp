@@ -12,6 +12,7 @@
 #include "../ui/ToyboxFormat.h"
 #include "../ui/ToyboxLab.h"
 #include "../ui/ToyboxTheme.h"
+#include "../ui/Lang.h"
 
 namespace fui = freeink::ui;
 namespace lab = toyboxlab;
@@ -93,14 +94,14 @@ int clueBox(toybox::Screen& screen, const int y, const char* text) {
   const int h = clueBoxHeight(screen, text);
   lab::box(screen, x, y, inner, h, kInk, 10);
   lab::box(screen, x + 2, y + 2, inner - 4, h - 4, kPaper, 8);
-  lab::caption(screen, x + 14, y + 14, inner - 28, "AL CUADERNO");
+  lab::caption(screen, x + 14, y + 14, inner - 28, lang::pick("TO THE NOTEBOOK", "AL CUADERNO"));
   prose(screen, kFine, x + 14, y + 14 + toybox::kTileCut.inkHeight + 8, inner - 28, text);
   return y + h;
 }
 
 int bottomOf(toybox::Screen& screen) { return screen.device().height - lab::kBottomReserve - 6; }
 
-void backButton(toybox::Screen& screen, const char* text = "VOLVER") {
+void backButton(toybox::Screen& screen, const char* text = lang::pick("BACK", "VOLVER")) {
   const int x = toybox::kMargin;
   lab::button(screen, lab::rect(x, bottomOf(screen) - 46, screen.device().width - x * 2, 46), text, ActionBack, 0);
 }
@@ -113,6 +114,7 @@ std::unique_ptr<Activity> MysteryActivity::create(GfxRenderer& renderer, MappedI
 
 void MysteryActivity::onEnter() {
   Activity::onEnter();
+  my::setEnglish(!lang::spanish());
   toybox::ensureFonts(renderer);
   loadState();
   requestUpdate();
@@ -220,22 +222,22 @@ constexpr int kCaseRowH = 78;  // six of them fit under the introduction
 }  // namespace
 
 void MysteryActivity::buildCases(toybox::Screen& screen) {
-  lab::chrome(screen, "MISTERIOS");
+  lab::chrome(screen, lang::pick("MYSTERIES", "MISTERIOS"));
   const int x = toybox::kMargin;
   const int inner = screen.device().width - x * 2;
   int y = toybox::kChromeHeight + 14;
-  y = prose(screen, kBody, x, y, inner, "Seis casos. Pregunta, mira y, cuando lo tengas, acusa.") + 14;
+  y = prose(screen, kBody, x, y, inner, lang::pick("Six cases. Ask, look and, when you have it, accuse.", "Seis casos. Pregunta, mira y, cuando lo tengas, acusa.")) + 14;
   for (int i = 0; i < my::kCases; ++i) {
     const my::Case& c = my::caseAt(i);
     const my::Progress& p = progress_[i];
     const fui::Rect r = lab::rect(x, y, inner, kCaseRowH);
     lab::button(screen, r, "", ActionCase, i);
     char line[toybox::kIntChars + 12];
-    std::snprintf(line, sizeof(line), "CASO %d", i + 1);
+    std::snprintf(line, sizeof(line), lang::pick("CASE %d", "CASO %d"), i + 1);
     lab::caption(screen, r.x + 18, r.y + 10, inner - 36, line, fui::TextAlign::Left, fui::Color::DarkGray);
     lab::label(screen, lab::rect(r.x + 18, r.y + 31, inner - 36, toybox::kDisplayCut.inkHeight), c.title,
                toybox::kDisplayFont, toybox::kDisplayCut, fui::TextAlign::Left);
-    const char* state = p.best ? my::rankName(p.best) : (p.steps ? "EN CURSO" : "NUEVO");
+    const char* state = p.best ? my::rankName(p.best) : (p.steps ? lang::pick("IN PROGRESS", "EN CURSO") : lang::pick("NEW", "NUEVO"));
     lab::caption(screen, r.x + 18, r.y + 10, inner - 36, state, fui::TextAlign::Right);
     y += kCaseRowH + 8;
   }
@@ -251,9 +253,9 @@ void MysteryActivity::buildHub(toybox::Screen& screen) {
   const int bottom = bottomOf(screen);
   int y = toybox::kChromeHeight + 12;
 
-  lab::button(screen, lab::rect(x, y, inner, 44), "EL CASO", ActionIntro, 0);
+  lab::button(screen, lab::rect(x, y, inner, 44), lang::pick("THE CASE", "EL CASO"), ActionIntro, 0);
   y += 44 + 14;
-  lab::caption(screen, x, y, inner, "SOSPECHOSOS", fui::TextAlign::Left, fui::Color::DarkGray);
+  lab::caption(screen, x, y, inner, lang::pick("SUSPECTS", "SOSPECHOSOS"), fui::TextAlign::Left, fui::Color::DarkGray);
   y += toybox::kTileCut.inkHeight + 8;
   for (int s = 0; s < my::kSuspects; ++s) {
     const my::Suspect& su = c.suspects[s];
@@ -274,7 +276,7 @@ void MysteryActivity::buildHub(toybox::Screen& screen) {
     y += 62 + 6;
   }
   y += 8;
-  lab::caption(screen, x, y, inner, "LUGARES", fui::TextAlign::Left, fui::Color::DarkGray);
+  lab::caption(screen, x, y, inner, lang::pick("PLACES", "LUGARES"), fui::TextAlign::Left, fui::Color::DarkGray);
   y += toybox::kTileCut.inkHeight + 8;
   for (int pl = 0; pl < my::kPlaces; ++pl) {
     const bool seen = (p.examined >> pl) & 1;
@@ -288,9 +290,9 @@ void MysteryActivity::buildHub(toybox::Screen& screen) {
   }
   const int half = (inner - 8) / 2;
   char notebook[toybox::kIntChars * 2 + 16];
-  std::snprintf(notebook, sizeof(notebook), "CUADERNO %d/%d", my::clueCount(p), static_cast<int>(c.clueCount));
+  std::snprintf(notebook, sizeof(notebook), lang::pick("NOTEBOOK %d/%d", "CUADERNO %d/%d"), my::clueCount(p), static_cast<int>(c.clueCount));
   lab::button(screen, lab::rect(x, bottom - 48, half, 48), notebook, ActionNotebook, 0);
-  lab::button(screen, lab::rect(x + half + 8, bottom - 48, half, 48), "ACUSAR", ActionAccuse, 0, true);
+  lab::button(screen, lab::rect(x + half + 8, bottom - 48, half, 48), lang::pick("ACCUSE", "ACUSAR"), ActionAccuse, 0, true);
 }
 
 void MysteryActivity::buildIntro(toybox::Screen& screen) {
@@ -304,10 +306,10 @@ void MysteryActivity::buildIntro(toybox::Screen& screen) {
   const int bottom = bottomOf(screen);
   if (p.steps > 0 || p.solved) {
     const int half = (inner - 8) / 2;
-    lab::button(screen, lab::rect(x, bottom - 46, half, 46), "EMPEZAR DE NUEVO", ActionRestart, 0);
-    lab::button(screen, lab::rect(x + half + 8, bottom - 46, half, 46), "SEGUIR", ActionBack, 0);
+    lab::button(screen, lab::rect(x, bottom - 46, half, 46), lang::pick("START AGAIN", "EMPEZAR DE NUEVO"), ActionRestart, 0);
+    lab::button(screen, lab::rect(x + half + 8, bottom - 46, half, 46), lang::pick("CONTINUE", "SEGUIR"), ActionBack, 0);
   } else {
-    backButton(screen, "INVESTIGAR");
+    backButton(screen, lang::pick("INVESTIGATE", "INVESTIGAR"));
   }
 }
 
@@ -321,7 +323,7 @@ void MysteryActivity::buildSuspect(toybox::Screen& screen) {
   const int inner = screen.device().width - x * 2;
   int y = toybox::kChromeHeight + 14;
   y = prose(screen, kBody, x, y, inner, su.about) + 16;
-  lab::caption(screen, x, y, inner, "PREGUNTAR", fui::TextAlign::Left, fui::Color::DarkGray);
+  lab::caption(screen, x, y, inner, lang::pick("ASK", "PREGUNTAR"), fui::TextAlign::Left, fui::Color::DarkGray);
   y += toybox::kTileCut.inkHeight + 8;
   for (int q = 0; q < my::kQuestions; ++q) {
     if (!my::canAsk(c, p, suspect_, q)) continue;
@@ -336,7 +338,7 @@ void MysteryActivity::buildSuspect(toybox::Screen& screen) {
     y += h + 8;
   }
   if (my::hiddenQuestions(c, p, suspect_) > 0) {
-    lab::caption(screen, x, y + 6, inner, "QUEDA ALGO POR PREGUNTAR. HACEN FALTA MAS PISTAS.", fui::TextAlign::Left,
+    lab::caption(screen, x, y + 6, inner, lang::pick("THERE IS MORE TO ASK. MORE CLUES ARE NEEDED.", "QUEDA ALGO POR PREGUNTAR. HACEN FALTA MAS PISTAS."), fui::TextAlign::Left,
                  fui::Color::DarkGray);
   }
   backButton(screen);
@@ -379,14 +381,14 @@ void MysteryActivity::buildPlace(toybox::Screen& screen) {
 void MysteryActivity::buildNotebook(toybox::Screen& screen) {
   const my::Case& c = my::caseAt(case_);
   const my::Progress& p = progress_[case_];
-  lab::chrome(screen, "CUADERNO");
+  lab::chrome(screen, lang::pick("NOTEBOOK", "CUADERNO"));
   lendFine(target_);
   const int x = toybox::kMargin;
   const int inner = screen.device().width - x * 2;
   int y = toybox::kChromeHeight + 16;
   if (my::clueCount(p) == 0) {
     prose(screen, kFine, x, y, inner,
-          "Todavía no hay nada apuntado. Las pistas salen de lo que dicen y de lo que hay en cada lugar.");
+          lang::pick("Nothing noted yet. Clues come from what people say and from what is in each place.", "Todavía no hay nada apuntado. Las pistas salen de lo que dicen y de lo que hay en cada lugar."));
   }
   for (int k = 0; k < c.clueCount; ++k) {
     if (!my::hasClue(p, k)) continue;
@@ -398,14 +400,14 @@ void MysteryActivity::buildNotebook(toybox::Screen& screen) {
 
 void MysteryActivity::buildAccuse(toybox::Screen& screen) {
   const my::Case& c = my::caseAt(case_);
-  lab::chrome(screen, "ACUSAR");
+  lab::chrome(screen, lang::pick("ACCUSE", "ACUSAR"));
   lendFine(target_);
   const int x = toybox::kMargin;
   const int inner = screen.device().width - x * 2;
   int y = toybox::kChromeHeight + 14;
   y = prose(screen, kFine, x, y, inner,
-            "¿Quién fue? Para que la acusación se sostenga hacen falta tres cosas en el cuaderno: un motivo, la "
-            "ocasión y una coartada rota. Equivocarse cuesta rango.") +
+            lang::pick("Who did it? For the accusation to hold you need three things in the notebook: a motive, the opportunity and a broken alibi. Mistakes cost rank.", "¿Quién fue? Para que la acusación se sostenga hacen falta tres cosas en el cuaderno: un motivo, la "
+            "ocasión y una coartada rota. Equivocarse cuesta rango.")) +
       18;
   for (int s = 0; s < my::kSuspects; ++s) {
     lab::button(screen, lab::rect(x, y, inner, 54), c.suspects[s].name, ActionName, s);
@@ -421,38 +423,38 @@ void MysteryActivity::buildVerdict(toybox::Screen& screen) {
   const int inner = screen.device().width - x * 2;
   int y = toybox::kChromeHeight + 14;
   if (verdict_ == my::Verdict::Solved) {
-    lab::chrome(screen, "CASO RESUELTO");
+    lab::chrome(screen, lang::pick("CASE SOLVED", "CASO RESUELTO"));
     lendFine(target_);
     lab::caption(screen, x, y, inner, c.suspects[c.culprit].name);
     y += toybox::kTileCut.inkHeight + 12;
     y = proseToFit(screen, x, y, inner, bottomOf(screen) - 58 - 50 - y, c.solution) + 20;
     lab::ink(screen, x, y, inner, toybox::kHairline);
     char line[64];
-    std::snprintf(line, sizeof(line), "%d PASOS, %d ERRORES", static_cast<int>(p.steps), static_cast<int>(p.wrong));
+    std::snprintf(line, sizeof(line), lang::pick("%d STEPS, %d MISTAKES", "%d PASOS, %d ERRORES"), static_cast<int>(p.steps), static_cast<int>(p.wrong));
     lab::caption(screen, x, y + 14, inner, my::rankName(my::rankOf(p)));
     lab::caption(screen, x, y + 14, inner, line, fui::TextAlign::Right, fui::Color::DarkGray);
-    backButton(screen, "OTROS CASOS");
+    backButton(screen, lang::pick("OTHER CASES", "OTROS CASOS"));
     return;
   }
   if (verdict_ == my::Verdict::WrongSuspect) {
-    lab::chrome(screen, "NO FUE");
+    lab::chrome(screen, lang::pick("NOT GUILTY", "NO FUE"));
     lendFine(target_);
     lab::caption(screen, x, y, inner, c.suspects[suspect_].name);
     prose(screen, kBody, x, y + toybox::kTileCut.inkHeight + 12, inner, c.suspects[suspect_].alibi);
   } else {
-    lab::chrome(screen, "FALTAN PRUEBAS");
+    lab::chrome(screen, lang::pick("NOT ENOUGH EVIDENCE", "FALTAN PRUEBAS"));
     lendFine(target_);
     const char* text =
         verdict_ == my::Verdict::NoMotive
-            ? "El juez te escucha y niega con la cabeza. No ve el motivo: ¿por qué iba a hacerlo? Sin eso no hay caso."
+            ? lang::pick("The judge hears you out and shakes his head. He sees no motive: why would they do it? Without that there is no case.", "El juez te escucha y niega con la cabeza. No ve el motivo: ¿por qué iba a hacerlo? Sin eso no hay caso.")
             : (verdict_ == my::Verdict::NoOpportunity
-                   ? "El juez te escucha y niega con la cabeza. Motivo hay, pero ¿cómo llegó hasta la víctima? Falta "
-                     "probar la ocasión."
-                   : "El juez te escucha y niega con la cabeza. Su coartada sigue en pie, y mientras nadie la rompa "
-                     "no puede hacer nada.");
+                   ? lang::pick("The judge hears you out and shakes his head. There is a motive, but how did they reach the victim? The opportunity is not proven.", "El juez te escucha y niega con la cabeza. Motivo hay, pero ¿cómo llegó hasta la víctima? Falta "
+                     "probar la ocasión.")
+                   : lang::pick("The judge hears you out and shakes his head. The alibi still stands, and until someone breaks it he can do nothing.", "El juez te escucha y niega con la cabeza. Su coartada sigue en pie, y mientras nadie la rompa "
+                     "no puede hacer nada."));
     prose(screen, kBody, x, y, inner, text);
   }
-  backButton(screen, "SEGUIR INVESTIGANDO");
+  backButton(screen, lang::pick("KEEP INVESTIGATING", "SEGUIR INVESTIGANDO"));
 }
 
 void MysteryActivity::render(RenderLock&&) {

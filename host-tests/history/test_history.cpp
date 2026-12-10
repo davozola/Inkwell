@@ -117,6 +117,26 @@ int main() {
     check(std::strcmp(text, "44 A. C.") == 0, text);
   }
 
+  {
+    // The English edition.
+    history::setEnglish(true);
+    char url[128];
+    history::feedUrl("events", 12, 9, url, sizeof(url));
+    check(std::strcmp(url, "https://en.wikipedia.org/api/rest_v1/feed/onthisday/events/12/09") == 0, "english feed");
+    check(history::classify("The Apollo 11 spacecraft lands on the Moon.") == history::Kind::Science,
+          "english science");
+    check(history::classify("The Beatles release their first album.") == history::Kind::Culture, "english culture");
+    check(history::classify("The Treaty of Versailles is signed.") == history::Kind::History, "english history");
+    char label[32];
+    history::yearLabel(-44, label, sizeof(label));
+    check(std::strcmp(label, "44 BC") == 0, "english era");
+    history::dayLabel(12, 9, label, sizeof(label));
+    check(std::strcmp(label, "9 DECEMBER") == 0, "english day");
+    history::setEnglish(false);
+    history::feedUrl("events", 12, 9, url, sizeof(url));
+    check(std::strstr(url, "//es.wikipedia.org/") != nullptr, "back to spanish");
+  }
+
   if (failures == 0) {
     std::printf("history: all tests passed (%d checks)\n", checks);
     return 0;

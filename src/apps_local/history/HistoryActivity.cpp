@@ -83,6 +83,7 @@ std::unique_ptr<Activity> HistoryActivity::create(GfxRenderer& renderer, MappedI
 
 void HistoryActivity::onEnter() {
   Activity::onEnter();
+  hs::setEnglish(!lang::spanish());
   toybox::ensureFonts(renderer);
   const time_t now = time(nullptr);
   thisYear_ = 0;

@@ -45,6 +45,10 @@ bool label(const char* s, const int max) {
 
 int main() {
   using namespace mystery;
+  // Every check on the cases runs on both languages: the English cases must be
+  // as solvable, and as short, as the Spanish ones.
+  for (int language = 0; language < 2; ++language) {
+  setEnglish(language == 1);
   for (int ci = 0; ci < kCases; ++ci) {
     const Case& c = caseAt(ci);
     check(label(c.title, 16), "title", c.title);
@@ -133,6 +137,9 @@ int main() {
     check(accuse(c, best, c.culprit) == Verdict::Solved && best.best == 1, "a clean case is a chief inspector's");
   }
 
+  }
+  setEnglish(false);
+
   Progress all[kCases];
   all[1].clues = 0x15, all[1].asked = 0x0A5, all[1].examined = 5, all[1].steps = 7, all[1].wrong = 1, all[2].best = 2,
   all[2].solved = true;
@@ -151,6 +158,10 @@ int main() {
   blob[0] = 7;
   check(!restore(back, blob, kSaveBytes), "unknown version");
   check(std::strcmp(rankName(1), "INSPECTOR JEFE") == 0 && std::strcmp(rankName(0), "SIN RESOLVER") == 0, "rank names");
+  setEnglish(true);
+  check(std::strcmp(rankName(1), "CHIEF INSPECTOR") == 0 && std::strcmp(caseAt(0).title, "THE LAST TASTING") == 0,
+        "english");
+  setEnglish(false);
 
   if (failures == 0) std::printf("mystery: all tests passed\n");
   return failures == 0 ? 0 : 1;

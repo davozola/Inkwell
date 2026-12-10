@@ -149,15 +149,47 @@ constexpr const char* kCultureWords[] = {
     "marat\xC3\xB3n",
 };
 
+// The same sorting for the English edition. Stems, matched anywhere in the
+// lowered text, so "discover" takes "discovers" and "discovery".
+constexpr const char* kScienceWordsEn[] = {
+    "discover",   "invent",     "scienti",   "physic",       "chemi",        "astronom",   "telescope",
+    "satellite",  "nasa",       "space prob", "spacecraft",  "astronaut",    "cosmonaut",  "vaccine",
+    "theory",     "experiment", "patent",    "computer",     "internet",     "dna",        "element",
+    "comet",      "planet",     "eclipse",   "space shuttle", "rocket",      "transplant", "mathemati",
+    "engineer",   "telegra",    "telephone", "radio",        "nuclear",      "atomic",     "genome",
+    "fossil",     "medicine",   "medical",   "microscop",    "moon",         "mars",       "orbit",
+    "software",   "first flight", "apollo",  "soyuz",        "observatory",  "laboratory", "spaceflight"};
+constexpr const char* kCultureWordsEn[] = {
+    "publish",  "premiere", "film",      "novel",     "album",     "opera",      "symphon",  "museum",
+    "paint",    "writer",   "poet",      "theatre",   "theater",   "literature", "song",     "band",
+    "concert",  "book",     "video game", "television series", "olympic", "football", "champion", "cup",
+    "record",   "single",   "ballet",    "cinema",    "festival",  "prize",      "award",    "poem",
+    "magazine", "newspaper", "broadcast", "television", "composer", "music",     "singer",   "actor",
+    "actress",  "architect", "cathedral", "university", "library",  "exhibition", "games",   "world cup",
+    "tournament", "marathon", "released"};
+constexpr const char* kKindNamesEn[kKinds] = {"SCIENCE", "HISTORY", "CULTURE"};
+constexpr const char* kMonthsEn[12] = {"JANUARY", "FEBRUARY", "MARCH",     "APRIL",   "MAY",      "JUNE",
+                                       "JULY",    "AUGUST",   "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"};
+
+bool gEnglish = false;
+
 }  // namespace
+
+void setEnglish(const bool english) { gEnglish = english; }
+bool english() { return gEnglish; }
 
 const char* kindName(const Kind kind) {
   const int i = static_cast<int>(kind);
-  return kKindNames[i >= 0 && i < kKinds ? i : 1];
+  return (gEnglish ? kKindNamesEn : kKindNames)[i >= 0 && i < kKinds ? i : 1];
 }
 
 Kind classify(const std::string_view text) {
   const std::string low = lowered(text);
+  if (gEnglish) {
+    if (hasAny(low, kScienceWordsEn, sizeof(kScienceWordsEn) / sizeof(kScienceWordsEn[0]))) return Kind::Science;
+    if (hasAny(low, kCultureWordsEn, sizeof(kCultureWordsEn) / sizeof(kCultureWordsEn[0]))) return Kind::Culture;
+    return Kind::History;
+  }
   if (hasAny(low, kScienceWords, sizeof(kScienceWords) / sizeof(kScienceWords[0]))) return Kind::Science;
   if (hasAny(low, kCultureWords, sizeof(kCultureWords) / sizeof(kCultureWords[0]))) return Kind::Culture;
   return Kind::History;
@@ -406,14 +438,20 @@ void unpack(const std::string_view text, std::vector<Event>& events) {
 }
 
 void feedUrl(const char* type, const int month, const int day, char* out, const size_t cap) {
-  std::snprintf(out, cap, "https://es.wikipedia.org/api/rest_v1/feed/onthisday/%s/%02d/%02d", type, month % 100,
+  std::snprintf(out, cap, "https://%s.wikipedia.org/api/rest_v1/feed/onthisday/%s/%02d/%02d", gEnglish ? "en" : "es",
+                type, month % 100,
                 day % 100);
 }
 
 int daysInMonth(const int month) { return month >= 1 && month <= 12 ? kMonthDays[month - 1] : 30; }
 
 void dayLabel(const int month, const int day, char* out, const size_t cap) {
-  std::snprintf(out, cap, "%d DE %s", day % 100, kMonths[month >= 1 && month <= 12 ? month - 1 : 0]);
+  const int m = month >= 1 && month <= 12 ? month - 1 : 0;
+  if (gEnglish) {
+    std::snprintf(out, cap, "%d %s", day % 100, kMonthsEn[m]);
+  } else {
+    std::snprintf(out, cap, "%d DE %s", day % 100, kMonths[m]);
+  }
 }
 
 void stepDay(int& month, int& day, const int by) {
@@ -429,7 +467,7 @@ void stepDay(int& month, int& day, const int by) {
 
 void yearLabel(const int year, char* out, const size_t cap) {
   if (year < 0) {
-    std::snprintf(out, cap, "%d A. C.", (-year) % 100000);
+    std::snprintf(out, cap, gEnglish ? "%d BC" : "%d A. C.", (-year) % 100000);
   } else {
     std::snprintf(out, cap, "%d", year % 100000);
   }

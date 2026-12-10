@@ -8,6 +8,7 @@
 #include <string>
 
 #include "../../network/HttpDownloader.h"
+#include "../ui/Lang.h"
 
 namespace hs = history;
 
@@ -15,8 +16,14 @@ namespace historystore {
 
 namespace {
 
-constexpr char kDir[] = "/.crosspoint/efemerides";
-constexpr char kStagedPath[] = "/.crosspoint/efemerides/answer.tmp";
+// Each edition keeps its days apart: the Spanish ones where they always were.
+const char* dir() {
+  hs::setEnglish(!lang::spanish());
+  return lang::spanish() ? "/.crosspoint/efemerides" : "/.crosspoint/efemerides-en";
+}
+const char* stagedPath() {
+  return lang::spanish() ? "/.crosspoint/efemerides/answer.tmp" : "/.crosspoint/efemerides-en/answer.tmp";
+}
 constexpr char kAgent[] = "crossplay-efemerides/1.0 (e-ink reader; https://github.com/davozola/crossplay)";
 
 // One feed, fetched to the card and read from it a piece at a time: the
@@ -25,15 +32,15 @@ bool fetchInto(const char* type, const int month, const int day, std::vector<hs:
   char url[120];
   hs::feedUrl(type, month, day, url, sizeof(url));
   const std::vector<HttpDownloader::Header> headers = {{"User-Agent", kAgent}, {"Accept", "application/json"}};
-  if (HttpDownloader::downloadToFile(url, kStagedPath, nullptr, nullptr, "", "", headers) != HttpDownloader::OK) {
+  if (HttpDownloader::downloadToFile(url, stagedPath(), nullptr, nullptr, "", "", headers) != HttpDownloader::OK) {
     LOG_ERR("EFEM", "fetch failed, status %d: %s", HttpDownloader::lastStatus(), url);
-    Storage.remove(kStagedPath);
+    Storage.remove(stagedPath());
     return false;
   }
   const size_t before = events.size();
   {
     HalFile file;
-    if (!Storage.openFileForRead("EFEM", kStagedPath, file)) return false;
+    if (!Storage.openFileForRead("EFEM", stagedPath(), file)) return false;
     auto buffer = makeUniqueNoThrow<char[]>(2048);
     if (!buffer) {
       LOG_ERR("EFEM", "OOM: 2048 bytes");
@@ -46,18 +53,18 @@ bool fetchInto(const char* type, const int month, const int day, std::vector<hs:
       scanner.feed(buffer.get(), static_cast<size_t>(n));
     }
   }
-  Storage.remove(kStagedPath);
+  Storage.remove(stagedPath());
   return events.size() > before;
 }
 
 }  // namespace
 
 void dayPath(const int month, const int day, char* out, const size_t cap) {
-  std::snprintf(out, cap, "%s/%02d-%02d.txt", kDir, month % 100, day % 100);
+  std::snprintf(out, cap, "%s/%02d-%02d.txt", dir(), month % 100, day % 100);
 }
 
 bool fetchDay(const int month, const int day, std::vector<hs::Event>& out) {
-  Storage.ensureDirectoryExists(kDir);
+  Storage.ensureDirectoryExists(dir());
   out.clear();
   out.reserve(200);
   // The feed's own picks first, so they are the ones kept when both list an event.

@@ -11,7 +11,12 @@ namespace wikies {
 
 namespace {
 
-constexpr char kApi[] = "https://es.wikipedia.org/w/api.php?format=json&formatversion=2&utf8=1";
+constexpr char kApiEs[] = "https://es.wikipedia.org/w/api.php?format=json&formatversion=2&utf8=1";
+constexpr char kApiEn[] = "https://en.wikipedia.org/w/api.php?format=json&formatversion=2&utf8=1";
+
+bool gEnglish = false;
+
+const char* api() { return gEnglish ? kApiEn : kApiEs; }
 
 void percentEncode(std::string& out, const std::string& text) {
   static const char kHex[] = "0123456789ABCDEF";
@@ -123,7 +128,9 @@ bool isSpace(const char c) { return c == ' ' || c == '\n' || c == '\r' || c == '
 
 // Sections that are nothing once the references and the links are gone.
 bool leftOut(const std::string& heading) {
-  static const char* const kNames[] = {"referencias", "enlaces externos", "notas y referencias", "referencias y notas"};
+  static const char* const kNames[] = {"referencias", "enlaces externos", "notas y referencias", "referencias y notas",
+                                       "references",  "external links",   "notes",               "notes and references",
+                                       "sources",     "further reading",  "citations",           "footnotes"};
   std::string lower;
   for (const char c : heading) lower += (c >= 'A' && c <= 'Z') ? static_cast<char>(c + 32) : c;
   for (const char* name : kNames) {
@@ -136,10 +143,13 @@ bool leftOut(const std::string& heading) {
 
 // ------------------------------------------------------------------ urls
 
+void setEnglish(const bool english) { gEnglish = english; }
+bool english() { return gEnglish; }
+
 std::string searchUrl(const std::string& query) {
   std::string q;
   percentEncode(q, query);
-  std::string url = kApi;
+  std::string url = api();
   url += "&action=query&list=prefixsearch%7Csearch&psnamespace=0&pslimit=8&pssearch=";
   url += q;
   url += "&srnamespace=0&srlimit=8&srprop=&srinfo=&srsearch=";
@@ -147,14 +157,14 @@ std::string searchUrl(const std::string& query) {
   return url;
 }
 
-std::string randomUrl() { return std::string(kApi) + "&action=query&list=random&rnnamespace=0&rnlimit=1"; }
+std::string randomUrl() { return std::string(api()) + "&action=query&list=random&rnnamespace=0&rnlimit=1"; }
 
 std::string articleUrl(const uint32_t pageId) {
-  return std::string(kApi) + "&action=query&prop=extracts&redirects=1&pageids=" + std::to_string(pageId);
+  return std::string(api()) + "&action=query&prop=extracts&redirects=1&pageids=" + std::to_string(pageId);
 }
 
 std::string articleUrlByTitle(const std::string& title) {
-  std::string url = std::string(kApi) + "&action=query&prop=extracts&redirects=1&titles=";
+  std::string url = std::string(api()) + "&action=query&prop=extracts&redirects=1&titles=";
   percentEncode(url, title);
   return url;
 }
@@ -166,17 +176,18 @@ std::string topUrl(const int year, const int month, const int day) {
   } else {
     snprintf(path, sizeof(path), "%04d/%02d/all-days", year, month);
   }
-  return std::string("https://wikimedia.org/api/rest_v1/metrics/pageviews/top/es.wikipedia/all-access/") + path;
+  return std::string("https://wikimedia.org/api/rest_v1/metrics/pageviews/top/") +
+         (gEnglish ? "en.wikipedia" : "es.wikipedia") + "/all-access/" + path;
 }
 
 std::string categoryUrl(const std::string& category, const std::string& startAt) {
-  std::string url = std::string(kApi) +
+  std::string url = std::string(api()) +
                     "&action=query&list=categorymembers&cmnamespace=0&cmtype=page&cmlimit=20&cmsort=sortkey"
                     "&cmtitle=";
-  percentEncode(url,
-                "Categor\xC3\xAD"
-                "a:" +
-                    category);
+  percentEncode(url, (gEnglish ? std::string("Category:")
+                                : std::string("Categor\xC3\xAD"
+                                              "a:")) +
+                         category);
   if (!startAt.empty()) {
     url += "&cmstartsortkeyprefix=";
     percentEncode(url, startAt);
@@ -213,7 +224,17 @@ int parseTop(const char* json, const size_t len, const int max, std::vector<Hit>
                                              "MediaWiki:",
                                              "M\xC3\xB3"
                                              "dulo:",
-                                             "Wikiproyecto:"};
+                                             "Wikiproyecto:",
+                                             "File:",
+                                             "Category:",
+                                             "Template:",
+                                             "Help:",
+                                             "User:",
+                                             "Talk:",
+                                             "Module:",
+                                             "Draft:",
+                                             "WikiProject:",
+                                             "Main Page"};
   static const char kKey[] = "\"article\":\"";
   const size_t keyLen = sizeof(kKey) - 1;
   const char* const end = json + len;

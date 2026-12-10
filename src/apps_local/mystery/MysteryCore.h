@@ -51,6 +51,11 @@ struct Case {
   const char* solution;
 };
 
+// Which language the cases and the ranks come out in: English, or Spanish by
+// default. The activity sets it from the reader's language as it opens.
+void setEnglish(bool english);
+bool english();
+
 const Case& caseAt(int index);
 
 struct Progress {

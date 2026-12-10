@@ -283,6 +283,25 @@ int main() {
   testHits();
   testLists();
   testText();
+  // The English edition.
+  wikies::setEnglish(true);
+  check(wikies::randomUrl().find("https://en.wikipedia.org/") == 0, "english api");
+  check(wikies::topUrl(2026, 12, 9).find("/top/en.wikipedia/all-access/2026/12/09") != std::string::npos,
+        "english top");
+  check(wikies::categoryUrl("Featured articles", "").find("cmtitle=Category%3AFeatured%20articles") !=
+            std::string::npos,
+        "english category");
+  {
+    const char top[] =
+        "{\"items\":[{\"articles\":[{\"article\":\"Main_Page\"},{\"article\":\"Special:Search\"},"
+        "{\"article\":\"Ada_Lovelace\"},{\"article\":\"File:X.jpg\"}]}]}";
+    std::vector<wikies::Hit> hits;
+    wikies::parseTop(top, sizeof(top) - 1, 10, hits);
+    check(hits.size() == 1, "english top skips pages that are not articles");
+  }
+  wikies::setEnglish(false);
+  check(wikies::randomUrl().find("https://es.wikipedia.org/") == 0, "back to spanish");
+
   if (failures == 0) std::printf("wikionline: all passed\n");
   return failures == 0 ? 0 : 1;
 }

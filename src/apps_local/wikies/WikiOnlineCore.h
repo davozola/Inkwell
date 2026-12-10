@@ -25,6 +25,11 @@ struct Hit {
 
 // ------------------------------------------------------------------ urls
 
+// Which edition is asked: English, or the Spanish one by default. The app sets
+// it from the reader's language as it opens.
+void setEnglish(bool english);
+bool english();
+
 // Titles that start with the query first, then full-text matches.
 std::string searchUrl(const std::string& query);
 std::string randomUrl();
