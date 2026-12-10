@@ -7,7 +7,7 @@
 namespace rstatsui {
 namespace {
 
-constexpr int16_t kTitleBoxHeight = 58;  // two lines of ubuntu 12, three of ubuntu 8
+constexpr int16_t kTitleBoxHeight = 60;  // two lines of ubuntu 12, three of ubuntu 8
 constexpr int16_t kBookRowHeight = kTitleBoxHeight + 10;
 constexpr int16_t kDateWidth = 64;
 constexpr int16_t kDateGap = 10;

@@ -17,7 +17,7 @@ BUILD_DIR="${TMPDIR:-/tmp}/$(basename "${CXX:-c++}")-screentext-tests-$(cd ../..
 mkdir -p "$BUILD_DIR"
 
 "${CXX:-c++}" -std=c++17 -O2 -Wall -Wextra -Werror \
-  -I../../lib/Utf8 -I../../src/util \
+  -I../../lib/Utf8 -I../../src/util -Istubs \
   ../../lib/Utf8/Utf8.cpp \
   ../../src/util/BookmarkUtil.cpp \
   test_screentext.cpp -o "$BUILD_DIR/test_screentext"
