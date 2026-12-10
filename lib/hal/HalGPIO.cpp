@@ -120,6 +120,9 @@ void HalGPIO::begin() {
 #else
   _deviceType = DeviceType::X4;
 #endif
+  if (BoardConfig::ACTIVE.usbDetect >= 0 && !BoardConfig::ACTIVE.usbDetectActiveHigh) {
+    pinMode(BoardConfig::ACTIVE.usbDetect, INPUT_PULLUP);
+  }
   inputMgr.begin();
 
   // InputManager::begin() returns void, and the touch probe inside it can fail
@@ -150,6 +153,14 @@ void HalGPIO::update() {
   inputMgr.update();
 #if CROSSPOINT_DEV_SERIAL_BRIDGE
   devinput::update();
+#endif
+#ifdef CROSSPOINT_SERIAL_TEST_HOOKS
+  tapPressEdge = false;
+  if (tapPhase == 2) {
+    tapPhase = 0;
+  } else if (tapPhase == 1 && millis() - tapDownMs >= tapHoldMs) {
+    tapPhase = 2;
+  }
 #endif
   const uint8_t pageButtons = inputMgr.capacitivePageButtonMask();
   capacitivePagePressed = (pageButtons & ~previousCapacitivePageButtons) != 0;
@@ -195,17 +206,16 @@ bool HalGPIO::rawInputActive() {
 #if FREEINK_DEVICE_LILYGO
   if (BoardConfig::ACTIVE.board == BoardConfig::Board::LilyGoT5S3 && BoardT5S3::readButton()) return true;
 #endif
-  const int8_t pins[] = {BoardConfig::ACTIVE.input.back, BoardConfig::ACTIVE.input.confirm,
-                         BoardConfig::ACTIVE.input.left, BoardConfig::ACTIVE.input.right,
-                         BoardConfig::ACTIVE.input.up,   BoardConfig::ACTIVE.input.down};
-  for (const int8_t pin : pins) {
-    if (pin >= 0 && digitalRead(pin) == LOW) return true;
+  // XteinkAdcLadder profiles hold ladder button numbers in these fields, not GPIOs.
+  if (BoardConfig::ACTIVE.inputStyle != BoardConfig::InputStyle::XteinkAdcLadder) {
+    const int8_t pins[] = {BoardConfig::ACTIVE.input.back, BoardConfig::ACTIVE.input.confirm,
+                           BoardConfig::ACTIVE.input.left, BoardConfig::ACTIVE.input.right,
+                           BoardConfig::ACTIVE.input.up,   BoardConfig::ACTIVE.input.down};
+    for (const int8_t pin : pins) {
+      if (pin >= 0 && digitalRead(pin) == LOW) return true;
+    }
   }
-  InputManager::ButtonAdcSample g1{}, g2{};
-  inputMgr.readButtonAdc(g1, g2);
-  // The Xteink ladder idles at the ADC full-scale rail (~4095); every button band sits below 3900.
-  constexpr int kIdleRailMin = 4000;
-  return (g1.raw >= 0 && g1.raw < kIdleRailMin) || (g2.raw >= 0 && g2.raw < kIdleRailMin);
+  return inputMgr.isAdcLadderPhysicallyPressed();
 }
 
 unsigned long HalGPIO::getHeldTime() const {
@@ -238,26 +248,58 @@ bool HalGPIO::wasHomeKeyLongPressed() const { return inputMgr.wasHomeKeyLongPres
 
 bool HalGPIO::wasTouchTap(float& nx, float& ny) const {
   DEV_INPUT(devinput::wasTouchTap(nx, ny))
+#ifdef CROSSPOINT_SERIAL_TEST_HOOKS
+  if (tapPhase == 2) {
+    nx = tapNx;
+    ny = tapNy;
+    return true;
+  }
+#endif
   return inputMgr.wasTouchTap(nx, ny);
 }
 
 bool HalGPIO::wasTouchDown(float& nx, float& ny) const {
   DEV_INPUT(devinput::wasTouchDown(nx, ny))
+#ifdef CROSSPOINT_SERIAL_TEST_HOOKS
+  if (tapPressEdge) {
+    nx = tapNx;
+    ny = tapNy;
+    return true;
+  }
+#endif
   return inputMgr.wasTouchPressedAt(nx, ny);
 }
 
 bool HalGPIO::wasTouchReleased() const {
   DEV_INPUT(devinput::wasTouchReleased())
+#ifdef CROSSPOINT_SERIAL_TEST_HOOKS
+  if (tapPhase != 0) return tapPhase == 2;
+#endif
   return inputMgr.wasTouchReleased();
 }
 
 bool HalGPIO::isTouchTapCandidate(float& nx, float& ny, unsigned long& heldMs) const {
   DEV_INPUT(devinput::isTouchTapCandidate(nx, ny, heldMs))
+#ifdef CROSSPOINT_SERIAL_TEST_HOOKS
+  if (tapPhase == 1) {
+    nx = tapNx;
+    ny = tapNy;
+    heldMs = millis() - tapDownMs;
+    return true;
+  }
+#endif
   return inputMgr.isTouchTapCandidate(nx, ny, heldMs);
 }
 
 bool HalGPIO::isTouchHeldAt(float& nx, float& ny) const {
   DEV_INPUT(devinput::isTouchHeldAt(nx, ny))
+#ifdef CROSSPOINT_SERIAL_TEST_HOOKS
+  if (tapPhase == 1) {
+    nx = tapNx;
+    ny = tapNy;
+    return true;
+  }
+#endif
   return inputMgr.isTouchHeldAt(nx, ny);
 }
 
@@ -277,6 +319,9 @@ unsigned long HalGPIO::lastTouchHeldMs() const {
 #if CROSSPOINT_DEV_SERIAL_BRIDGE
   if (const unsigned long t = devinput::lastTouchHeldMs()) return t;
 #endif
+#ifdef CROSSPOINT_SERIAL_TEST_HOOKS
+  if (tapPhase == 2) return tapHoldMs;
+#endif
   return inputMgr.lastTouchHeldMs();
 }
 
@@ -287,6 +332,9 @@ bool HalGPIO::wasSwipe(float& nxStart, float& nyStart, float& nxEnd, float& nyEn
 
 bool HalGPIO::wasTouchActivity() const {
   DEV_INPUT(devinput::wasTouchActivity())
+#ifdef CROSSPOINT_SERIAL_TEST_HOOKS
+  if (tapPhase != 0) return true;
+#endif
   return inputMgr.wasTouchActivity();
 }
 
@@ -329,7 +377,7 @@ bool HalGPIO::verifyPowerButtonWakeup() {
 
 bool HalGPIO::isUsbConnected() const {
   if (!deviceIsX3() && BoardConfig::ACTIVE.usbDetect >= 0) {
-    return digitalRead(BoardConfig::ACTIVE.usbDetect) == HIGH;
+    return digitalRead(BoardConfig::ACTIVE.usbDetect) == (BoardConfig::ACTIVE.usbDetectActiveHigh ? HIGH : LOW);
   }
   // X3 uses GPIO20 for I2C, not USB detection. Boards without a digital
   // USB-detect line (e.g. Sticky, whose PWR_IN_VOLT is an analog

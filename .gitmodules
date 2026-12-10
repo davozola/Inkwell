@@ -1,4 +1,5 @@
 [submodule "freeink-sdk"]
 	path = freeink-sdk
-	url = https://github.com/ma-r-s/freeink-sdk.git
-	branch = fix/sd-free-space
+	url = https://github.com/davozola/Inkwell.git
+	branch = freeink-sdk
+	shallow = true

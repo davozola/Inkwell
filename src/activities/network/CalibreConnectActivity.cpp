@@ -1,7 +1,6 @@
 #include "CalibreConnectActivity.h"
 
 #include <ESPmDNS.h>
-#include <FontCacheManager.h>
 #include <GfxRenderer.h>
 #include <I18n.h>
 #include <WiFi.h>
@@ -101,7 +100,7 @@ void CalibreConnectActivity::startWebServer() {
   }
 
   webServer.reset(new CrossPointWebServer(CrossPointWebServer::Surface::Full));
-  webServer->begin();
+  webServer->begin(renderer);
 
   if (webServer->isRunning()) {
     state = CalibreConnectState::SERVER_RUNNING;
