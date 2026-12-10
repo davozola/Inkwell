@@ -11,6 +11,7 @@
 
 #include "../Shelf.h"
 #include "../deck/DeckFonts.h"
+#include "../ui/Lang.h"
 #include "../ui/SerifFontIds.h"
 #include "../ui/ToyboxFonts.h"
 #include "../ui/ToyboxTokens.h"
@@ -87,7 +88,12 @@ int heightOf(const GfxRenderer& r, const int font, const std::vector<std::string
   return static_cast<int>(text.size()) * (r.getLineHeight(font) + leading);
 }
 
-const char* extraLabel(const dita::Saying& s) { return s.kind == dita::Extra::Literal ? "LITERALMENTE" : "NOTA"; }
+const char* extraLabel(const dita::Saying& s) {
+  return s.kind == dita::Extra::Literal ? lang::pick("LITERALLY", "LITERALMENTE") : lang::pick("NOTE", "NOTA");
+}
+
+// The meaning in English unless the device reads Spanish or Catalan.
+dita::Saying shown(const int index) { return dita::sayingAt(index, !lang::spanish()); }
 
 constexpr int kBig[] = {NOTOSERIF_18_FONT_ID, NOTOSERIF_16_FONT_ID, NOTOSERIF_14_FONT_ID, NOTOSERIF_12_FONT_ID};
 constexpr int kMid[] = {NOTOSERIF_14_FONT_ID, NOTOSERIF_12_FONT_ID};
@@ -200,13 +206,13 @@ void DitaActivity::loop() {
 // A white page: the saying in a large italic from the left margin, a short
 // rule, and the Spanish under it.
 void DitaActivity::drawEditorial() {
-  const dita::Saying& s = dita::kSayings[state_.index];
+  const dita::Saying s = shown(state_.index);
   const int width = renderer.getScreenWidth() - 2 * kMargin;
   const int height = renderer.getScreenHeight();
 
   char meta[32];
   std::snprintf(meta, sizeof(meta), "%d / %d", state_.index + 1, dita::kCount);
-  renderer.drawText(toybox::kTileFontId, kMargin, 26, "DITA DEL DIA");
+  renderer.drawText(toybox::kTileFontId, kMargin, 26, lang::pick("SAYING OF THE DAY", "DITA DEL DIA"));
   renderer.drawText(toybox::kTileFontId, kMargin + width - renderer.getTextWidth(toybox::kTileFontId, meta), 26, meta);
 
   std::vector<std::string> ca;
@@ -238,7 +244,7 @@ void DitaActivity::drawEditorial() {
 
 // A black poster: the saying bold and centred, everything in white.
 void DitaActivity::drawCartell() {
-  const dita::Saying& s = dita::kSayings[state_.index];
+  const dita::Saying s = shown(state_.index);
   const int screenW = renderer.getScreenWidth();
   const int screenH = renderer.getScreenHeight();
   const int width = screenW - 2 * 64;
@@ -252,7 +258,7 @@ void DitaActivity::drawCartell() {
   const int caFont = fit(renderer, kBig, 4, Face::BOLD, s.ca, width, 3, ca);
   const int esFont = fit(renderer, kMid, 2, Face::ITALIC, s.es, width, 2, es);
   if (s.kind == dita::Extra::Literal) {
-    const std::string quoted = std::string("\xC2\xAB") + s.extra + "\xC2\xBB";
+    const std::string quoted = lang::spanish() ? std::string("\xC2\xAB") + s.extra + "\xC2\xBB" : std::string("\"") + s.extra + "\"";
     wrap(renderer, toybox::kSerifTileFontId, Face::REGULAR, quoted.c_str(), width, extra);
   } else if (s.kind == dita::Extra::Note) {
     wrap(renderer, toybox::kSerifTileFontId, Face::REGULAR, s.extra, width, extra);
@@ -273,7 +279,7 @@ void DitaActivity::drawCartell() {
 // A dictionary's entry: its number down a column, then the saying as the
 // headword and each sense under its own small heading.
 void DitaActivity::drawDiccionari() {
-  const dita::Saying& s = dita::kSayings[state_.index];
+  const dita::Saying s = shown(state_.index);
   const int screenW = renderer.getScreenWidth();
   const int screenH = renderer.getScreenHeight();
 
@@ -287,7 +293,7 @@ void DitaActivity::drawDiccionari() {
     renderer.drawText(NOTOSERIF_18_FONT_ID, (kColumn - w) / 2, 170, number, true, Face::BOLD);
   }
   char of[16];
-  std::snprintf(of, sizeof(of), "DE %d", dita::kCount);
+  std::snprintf(of, sizeof(of), lang::pick("OF %d", "DE %d"), dita::kCount);
   renderer.drawText(toybox::kTileFontId, (kColumn - renderer.getTextWidth(toybox::kTileFontId, of)) / 2, 270, of);
   renderer.drawText(toybox::kTileFontId, (kColumn - renderer.getTextWidth(toybox::kTileFontId, "DITA")) / 2, 40,
                     "DITA");
@@ -312,7 +318,7 @@ void DitaActivity::drawDiccionari() {
   y += 16;
   renderer.fillRect(x, y, width, 1, true);
   y += 1 + 20;
-  renderer.drawText(toybox::kTileFontId, x, y, "CASTELLANO");
+  renderer.drawText(toybox::kTileFontId, x, y, lang::pick("ENGLISH", "CASTELLANO"));
   y += labelH;
   y = lines(renderer, esFont, Face::REGULAR, es, x, y, true, false);
   if (!extra.empty()) {

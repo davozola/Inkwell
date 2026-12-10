@@ -5,6 +5,7 @@
 
 <p align="center">
   <strong>A desk companion for e-ink.</strong><br>
+  Open-source firmware for the <a href="https://www.seeedstudio.com/">Seeed</a> reTerminal Sticky.<br><br>
   A clock, the weather, your music, the news and eighty games and tools,<br>
   on a screen that sits quietly on its stand and lasts for days.
 </p>
@@ -18,10 +19,10 @@
 </p>
 
 <p align="center">
-  <img src="docs/inkwell/hero.png" alt="Inkwell screens: two clock faces, FM-1 guides, Music Theory and Misterios" width="100%">
+  <img src="docs/inkwell/hero.png" alt="Inkwell screens: two clock faces, Mysteries, Music Theory and a dot-matrix clock" width="100%">
 </p>
 
-Inkwell is open-source firmware for the **Seeed reTerminal Sticky**, the 7.5"
+Inkwell is open-source firmware for the **Seeed reTerminal Sticky**, the 3.97"
 e-paper panel with touch, Wi-Fi and Bluetooth. It keeps the excellent [CrossPoint](https://github.com/crosspoint-reader/crosspoint-reader)
 e-book reader and the games of [CrossPlay](https://github.com/ma-r-s/crossplay),
 and adds the things a screen that holds still is good at: a desk clock with
@@ -48,6 +49,10 @@ or Spanish when the device is set to Spanish or Catalan.
 | **Pomodoro** | Focus timer that keeps counting and rings even when you are in another app. |
 | **Wallpapers** | 66 public-domain prints (Hokusai, Hiroshige, Dürer, Piranesi, Rembrandt…) dithered for e-paper, for the sleep screen; one fixed, or a new one each sleep or each hour. |
 
+<p align="center">
+  <img src="docs/inkwell/live.png" alt="Inkwell on the stand: two Today pages, the Barcelona forecast, Markets and a third Today design" width="100%">
+</p>
+
 ### Reading
 
 | | |
@@ -58,7 +63,7 @@ or Spanish when the device is set to Spanish or Catalan.
 | **The Batch** | DeepLearning.AI's weekly newsletter, story by story. |
 | **Wikipedia** | Wikipedia in English or Spanish, following the device language, with trending and featured articles, cached on the SD card. |
 | **Discover** | New and trending GitHub repositories by topic, with release tracking and QR codes. |
-| **On This Day, Learn** | On this day in history, and a five-minute lesson a day (in Spanish for now). |
+| **On This Day** | What happened on this day in history, from Wikipedia. |
 
 ### Music
 
@@ -82,16 +87,16 @@ or Spanish when the device is set to Spanish or Catalan.
 
 | | |
 | --- | --- |
-| **Parlem** | Catalan for beginners: 300 useful phrases in twelve sections, with a Spanish translation and a tip for each. |
-| **Dita** | A Catalan saying a day, with its meaning and a literal translation. |
+| **Parlem** | Catalan for beginners: 300 useful phrases in twelve sections, with an English (or Spanish) translation and a tip for each. |
+| **Dita** | A Catalan saying a day, with its meaning in English (or Spanish) and a word-for-word translation. |
 
 ### Games
 
 Over fifty, from CrossPlay and new ones: Chess, Go, Hive, Tak, Mancala,
 Reversi, Sudoku, Kakuro, Slitherlink, Shikaku, Akari, Hashi, Picross, Murdle,
 Wordle, Connections, Solitaire, Hearts, Lichess tactics, six detective cases,
-and **ten games in Catalan for small children** with big pictures and simple
-controls. The full list, in Spanish, is in [docs/inkwell/apps-es.md](docs/inkwell/apps-es.md).
+and **KIDS**, ten games for small children in English, Spanish or Catalan, with
+big pictures and simple controls. The full list is in [docs/inkwell/apps.md](docs/inkwell/apps.md).
 
 <p align="center">
   <img src="docs/inkwell/games.png" alt="A selection of Inkwell's games" width="100%">
@@ -99,7 +104,11 @@ controls. The full list, in Spanish, is in [docs/inkwell/apps-es.md](docs/inkwel
 
 ## Install
 
-You need the Sticky, a USB-C cable and [esptool](https://github.com/espressif/esptool).
+**The easy way:** open the [install page](https://davozola.github.io/Inkwell/#install)
+in Chrome or Edge on a computer, connect the Sticky by USB and press
+**Install Inkwell**. Nothing to install on your computer.
+
+**From the terminal:** you need the Sticky, a USB-C cable and [esptool](https://github.com/espressif/esptool).
 Download `inkwell-sticky-full.bin` from the
 [latest release](https://github.com/davozola/Inkwell/releases/latest) and run:
 

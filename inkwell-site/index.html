@@ -3,11 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inkwell · A desk companion for e-ink</title>
+<title>Inkwell · Firmware for the Seeed reTerminal Sticky</title>
 <meta name="description" content="Open-source firmware for the Seeed reTerminal Sticky: clock, weather, news, music, Bluetooth tools and fifty games on a quiet e-paper screen.">
-<meta property="og:title" content="Inkwell · A desk companion for e-ink">
-<meta property="og:description" content="Open-source firmware for the Seeed reTerminal Sticky.">
+<meta property="og:title" content="Inkwell · Firmware for the Seeed reTerminal Sticky">
+<meta property="og:description" content="A desk clock, weather, news, music, Bluetooth tools and fifty games for the Seeed reTerminal Sticky e-paper display.">
 <meta property="og:image" content="https://davozola.github.io/Inkwell/shots/hero.png">
+<meta property="og:url" content="https://davozola.github.io/Inkwell/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo-light.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,6 +61,8 @@
     .strip img { height:240px; }
   }
 </style>
+<script type="module" src="install.js"></script>
+<style>.install-h{font-size:18px;margin:28px 0 8px}#install-button{cursor:pointer}#install-button:disabled{opacity:.5;cursor:default}.install-bar{height:8px;border:1.5px solid var(--ink);border-radius:99px;overflow:hidden;max-width:420px;margin:10px 0}#install-fill{height:100%;width:0;background:var(--ink);transition:width .3s}</style>
 </head>
 <body>
 <div class="wrap">
@@ -81,7 +86,7 @@
     <div class="device"><img src="shots/hero-device.png" alt="Inkwell's Noir clock face on the Sticky, in landscape"></div>
   </header>
 
-  <div class="strip" id="strip"><figure><img src="shots/reloj.png" alt="Clock · Editorial" loading="lazy"><figcaption>Clock · Editorial</figcaption></figure><figure><img src="shots/reloj_1.png" alt="Clock · Dot matrix" loading="lazy"><figcaption>Clock · Dot matrix</figcaption></figure><figure><img src="shots/reloj_2.png" alt="Clock · Poster" loading="lazy"><figcaption>Clock · Poster</figcaption></figure><figure><img src="shots/reloj_4.png" alt="Clock · Noir" loading="lazy"><figcaption>Clock · Noir</figcaption></figure><figure><img src="shots/casa.png" alt="Room" loading="lazy"><figcaption>Room</figcaption></figure><figure><img src="shots/pomodoro.png" alt="Pomodoro" loading="lazy"><figcaption>Pomodoro</figcaption></figure><figure><img src="shots/presenter.png" alt="Presenter" loading="lazy"><figcaption>Presenter</figcaption></figure><figure><img src="shots/voz.png" alt="Voice" loading="lazy"><figcaption>Voice</figcaption></figure><figure><img src="shots/rpn.png" alt="RPN 12C" loading="lazy"><figcaption>RPN 12C</figcaption></figure><figure><img src="shots/theory.png" alt="Music Theory" loading="lazy"><figcaption>Music Theory</figcaption></figure><figure><img src="shots/fmguide.png" alt="FM-1 Guides" loading="lazy"><figcaption>FM-1 Guides</figcaption></figure></div>
+  <div class="strip" id="strip"><figure><img src="shots/reloj.png" alt="Clock · Editorial" loading="lazy"><figcaption>Clock · Editorial</figcaption></figure><figure><img src="shots/reloj_1.png" alt="Clock · Dot matrix" loading="lazy"><figcaption>Clock · Dot matrix</figcaption></figure><figure><img src="shots/reloj_2.png" alt="Clock · Poster" loading="lazy"><figcaption>Clock · Poster</figcaption></figure><figure><img src="shots/reloj_4.png" alt="Clock · Noir" loading="lazy"><figcaption>Clock · Noir</figcaption></figure><figure><img src="shots/casa.png" alt="Room" loading="lazy"><figcaption>Room</figcaption></figure><figure><img src="shots/pomodoro.png" alt="Pomodoro" loading="lazy"><figcaption>Pomodoro</figcaption></figure><figure><img src="shots/presenter.png" alt="Presenter" loading="lazy"><figcaption>Presenter</figcaption></figure><figure><img src="shots/voz.png" alt="Voice" loading="lazy"><figcaption>Voice</figcaption></figure><figure><img src="shots/rpn.png" alt="RPN 12C" loading="lazy"><figcaption>RPN 12C</figcaption></figure><figure><img src="shots/theory.png" alt="Music Theory" loading="lazy"><figcaption>Music Theory</figcaption></figure><figure><img src="shots/today.png" alt="Today" loading="lazy"><figcaption>Today</figcaption></figure><figure><img src="shots/weather.png" alt="Weather" loading="lazy"><figcaption>Weather</figcaption></figure><figure><img src="shots/markets.png" alt="Markets" loading="lazy"><figcaption>Markets</figcaption></figure></div>
 </div>
 
 <section id="apps"><div class="wrap">
@@ -97,7 +102,7 @@
     <div class="card"><h3>Liner Notes</h3><p>An encyclopaedia of your own record collection, with a button that plays the album.</p></div>
     <div class="card"><h3>Presenter &amp; Deck</h3><p>A Bluetooth slide clicker with a talk timer, and a Stream Deck of shortcut pages for Mac and Windows.</p></div>
     <div class="card"><h3>Voice</h3><p>Voice notes transcribed and summarised with your own Gemini or OpenAI key. Read and export them from your phone.</p></div>
-    <div class="card"><h3>Parlem &amp; Dita</h3><p>Catalan for beginners, 300 useful phrases with tips, and a Catalan saying a day.</p></div>
+    <div class="card"><h3>Parlem &amp; Dita</h3><p>Catalan for beginners: 300 useful phrases with English translations and tips, and a Catalan saying a day with its meaning.</p></div>
     <div class="card"><h3>Books</h3><p>The full CrossPoint e-book reader: EPUB, fonts, dictionary and KOReader sync.</p></div>
     <div class="card"><h3>And more</h3><p>Pomodoro, room climate, Wikipedia, GitHub Discover, FM-1 synth guides, an HP-12C, music theory and public-domain wallpapers.</p></div>
   </div>
@@ -105,22 +110,28 @@
 
 <section id="games"><div class="wrap">
   <h2>Fifty games, and ten for little ones</h2>
-  <p class="sub">Chess, Go, Hive, Tak, Mancala, Sudoku, Kakuro, Japanese logic puzzles, Murdle, Wordle, Lichess tactics, detective cases, and ten picture games in Catalan for small children with big drawings and simple controls.</p>
+  <p class="sub">Chess, Go, Hive, Tak, Mancala, Sudoku, Kakuro, Japanese logic puzzles, Murdle, Wordle, Lichess tactics, detective cases, and KIDS: ten picture games for small children in English, Spanish or Catalan, with big drawings and simple controls.</p>
   <div class="games" id="games-grid"><img src="shots/chess.png" alt="Chess" loading="lazy"><img src="shots/kakuro.png" alt="Kakuro" loading="lazy"><img src="shots/picross.png" alt="Picross" loading="lazy"><img src="shots/hive.png" alt="Hive" loading="lazy"><img src="shots/mastermind.png" alt="Mastermind" loading="lazy"><img src="shots/sudoku.png" alt="Sudoku" loading="lazy"><img src="shots/tak.png" alt="Tak" loading="lazy"><img src="shots/misterios.png" alt="Misterios" loading="lazy"><img src="shots/el_talp.png" alt="El Talp" loading="lazy"><img src="shots/parelles.png" alt="Parelles" loading="lazy"><img src="shots/memoria.png" alt="Memoria" loading="lazy"></div>
 </div></section>
 
 <section id="install"><div class="wrap">
   <h2>Install</h2>
-  <p class="sub">You need the reTerminal Sticky, a USB-C cable and a computer with Python.</p>
+  <p class="sub">You need the reTerminal Sticky and a USB-C cable. Your SD card is not touched: settings, books and games stay as they were.</p>
+  <h3 class="install-h">From your browser</h3>
+  <p>In Chrome or Edge on a computer: connect the Sticky by USB, press the button, pick the Sticky's port (it shows up as <code>usbmodem</code>) and keep the page open until it says done.</p>
+  <p><button id="install-button" class="btn solid" type="button">Install Inkwell</button></p>
+  <div id="install-bar" class="install-bar" hidden><div id="install-fill"></div></div>
+  <p id="install-status" class="note" aria-live="polite"></p>
+  <p class="note">If the Sticky doesn't show up in the list, wake it up first: it switches USB off while asleep. If it still doesn't, hold its boot button while you plug it in.</p>
+  <h3 class="install-h">From the terminal</h3>
   <ol class="steps">
     <li>Download <code>inkwell-sticky-full.bin</code> from the <a href="https://github.com/davozola/Inkwell/releases/latest">latest release</a>.</li>
     <li>Connect the Sticky by USB and flash it:</li>
   </ol>
 <pre>pip install esptool
-esptool.py --chip esp32s3 --port /dev/cu.usbmodem1101 --baud 921600 \
-  write_flash 0x0 inkwell-sticky-full.bin</pre>
-  <p>The port name depends on your computer: <code>/dev/ttyACM0</code> on Linux, <code>COM5</code> on Windows. Your SD card is not touched.</p>
-  <p class="note">On the Sticky, Inkwell uses one large app slot, so new versions are flashed over USB the same way. Inkwell sends no telemetry to anyone.</p>
+esptool.py --chip esp32s3 --baud 921600 write_flash 0x0 inkwell-sticky-full.bin</pre>
+  <p>If esptool can't find the Sticky, add its port: <code>--port /dev/cu.usbmodem1101</code> on a Mac, <code>/dev/ttyACM0</code> on Linux, <code>COM5</code> on Windows.</p>
+  <p class="note">New versions are installed the same way. Inkwell sends no telemetry to anyone.</p>
 </div></section>
 
 <section id="credits"><div class="wrap">

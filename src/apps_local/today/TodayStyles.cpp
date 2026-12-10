@@ -15,16 +15,16 @@
 #include "../clock/ClockFaces.h"
 #include "../history/HistoryCore.h"
 #include "../markets/MarketsCore.h"
+#include "../meteo/WeatherCore.h"
+#include "../meteo/WeatherScreens.h"
 #include "../naval/NavalCore.h"
+#include "../ui/Lang.h"
+#include "../ui/SerifFontIds.h"
 #include "../ui/ToyboxFonts.h"
 #include "../ui/ToyboxFormat.h"
 #include "../ui/ToyboxLab.h"
 #include "../ui/ToyboxSerif.h"
 #include "../ui/ToyboxTheme.h"
-#include "../meteo/WeatherCore.h"
-#include "../meteo/WeatherScreens.h"
-#include "../ui/Lang.h"
-#include "../ui/SerifFontIds.h"
 
 namespace fui = freeink::ui;
 namespace lab = toyboxlab;
@@ -104,26 +104,25 @@ int paragraph(const GfxRenderer& r, const int font, const int x, const int y, co
 }
 
 constexpr const char* kWeekdaysEs[7] = {"domingo",
-                                      "lunes",
-                                      "martes",
-                                      "mi\xC3\xA9rcoles",
-                                      "jueves",
-                                      "viernes",
-                                      "s\xC3\xA1"
-                                      "bado"};
+                                        "lunes",
+                                        "martes",
+                                        "mi\xC3\xA9rcoles",
+                                        "jueves",
+                                        "viernes",
+                                        "s\xC3\xA1"
+                                        "bado"};
 constexpr const char* kMonthsEs[12] = {"enero", "febrero", "marzo",      "abril",   "mayo",      "junio",
                                        "julio", "agosto",  "septiembre", "octubre", "noviembre", "diciembre"};
 constexpr const char* kShortDaysEs[7] = {"dom",
-                                       "lun",
-                                       "mar",
-                                       "mi\xC3\xA9",
-                                       "jue",
-                                       "vie",
-                                       "s\xC3\xA1"
-                                       "b"};
+                                         "lun",
+                                         "mar",
+                                         "mi\xC3\xA9",
+                                         "jue",
+                                         "vie",
+                                         "s\xC3\xA1"
+                                         "b"};
 
-constexpr const char* kWeekdaysEn[7] = {"Sunday",   "Monday", "Tuesday", "Wednesday",
-                                        "Thursday", "Friday", "Saturday"};
+constexpr const char* kWeekdaysEn[7] = {"Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"};
 constexpr const char* kMonthsEn[12] = {"January", "February", "March",     "April",   "May",      "June",
                                        "July",    "August",   "September", "October", "November", "December"};
 constexpr const char* kShortDaysEn[7] = {"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"};
@@ -272,7 +271,8 @@ void eventsBlock(toybox::Screen& screen, const GfxRenderer& r, const Page& page,
                            : "%s",
                     year);
       // A narrow column has no room for the phrase: the year says it.
-      if (r.getTextWidth(NOTOSANS_12_FONT_ID, head, kBold) > width) std::snprintf(head, sizeof(head), lang::pick("In %s", "En %s"), year);
+      if (r.getTextWidth(NOTOSANS_12_FONT_ID, head, kBold) > width)
+        std::snprintf(head, sizeof(head), lang::pick("In %s", "En %s"), year);
       if (look == EventLook::Centred) {
         textCentre(r, NOTOSANS_12_FONT_ID, x + width / 2, y, head, kBold);
       } else {
@@ -317,7 +317,8 @@ void skyAndSea(const Page& page, char* b, const size_t cap, const bool sky, cons
       add(piece);
     }
     if (h->water > -50) {
-      std::snprintf(piece, sizeof(piece), lang::pick("water %d\xC2\xB0", "agua %d\xC2\xB0"), static_cast<int>(std::lround(h->water)) % 1000);
+      std::snprintf(piece, sizeof(piece), lang::pick("water %d\xC2\xB0", "agua %d\xC2\xB0"),
+                    static_cast<int>(std::lround(h->water)) % 1000);
       add(piece);
     }
   }
@@ -428,8 +429,10 @@ void classic(toybox::Screen& screen, GfxRenderer& renderer, const Page& page) {
     }
   } else {
     lab::paragraph(screen, x, y + 30, inner,
-                   d.hasPlace ? lang::pick("NO FORECAST YET. PRESS UPDATE WITH WI-FI.", "SIN PREVISION TODAVIA. PULSA ACTUALIZAR CON WI-FI.")
-                              : lang::pick("PICK A PLACE IN WEATHER AND COME BACK: THIS PAGE USES THE SAME ONE.", lang::pick("PICK A PLACE IN WEATHER AND COME BACK: THIS PAGE USES THE SAME ONE.", "ELIGE UN SITIO EN WEATHER Y VUELVE: ESTA PAGINA USA EL MISMO.")),
+                   d.hasPlace ? lang::pick("NO FORECAST YET. PRESS UPDATE WITH WI-FI.",
+                                           "SIN PREVISION TODAVIA. PULSA ACTUALIZAR CON WI-FI.")
+                              : lang::pick("PICK A PLACE IN WEATHER AND COME BACK: THIS PAGE USES THE SAME ONE.",
+                                           "ELIGE UN SITIO EN WEATHER Y VUELVE: ESTA PAGINA USA EL MISMO."),
                    3);
   }
   y += 150;
@@ -487,7 +490,8 @@ void classic(toybox::Screen& screen, GfxRenderer& renderer, const Page& page) {
     const nv::Hour& h = d.sea.hours[nv::nowIndex(d.sea)];
     lab::caption(screen, x, y, cellW, lang::pick("WIND", "VIENTO"), fui::TextAlign::Left, fui::Color::DarkGray);
     lab::caption(screen, x + cellW, y, cellW, lang::pick("WAVES", "OLAS"), fui::TextAlign::Left, fui::Color::DarkGray);
-    lab::caption(screen, x + cellW * 2, y, cellW, lang::pick("WATER", "AGUA"), fui::TextAlign::Left, fui::Color::DarkGray);
+    lab::caption(screen, x + cellW * 2, y, cellW, lang::pick("WATER", "AGUA"), fui::TextAlign::Left,
+                 fui::Color::DarkGray);
     const int vy = y + toybox::kTileCut.inkHeight + 10;
     const int dy = vy + toybox::kUiCut.inkHeight + 10;
     if (h.wind >= 0) {
@@ -516,8 +520,9 @@ void classic(toybox::Screen& screen, GfxRenderer& renderer, const Page& page) {
       lab::value(screen, x + cellW * 2, vy, cellW, "--");
     }
   } else {
-    lab::caption(screen, x, y + 20, inner, d.hasPlace ? lang::pick("NO SEA FORECAST FOR THIS PLACE", "SIN PARTE DEL MAR PARA ESTE SITIO") : "", fui::TextAlign::Left,
-                 fui::Color::DarkGray);
+    lab::caption(screen, x, y + 20, inner,
+                 d.hasPlace ? lang::pick("NO SEA FORECAST FOR THIS PLACE", "SIN PARTE DEL MAR PARA ESTE SITIO") : "",
+                 fui::TextAlign::Left, fui::Color::DarkGray);
   }
 
   rule(screen, 648);
@@ -589,8 +594,9 @@ void panel(toybox::Screen& screen, GfxRenderer& renderer, const Page& page) {
     lab::caption(screen, tx, y + toybox::kLargeCut.ascender, 150, d.place.name, fui::TextAlign::Left,
                  fui::Color::DarkGray);
     if (f.dayCount > 0) {
-      std::snprintf(b, sizeof(b), lang::pick("%d / %d   RAIN %d%%", "%d / %d   LLUVIA %d%%"), wx::displayTemp(f.days[0].max, d.fahrenheit),
-                    wx::displayTemp(f.days[0].min, d.fahrenheit), static_cast<int>(f.days[0].precip));
+      std::snprintf(b, sizeof(b), lang::pick("%d / %d   RAIN %d%%", "%d / %d   LLUVIA %d%%"),
+                    wx::displayTemp(f.days[0].max, d.fahrenheit), wx::displayTemp(f.days[0].min, d.fahrenheit),
+                    static_cast<int>(f.days[0].precip));
       lab::caption(screen, tx, y + toybox::kLargeCut.ascender + toybox::kTileCut.inkHeight + 10, 190, b);
     }
     const int colW = 56;
@@ -609,8 +615,10 @@ void panel(toybox::Screen& screen, GfxRenderer& renderer, const Page& page) {
     }
   } else {
     lab::paragraph(screen, x, y + 30, inner,
-                   d.hasPlace ? lang::pick("NO FORECAST YET. TAP THE RING BELOW WITH WI-FI.", "SIN PREVISION TODAVIA. TOCA EL ANILLO DE ABAJO CON WI-FI.")
-                              : lang::pick("PICK A PLACE IN WEATHER AND COME BACK: THIS PAGE USES THE SAME ONE.", lang::pick("PICK A PLACE IN WEATHER AND COME BACK: THIS PAGE USES THE SAME ONE.", "ELIGE UN SITIO EN WEATHER Y VUELVE: ESTA PAGINA USA EL MISMO.")),
+                   d.hasPlace ? lang::pick("NO FORECAST YET. TAP THE RING BELOW WITH WI-FI.",
+                                           "SIN PREVISION TODAVIA. TOCA EL ANILLO DE ABAJO CON WI-FI.")
+                              : lang::pick("PICK A PLACE IN WEATHER AND COME BACK: THIS PAGE USES THE SAME ONE.",
+                                           "ELIGE UN SITIO EN WEATHER Y VUELVE: ESTA PAGINA USA EL MISMO."),
                    3);
   }
   y += weatherH;
@@ -730,7 +738,8 @@ void panel(toybox::Screen& screen, GfxRenderer& renderer, const Page& page) {
     const int vy = y + toybox::kTileCut.inkHeight + 8;
     lab::caption(screen, x, y, cellW, lang::pick("WIND", "VIENTO"), fui::TextAlign::Left, fui::Color::DarkGray);
     lab::caption(screen, x + cellW, y, cellW, lang::pick("WAVES", "OLAS"), fui::TextAlign::Left, fui::Color::DarkGray);
-    lab::caption(screen, x + cellW * 2, y, cellW, lang::pick("WATER", "AGUA"), fui::TextAlign::Left, fui::Color::DarkGray);
+    lab::caption(screen, x + cellW * 2, y, cellW, lang::pick("WATER", "AGUA"), fui::TextAlign::Left,
+                 fui::Color::DarkGray);
     if (h.wind >= 0) {
       std::snprintf(a, sizeof(a), "%d KN", static_cast<int>(std::lround(h.wind)));
       lab::value(screen, x, vy, cellW, a);
@@ -757,8 +766,9 @@ void panel(toybox::Screen& screen, GfxRenderer& renderer, const Page& page) {
       lab::value(screen, x + cellW * 2, vy, cellW, "--");
     }
   } else {
-    lab::caption(screen, x, y + 14, inner, d.hasPlace ? lang::pick("NO SEA FORECAST FOR THIS PLACE", "SIN PARTE DEL MAR PARA ESTE SITIO") : "", fui::TextAlign::Left,
-                 fui::Color::DarkGray);
+    lab::caption(screen, x, y + 14, inner,
+                 d.hasPlace ? lang::pick("NO SEA FORECAST FOR THIS PLACE", "SIN PARTE DEL MAR PARA ESTE SITIO") : "",
+                 fui::TextAlign::Left, fui::Color::DarkGray);
   }
   y += toybox::kTileCut.inkHeight + 8 + toybox::kUiCut.inkHeight + 6 + toybox::kTileCut.inkHeight + 10;
 
@@ -797,8 +807,8 @@ void paper(toybox::Screen& screen, GfxRenderer& r, const Page& page) {
   thin(y);
   y += 5;
   if (page.clockSet) {
-    std::snprintf(b, sizeof(b), lang::pick("%s, %d %s", "%s, %d de %s"), kWeekdays[page.now.tm_wday % 7], page.now.tm_mday,
-                  kMonths[page.now.tm_mon % 12]);
+    std::snprintf(b, sizeof(b), lang::pick("%s, %d %s", "%s, %d de %s"), kWeekdays[page.now.tm_wday % 7],
+                  page.now.tm_mday, kMonths[page.now.tm_mon % 12]);
     b[0] = static_cast<char>(b[0] >= 'a' && b[0] <= 'z' ? b[0] - 32 : b[0]);
     text(r, NOTOSANS_12_FONT_ID, x, y, b);
   }
@@ -831,7 +841,9 @@ void paper(toybox::Screen& screen, GfxRenderer& r, const Page& page) {
     text(r, NOTOSERIF_18_FONT_ID, x, y, b, kBold);
     y += r.getLineHeight(NOTOSERIF_18_FONT_ID) + 2;
     if (f.dayCount > 0) {
-      std::snprintf(b, sizeof(b), lang::pick("High %d\xC2\xB0, low %d\xC2\xB0. Rain %d %%.", "M\xC3\xA1x. %d\xC2\xB0, m\xC3\xADn. %d\xC2\xB0. Lluvia %d %%."),
+      std::snprintf(b, sizeof(b),
+                    lang::pick("High %d\xC2\xB0, low %d\xC2\xB0. Rain %d %%.",
+                               "M\xC3\xA1x. %d\xC2\xB0, m\xC3\xADn. %d\xC2\xB0. Lluvia %d %%."),
                     wx::displayTemp(f.days[0].max, d.fahrenheit), wx::displayTemp(f.days[0].min, d.fahrenheit),
                     static_cast<int>(f.days[0].precip));
       y += paragraph(r, NOTOSERIF_12_FONT_ID, x, y, inner, b, 2, false) + 4;
@@ -849,9 +861,11 @@ void paper(toybox::Screen& screen, GfxRenderer& r, const Page& page) {
   } else {
     y += paragraph(r, NOTOSERIF_12_FONT_ID, x, y, inner,
                    d.hasPlace ? lang::pick("No forecast yet. Tap the ring below with Wi-Fi.",
-                                           lang::pick("No forecast yet. Tap the ring below with Wi-Fi.", "Sin previsi\xC3\xB3n todav\xC3\xAD"
-                                           "a. Toca el anillo de abajo con wifi."))
-                              : lang::pick("Pick a place in Weather and come back: this page uses the same one.", "Elige un sitio en Weather y vuelve: esta p\xC3\xA1gina usa el mismo."),
+                                           lang::pick("No forecast yet. Tap the ring below with Wi-Fi.",
+                                                      "Sin previsi\xC3\xB3n todav\xC3\xAD"
+                                                      "a. Toca el anillo de abajo con wifi."))
+                              : lang::pick("Pick a place in Weather and come back: this page uses the same one.",
+                                           "Elige un sitio en Weather y vuelve: esta p\xC3\xA1gina usa el mismo."),
                    3, false) +
          8;
   }
@@ -898,17 +912,17 @@ void paper(toybox::Screen& screen, GfxRenderer& r, const Page& page) {
     int at = 0;
     b[0] = 0;
     if (h->wind >= 0) {
-      at += std::snprintf(b + at, sizeof(b) - static_cast<size_t>(at), lang::pick("Sea: %s %d kn", "Mar: %s %d kn"), nv::compass(h->windFrom),
-                          static_cast<int>(std::lround(h->wind)));
+      at += std::snprintf(b + at, sizeof(b) - static_cast<size_t>(at), lang::pick("Sea: %s %d kn", "Mar: %s %d kn"),
+                          nv::compass(h->windFrom), static_cast<int>(std::lround(h->wind)));
     }
     if (h->wave >= 0 && at < static_cast<int>(sizeof(b)) - 48) {
       const int tenths = static_cast<int>(std::lround(h->wave * 10));
-      at += std::snprintf(b + at, sizeof(b) - static_cast<size_t>(at), lang::pick("%swaves %d.%d m", "%solas %d,%d m"), at ? " \xC2\xB7 " : "",
-                          tenths / 10, tenths % 10);
+      at += std::snprintf(b + at, sizeof(b) - static_cast<size_t>(at), lang::pick("%swaves %d.%d m", "%solas %d,%d m"),
+                          at ? " \xC2\xB7 " : "", tenths / 10, tenths % 10);
     }
     if (h->water > -50 && at < static_cast<int>(sizeof(b)) - 24) {
-      std::snprintf(b + at, sizeof(b) - static_cast<size_t>(at), "%s%d\xC2\xB0", at ? " \xC2\xB7 " : lang::pick("water ", "agua "),
-                    static_cast<int>(std::lround(h->water)));
+      std::snprintf(b + at, sizeof(b) - static_cast<size_t>(at), "%s%d\xC2\xB0",
+                    at ? " \xC2\xB7 " : lang::pick("water ", "agua "), static_cast<int>(std::lround(h->water)));
     }
     y += paragraph(r, NOTOSERIF_12_FONT_ID, x, y, inner, b, 2, false) + 6;
     thin(y);
@@ -938,8 +952,8 @@ void calm(toybox::Screen& screen, GfxRenderer& r, const Page& page) {
   r.fillRect(cx - 24, y, 48, 2, true);
   y += 16;
   if (page.clockSet) {
-    std::snprintf(b, sizeof(b), lang::pick("%s %d %s", "%s %d de %s"), kWeekdays[page.now.tm_wday % 7], page.now.tm_mday,
-                  kMonths[page.now.tm_mon % 12]);
+    std::snprintf(b, sizeof(b), lang::pick("%s %d %s", "%s %d de %s"), kWeekdays[page.now.tm_wday % 7],
+                  page.now.tm_mday, kMonths[page.now.tm_mon % 12]);
     textCentre(r, NOTOSANS_16_FONT_ID, cx, y, b);
   }
   y += r.getLineHeight(NOTOSANS_16_FONT_ID) + 14;
@@ -954,7 +968,9 @@ void calm(toybox::Screen& screen, GfxRenderer& r, const Page& page) {
     textCentre(r, NOTOSANS_18_FONT_ID, cx, y, b, kBold);
     y += r.getLineHeight(NOTOSANS_18_FONT_ID) + 6;
     if (f.dayCount > 0) {
-      std::snprintf(b, sizeof(b), lang::pick("%d\xC2\xB0 to %d\xC2\xB0  \xC2\xB7  rain %d %%", "de %d\xC2\xB0 a %d\xC2\xB0  \xC2\xB7  lluvia %d %%"),
+      std::snprintf(b, sizeof(b),
+                    lang::pick("%d\xC2\xB0 to %d\xC2\xB0  \xC2\xB7  rain %d %%",
+                               "de %d\xC2\xB0 a %d\xC2\xB0  \xC2\xB7  lluvia %d %%"),
                     wx::displayTemp(f.days[0].min, d.fahrenheit), wx::displayTemp(f.days[0].max, d.fahrenheit),
                     static_cast<int>(f.days[0].precip));
       textCentre(r, NOTOSANS_14_FONT_ID, cx, y, b);
@@ -997,12 +1013,12 @@ void calm(toybox::Screen& screen, GfxRenderer& r, const Page& page) {
     }
     if (h->wave >= 0 && at < static_cast<int>(sizeof(b)) - 40) {
       const int tenths = static_cast<int>(std::lround(h->wave * 10));
-      at += std::snprintf(b + at, sizeof(b) - static_cast<size_t>(at), lang::pick("%swaves %d.%d m", "%solas %d,%d m"), at ? "  \xC2\xB7  " : "",
-                          tenths / 10, tenths % 10);
+      at += std::snprintf(b + at, sizeof(b) - static_cast<size_t>(at), lang::pick("%swaves %d.%d m", "%solas %d,%d m"),
+                          at ? "  \xC2\xB7  " : "", tenths / 10, tenths % 10);
     }
     if (h->water > -50 && at < static_cast<int>(sizeof(b)) - 24) {
-      std::snprintf(b + at, sizeof(b) - static_cast<size_t>(at), lang::pick("%swater %d\xC2\xB0", "%sagua %d\xC2\xB0"), at ? "  \xC2\xB7  " : "",
-                    static_cast<int>(std::lround(h->water)));
+      std::snprintf(b + at, sizeof(b) - static_cast<size_t>(at), lang::pick("%swater %d\xC2\xB0", "%sagua %d\xC2\xB0"),
+                    at ? "  \xC2\xB7  " : "", static_cast<int>(std::lround(h->water)));
     }
     textCentre(r, NOTOSANS_12_FONT_ID, cx, y, b);
     y += lineH;
@@ -1082,8 +1098,8 @@ void dials(toybox::Screen& screen, GfxRenderer& r, const Page& page) {
     spoke(r, gcx[0], gy, 225 + 270 * part, gr - 16, gr + 6, 3);
     std::snprintf(a, sizeof(a), "%d\xC2\xB0", wx::displayTemp(f.current.temp, d.fahrenheit));
     textCentre(r, NOTOSANS_18_FONT_ID, gcx[0] + 3, gy - r.getLineHeight(NOTOSANS_18_FONT_ID) / 2, a, kBold);
-    std::snprintf(b, sizeof(b), lang::pick("%d\xC2\xB0 to %d\xC2\xB0", "%d\xC2\xB0 a %d\xC2\xB0"), wx::displayTemp(lo, d.fahrenheit),
-                  wx::displayTemp(hi, d.fahrenheit));
+    std::snprintf(b, sizeof(b), lang::pick("%d\xC2\xB0 to %d\xC2\xB0", "%d\xC2\xB0 a %d\xC2\xB0"),
+                  wx::displayTemp(lo, d.fahrenheit), wx::displayTemp(hi, d.fahrenheit));
     textCentre(r, NOTOSANS_12_FONT_ID, gcx[0], labelY, f.dayCount > 0 ? b : "");
 
     // Rain: a ring filled as far round as it is likely.
@@ -1094,7 +1110,8 @@ void dials(toybox::Screen& screen, GfxRenderer& r, const Page& page) {
     textCentre(r, NOTOSANS_18_FONT_ID, gcx[1], gy - r.getLineHeight(NOTOSANS_18_FONT_ID) / 2, a, kBold);
     textCentre(r, NOTOSANS_12_FONT_ID, gcx[1], labelY, lang::pick("rain today", "lluvia hoy"));
   } else {
-    textCentre(r, NOTOSANS_14_FONT_ID, (gcx[0] + gcx[1]) / 2, gy - 10, lang::pick("no forecast", "sin previsi\xC3\xB3n"));
+    textCentre(r, NOTOSANS_14_FONT_ID, (gcx[0] + gcx[1]) / 2, gy - 10,
+               lang::pick("no forecast", "sin previsi\xC3\xB3n"));
   }
   zone(screen, 0, 232, gcx[1] + gr + 14, summaryY - 232, Weather);
 
@@ -1128,11 +1145,13 @@ void dials(toybox::Screen& screen, GfxRenderer& r, const Page& page) {
     if (const nv::Hour* h = seaNow(page)) {
       if (h->wave >= 0 && at < static_cast<int>(sizeof(b)) - 32) {
         const int tenths = static_cast<int>(std::lround(h->wave * 10));
-        at += std::snprintf(b + at, sizeof(b) - static_cast<size_t>(at), lang::pick("%swaves %d.%d m", "%solas %d,%d m"), at ? "  \xC2\xB7  " : "",
-                            tenths / 10, tenths % 10);
+        at +=
+            std::snprintf(b + at, sizeof(b) - static_cast<size_t>(at), lang::pick("%swaves %d.%d m", "%solas %d,%d m"),
+                          at ? "  \xC2\xB7  " : "", tenths / 10, tenths % 10);
       }
       if (h->water > -50 && at < static_cast<int>(sizeof(b)) - 24) {
-        std::snprintf(b + at, sizeof(b) - static_cast<size_t>(at), lang::pick("%swater %d\xC2\xB0", "%sagua %d\xC2\xB0"), at ? "  \xC2\xB7  " : "",
+        std::snprintf(b + at, sizeof(b) - static_cast<size_t>(at),
+                      lang::pick("%swater %d\xC2\xB0", "%sagua %d\xC2\xB0"), at ? "  \xC2\xB7  " : "",
                       static_cast<int>(std::lround(h->water)));
       }
     }
@@ -1285,8 +1304,8 @@ void tempRange(const Page& page, char* out, const size_t cap) {
   out[0] = 0;
   if (!page.data.hasForecast || page.data.forecast.dayCount == 0) return;
   const wx::Day& day = page.data.forecast.days[0];
-  std::snprintf(out, cap, lang::pick("%d\xC2\xB0 to %d\xC2\xB0", "%d\xC2\xB0 a %d\xC2\xB0"), wx::displayTemp(day.min, page.data.fahrenheit),
-                wx::displayTemp(day.max, page.data.fahrenheit));
+  std::snprintf(out, cap, lang::pick("%d\xC2\xB0 to %d\xC2\xB0", "%d\xC2\xB0 a %d\xC2\xB0"),
+                wx::displayTemp(day.min, page.data.fahrenheit), wx::displayTemp(day.max, page.data.fahrenheit));
 }
 
 int rainToday(const Page& page) {
@@ -1468,8 +1487,8 @@ void horizon(toybox::Screen& screen, GfxRenderer& r, const Page& page) {
   numerals(r, page, static_cast<float>(x), 24, boxW, 5);
   int ty = 24 + static_cast<int>(boxW * clockcore::kNumeralHeight) + 12;
   if (page.clockSet) {
-    std::snprintf(b, sizeof(b), lang::pick("%s %d %s", "%s %d de %s"), kWeekdays[page.now.tm_wday % 7], page.now.tm_mday,
-                  kMonths[page.now.tm_mon % 12]);
+    std::snprintf(b, sizeof(b), lang::pick("%s %d %s", "%s %d de %s"), kWeekdays[page.now.tm_wday % 7],
+                  page.now.tm_mday, kMonths[page.now.tm_mon % 12]);
     text(r, NOTOSANS_12_FONT_ID, x, ty, b, kBold);
   }
   zone(screen, 0, 0, 290, ty + 34, Clock);
@@ -1639,8 +1658,8 @@ void mosaic(toybox::Screen& screen, GfxRenderer& r, const Page& page) {
   const int timeW = numerals(r, page, 0, 0, boxW, 11, false);
   numerals(r, page, static_cast<float>((width - timeW) / 2), static_cast<float>(y + 16), boxW, 11);
   if (page.clockSet) {
-    std::snprintf(b, sizeof(b), lang::pick("%s %d %s", "%s %d de %s"), kWeekdays[page.now.tm_wday % 7], page.now.tm_mday,
-                  kMonths[page.now.tm_mon % 12]);
+    std::snprintf(b, sizeof(b), lang::pick("%s %d %s", "%s %d de %s"), kWeekdays[page.now.tm_wday % 7],
+                  page.now.tm_mday, kMonths[page.now.tm_mon % 12]);
     textCentre(r, NOTOSANS_14_FONT_ID, width / 2, y + 16 + static_cast<int>(boxW * clockcore::kNumeralHeight) + 10, b,
                kBold);
   }
@@ -1795,10 +1814,10 @@ void ticket(toybox::Screen& screen, GfxRenderer& r, const Page& page) {
   // The head: what this is, and its bar code.
   int y = 26;
   text(r, NOTOSANS_18_FONT_ID, x, y - 4, "HOY", kBold);
-  r.drawText(toybox::kTileFontId, x + r.getTextWidth(NOTOSANS_18_FONT_ID, "HOY", kBold) + 12, y + 4, lang::pick("ONE-DAY PASS", "PASE DE UN DIA"),
-             true);
-  r.drawText(toybox::kTileFontId, x + r.getTextWidth(NOTOSANS_18_FONT_ID, "HOY", kBold) + 12, y + 20, lang::pick("VALID TODAY", "VALIDO HOY"),
-             true);
+  r.drawText(toybox::kTileFontId, x + r.getTextWidth(NOTOSANS_18_FONT_ID, "HOY", kBold) + 12, y + 4,
+             lang::pick("ONE-DAY PASS", "PASE DE UN DIA"), true);
+  r.drawText(toybox::kTileFontId, x + r.getTextWidth(NOTOSANS_18_FONT_ID, "HOY", kBold) + 12, y + 20,
+             lang::pick("VALID TODAY", "VALIDO HOY"), true);
   {
     // The bars: widths from the digits of the hour, the date and the prices.
     uint32_t seed =
@@ -1834,7 +1853,8 @@ void ticket(toybox::Screen& screen, GfxRenderer& r, const Page& page) {
   if (d.hasPlace) {
     lowerName(d.place.name, a, sizeof(a));
     a[13] = 0;
-    field(sideX, y + 16 + r.getLineHeight(NOTOSANS_14_FONT_ID) + 4, lang::pick("PLACE", "LUGAR"), a, NOTOSANS_14_FONT_ID);
+    field(sideX, y + 16 + r.getLineHeight(NOTOSANS_14_FONT_ID) + 4, lang::pick("PLACE", "LUGAR"), a,
+          NOTOSANS_14_FONT_ID);
   }
   y += 20 + static_cast<int>(boxW * clockcore::kNumeralHeight) + 18;
   zone(screen, 0, 0, width, y, Clock);
@@ -2079,12 +2099,12 @@ void seaShort(const Page& page, char* b, const size_t cap, const bool terse = fa
   }
   if (h->wave >= 0) {
     const int tenths = static_cast<int>(std::lround(h->wave * 10)) % 1000;
-    at += std::snprintf(b + at, cap - static_cast<size_t>(at), lang::pick("%s%s%d.%d m", "%s%s%d,%d m"), at ? " \xC2\xB7 " : "",
-                        terse ? "" : "olas ", tenths / 10, tenths % 10);
+    at += std::snprintf(b + at, cap - static_cast<size_t>(at), lang::pick("%s%s%d.%d m", "%s%s%d,%d m"),
+                        at ? " \xC2\xB7 " : "", terse ? "" : lang::pick("waves ", "olas "), tenths / 10, tenths % 10);
   }
   if (h->water > -50) {
-    std::snprintf(b + at, cap - static_cast<size_t>(at), "%s%d\xC2\xB0", at ? " \xC2\xB7 " : lang::pick("water ", "agua "),
-                  static_cast<int>(std::lround(h->water)) % 1000);
+    std::snprintf(b + at, cap - static_cast<size_t>(at), "%s%d\xC2\xB0",
+                  at ? " \xC2\xB7 " : lang::pick("water ", "agua "), static_cast<int>(std::lround(h->water)) % 1000);
   }
 }
 
@@ -2098,14 +2118,16 @@ void seaCells(toybox::Screen& screen, const todaystore::Snapshot& d, const int x
   char b[64];
   const int cellW = inner / 3;
   if (!d.hasSea) {
-    lab::caption(screen, x, y + 16, inner, d.hasPlace ? lang::pick("NO SEA FORECAST FOR THIS PLACE", "SIN PARTE DEL MAR PARA ESTE SITIO") : "", fui::TextAlign::Left,
-                 fui::Color::DarkGray);
+    lab::caption(screen, x, y + 16, inner,
+                 d.hasPlace ? lang::pick("NO SEA FORECAST FOR THIS PLACE", "SIN PARTE DEL MAR PARA ESTE SITIO") : "",
+                 fui::TextAlign::Left, fui::Color::DarkGray);
     return;
   }
   const nv::Hour& h = d.sea.hours[nv::nowIndex(d.sea)];
   lab::caption(screen, x, y, cellW, lang::pick("WIND", "VIENTO"), fui::TextAlign::Left, fui::Color::DarkGray);
   lab::caption(screen, x + cellW, y, cellW, lang::pick("WAVES", "OLAS"), fui::TextAlign::Left, fui::Color::DarkGray);
-  lab::caption(screen, x + cellW * 2, y, cellW, lang::pick("WATER", "AGUA"), fui::TextAlign::Left, fui::Color::DarkGray);
+  lab::caption(screen, x + cellW * 2, y, cellW, lang::pick("WATER", "AGUA"), fui::TextAlign::Left,
+               fui::Color::DarkGray);
   const int vy = y + toybox::kTileCut.inkHeight + 10;
   const int dy = vy + toybox::kUiCut.inkHeight + 8;
   if (h.wind >= 0) {
@@ -2223,8 +2245,10 @@ void classicWide(toybox::Screen& screen, GfxRenderer& renderer, const Page& page
     }
   } else {
     lab::paragraph(screen, lx, y + 30, lw,
-                   d.hasPlace ? lang::pick("NO FORECAST YET. PRESS UPDATE WITH WI-FI.", "SIN PREVISION TODAVIA. PULSA ACTUALIZAR CON WI-FI.")
-                              : lang::pick("PICK A PLACE IN WEATHER AND COME BACK: THIS PAGE USES THE SAME ONE.", lang::pick("PICK A PLACE IN WEATHER AND COME BACK: THIS PAGE USES THE SAME ONE.", "ELIGE UN SITIO EN WEATHER Y VUELVE: ESTA PAGINA USA EL MISMO.")),
+                   d.hasPlace ? lang::pick("NO FORECAST YET. PRESS UPDATE WITH WI-FI.",
+                                           "SIN PREVISION TODAVIA. PULSA ACTUALIZAR CON WI-FI.")
+                              : lang::pick("PICK A PLACE IN WEATHER AND COME BACK: THIS PAGE USES THE SAME ONE.",
+                                           "ELIGE UN SITIO EN WEATHER Y VUELVE: ESTA PAGINA USA EL MISMO."),
                    4);
   }
   lab::ink(screen, 400, 18, toybox::kHairline, bottom - 26);
@@ -2347,8 +2371,9 @@ void panelWide(toybox::Screen& screen, GfxRenderer& renderer, const Page& page) 
     lab::caption(screen, tx, y + toybox::kLargeCut.ascender, 96, d.place.name, fui::TextAlign::Left,
                  fui::Color::DarkGray);
     if (f.dayCount > 0) {
-      std::snprintf(b, sizeof(b), lang::pick("%d / %d   RAIN %d%%", "%d / %d   LLUVIA %d%%"), wx::displayTemp(f.days[0].max, d.fahrenheit),
-                    wx::displayTemp(f.days[0].min, d.fahrenheit), static_cast<int>(f.days[0].precip));
+      std::snprintf(b, sizeof(b), lang::pick("%d / %d   RAIN %d%%", "%d / %d   LLUVIA %d%%"),
+                    wx::displayTemp(f.days[0].max, d.fahrenheit), wx::displayTemp(f.days[0].min, d.fahrenheit),
+                    static_cast<int>(f.days[0].precip));
       lab::caption(screen, rx + 4, y + 110, 200, b);
     }
     const int colW = 50;
@@ -2366,8 +2391,10 @@ void panelWide(toybox::Screen& screen, GfxRenderer& renderer, const Page& page) 
     }
   } else {
     lab::paragraph(screen, rx, y + 30, rw,
-                   d.hasPlace ? lang::pick("NO FORECAST YET. TAP THE RING BELOW WITH WI-FI.", "SIN PREVISION TODAVIA. TOCA EL ANILLO DE ABAJO CON WI-FI.")
-                              : lang::pick("PICK A PLACE IN WEATHER AND COME BACK: THIS PAGE USES THE SAME ONE.", lang::pick("PICK A PLACE IN WEATHER AND COME BACK: THIS PAGE USES THE SAME ONE.", "ELIGE UN SITIO EN WEATHER Y VUELVE: ESTA PAGINA USA EL MISMO.")),
+                   d.hasPlace ? lang::pick("NO FORECAST YET. TAP THE RING BELOW WITH WI-FI.",
+                                           "SIN PREVISION TODAVIA. TOCA EL ANILLO DE ABAJO CON WI-FI.")
+                              : lang::pick("PICK A PLACE IN WEATHER AND COME BACK: THIS PAGE USES THE SAME ONE.",
+                                           "ELIGE UN SITIO EN WEATHER Y VUELVE: ESTA PAGINA USA EL MISMO."),
                    3);
   }
   y += 136;
@@ -2480,11 +2507,14 @@ void paperWide(toybox::Screen& screen, GfxRenderer& r, const Page& page) {
     text(r, NOTOSERIF_16_FONT_ID, c1, y, skyPhrase(wx::skyOf(f.current.code)), kBold);
     y += r.getLineHeight(NOTOSERIF_16_FONT_ID);
     if (f.dayCount > 0) {
-      std::snprintf(b, sizeof(b), lang::pick("Now %d\xC2\xB0. High %d\xC2\xB0, low %d\xC2\xB0. Rain %d %%.", "Ahora %d\xC2\xB0. M\xC3\xA1x. %d\xC2\xB0, m\xC3\xADn. %d\xC2\xB0. Lluvia %d %%."),
+      std::snprintf(b, sizeof(b),
+                    lang::pick("Now %d\xC2\xB0. High %d\xC2\xB0, low %d\xC2\xB0. Rain %d %%.",
+                               "Ahora %d\xC2\xB0. M\xC3\xA1x. %d\xC2\xB0, m\xC3\xADn. %d\xC2\xB0. Lluvia %d %%."),
                     wx::displayTemp(f.current.temp, d.fahrenheit), wx::displayTemp(f.days[0].max, d.fahrenheit),
                     wx::displayTemp(f.days[0].min, d.fahrenheit), static_cast<int>(f.days[0].precip));
     } else {
-      std::snprintf(b, sizeof(b), lang::pick("Now %d\xC2\xB0.", "Ahora %d\xC2\xB0."), wx::displayTemp(f.current.temp, d.fahrenheit));
+      std::snprintf(b, sizeof(b), lang::pick("Now %d\xC2\xB0.", "Ahora %d\xC2\xB0."),
+                    wx::displayTemp(f.current.temp, d.fahrenheit));
     }
     y += paragraph(r, NOTOSERIF_12_FONT_ID, c1, y, w1, b, 2, false) + 6;
     hline(r, c1, y, w1);
@@ -2503,9 +2533,11 @@ void paperWide(toybox::Screen& screen, GfxRenderer& r, const Page& page) {
     }
   } else {
     paragraph(r, NOTOSERIF_12_FONT_ID, c1, y, w1,
-              d.hasPlace ? lang::pick("No forecast yet. Tap the ring below with Wi-Fi.", "Sin previsi\xC3\xB3n todav\xC3\xAD"
-                           "a. Toca el anillo de abajo con wifi.")
-                         : lang::pick("Pick a place in Weather and come back: this page uses the same one.", "Elige un sitio en Weather y vuelve: esta p\xC3\xA1gina usa el mismo."),
+              d.hasPlace ? lang::pick("No forecast yet. Tap the ring below with Wi-Fi.",
+                                      "Sin previsi\xC3\xB3n todav\xC3\xAD"
+                                      "a. Toca el anillo de abajo con wifi.")
+                         : lang::pick("Pick a place in Weather and come back: this page uses the same one.",
+                                      "Elige un sitio en Weather y vuelve: esta p\xC3\xA1gina usa el mismo."),
               4, false);
   }
   zone(screen, 0, weatherTop, c2 - 9, bottom - weatherTop, Weather);
@@ -2586,7 +2618,9 @@ void calmWide(toybox::Screen& screen, GfxRenderer& r, const Page& page) {
     textCentre(r, NOTOSANS_18_FONT_ID, lcx, y, b, kBold);
     y += r.getLineHeight(NOTOSANS_18_FONT_ID) + 2;
     if (f.dayCount > 0) {
-      std::snprintf(b, sizeof(b), lang::pick("%d\xC2\xB0 to %d\xC2\xB0  \xC2\xB7  rain %d %%", "de %d\xC2\xB0 a %d\xC2\xB0  \xC2\xB7  lluvia %d %%"),
+      std::snprintf(b, sizeof(b),
+                    lang::pick("%d\xC2\xB0 to %d\xC2\xB0  \xC2\xB7  rain %d %%",
+                               "de %d\xC2\xB0 a %d\xC2\xB0  \xC2\xB7  lluvia %d %%"),
                     wx::displayTemp(f.days[0].min, d.fahrenheit), wx::displayTemp(f.days[0].max, d.fahrenheit),
                     static_cast<int>(f.days[0].precip));
       textCentre(r, NOTOSANS_14_FONT_ID, lcx, y, b);
@@ -2682,8 +2716,8 @@ void dialsWide(toybox::Screen& screen, GfxRenderer& r, const Page& page) {
     spoke(r, gcx[0], gy, 225 + 270 * part, gr - 16, gr + 6, 3);
     std::snprintf(a, sizeof(a), "%d\xC2\xB0", wx::displayTemp(f.current.temp, d.fahrenheit));
     textCentre(r, NOTOSANS_18_FONT_ID, gcx[0] + 3, gy - r.getLineHeight(NOTOSANS_18_FONT_ID) / 2, a, kBold);
-    std::snprintf(b, sizeof(b), lang::pick("%d\xC2\xB0 to %d\xC2\xB0", "%d\xC2\xB0 a %d\xC2\xB0"), wx::displayTemp(lo, d.fahrenheit),
-                  wx::displayTemp(hi, d.fahrenheit));
+    std::snprintf(b, sizeof(b), lang::pick("%d\xC2\xB0 to %d\xC2\xB0", "%d\xC2\xB0 a %d\xC2\xB0"),
+                  wx::displayTemp(lo, d.fahrenheit), wx::displayTemp(hi, d.fahrenheit));
     textCentre(r, NOTOSANS_12_FONT_ID, gcx[0], labelY, f.dayCount > 0 ? b : "");
     const int rain = f.dayCount > 0 ? f.days[0].precip : 0;
     arc(r, gcx[1], gy, gr, 0, 360, 2);
@@ -2692,7 +2726,8 @@ void dialsWide(toybox::Screen& screen, GfxRenderer& r, const Page& page) {
     textCentre(r, NOTOSANS_18_FONT_ID, gcx[1], gy - r.getLineHeight(NOTOSANS_18_FONT_ID) / 2, a, kBold);
     textCentre(r, NOTOSANS_12_FONT_ID, gcx[1], labelY, lang::pick("rain today", "lluvia hoy"));
   } else {
-    textCentre(r, NOTOSANS_14_FONT_ID, (gcx[0] + gcx[1]) / 2, gy - 10, lang::pick("no forecast", "sin previsi\xC3\xB3n"));
+    textCentre(r, NOTOSANS_14_FONT_ID, (gcx[0] + gcx[1]) / 2, gy - 10,
+               lang::pick("no forecast", "sin previsi\xC3\xB3n"));
   }
   zone(screen, zx - 14, 0, gcx[1] + gr + 14 - zx + 14, summaryY, Weather);
   arc(r, gcx[2], gy, gr, 0, 360, 2);
@@ -2807,7 +2842,7 @@ void posterWide(toybox::Screen& screen, GfxRenderer& r, const Page& page) {
     const int size = room < colW ? room : colW;
     if (size > 30) {
       meteoui::skyIcon(screen, wx::skyOf(d.forecast.current.code), isDaytime(page), colX + colW / 2, y + 6 + room / 2,
-                         size > 96 ? 96 : size);
+                       size > 96 ? 96 : size);
     }
   }
   zone(screen, colX - 10, 0, width - colX + 10, bandTop, Weather);
@@ -2972,7 +3007,8 @@ void horizonWide(toybox::Screen& screen, GfxRenderer& r, const Page& page) {
     textRight(r, NOTOSANS_12_FONT_ID, x + inner, wy, skyPhrase(sky), kBold);
     wy += r.getLineHeight(NOTOSANS_12_FONT_ID) - 4;
     tempRange(page, a, sizeof(a));
-    std::snprintf(b, sizeof(b), lang::pick("%s  \xC2\xB7  rain %d %%", "%s  \xC2\xB7  lluvia %d %%"), a, rainToday(page) % 1000);
+    std::snprintf(b, sizeof(b), lang::pick("%s  \xC2\xB7  rain %d %%", "%s  \xC2\xB7  lluvia %d %%"), a,
+                  rainToday(page) % 1000);
     textRight(r, NOTOSANS_12_FONT_ID, x + inner, wy, b);
   }
 
@@ -3296,7 +3332,8 @@ void ticketWide(toybox::Screen& screen, GfxRenderer& r, const Page& page) {
   if (d.hasPlace) {
     lowerName(d.place.name, a, sizeof(a));
     const std::string place = r.truncatedText(NOTOSANS_14_FONT_ID, a, x + inner - sideX, kBold);
-    field(sideX, y + 14 + r.getLineHeight(NOTOSANS_14_FONT_ID) - 2, lang::pick("PLACE", "LUGAR"), place.c_str(), NOTOSANS_14_FONT_ID);
+    field(sideX, y + 14 + r.getLineHeight(NOTOSANS_14_FONT_ID) - 2, lang::pick("PLACE", "LUGAR"), place.c_str(),
+          NOTOSANS_14_FONT_ID);
   }
   y += 18 + static_cast<int>(boxW * clockcore::kNumeralHeight) + 20;
   zone(screen, 0, 0, tearX, y, Clock);
@@ -3597,7 +3634,7 @@ void foot(toybox::Screen& screen, GfxRenderer& r, const Page& page, const int st
 const char* name(const int style) {
   static constexpr const char* kNames[kStyles] = {"CLASICO", "PANEL",     "DIARIO",  "CALMA",   "ESFERAS",
                                                   "CARTEL",  "HORIZONTE", "MOSAICO", "BILLETE", "ALMANAQUE"};
-  static constexpr const char* kNamesEn[kStyles] = {"CLASSIC", "PANEL",   "DAILY",  "CALM",  "DIALS",
+  static constexpr const char* kNamesEn[kStyles] = {"CLASSIC", "PANEL",   "DAILY",  "CALM",   "DIALS",
                                                     "POSTER",  "HORIZON", "MOSAIC", "TICKET", "ALMANAC"};
   return (lang::spanish() ? kNames : kNamesEn)[style >= 0 && style < kStyles ? style : 0];
 }

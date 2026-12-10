@@ -172,10 +172,10 @@ constexpr English kEnglish[] = {
      "microphone."},
     {"PARLEM", nullptr, "Catalan to start with: a useful phrase a day",
      "Three hundred everyday Catalan phrases in twelve sections (greetings, the bar, shopping, health, work), in "
-     "big type, with a Spanish translation and a tip for each. A new one every day; a tap moves on and a swipe up "
+     "big type, with an English translation and a tip for each. A new one every day; a tap moves on and a swipe up "
      "changes the style."},
     {"DITA", nullptr, "A Catalan saying every day",
-     "A hundred and fifty Catalan sayings and idioms, with what they mean in Spanish and what they say word for "
+     "A hundred and fifty Catalan sayings and idioms, with what they mean in English and what they say word for "
      "word. A new one every day; a tap moves on and a swipe up changes the style."},
     {"POMODORO", nullptr, "Focus timer", "Work and break sessions; it beeps at the end of each, even in another app."},
     {"CHESS CLOCK", nullptr, "Chess clock", "Two clocks for a board between you; each player taps their half."},

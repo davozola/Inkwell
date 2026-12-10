@@ -10,19 +10,51 @@ permissions:
   contents: read
   pages: write
   id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: true
+  actions: write
 
 jobs:
-  deploy:
+  # Deploys started by a push fail every time on this repository ("Fetching
+  # artifact metadata failed"), while the same deploy started by hand goes
+  # through. So a push only starts the deploy by hand.
+  hand-off:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run inkwell-site.yml --repo "$GITHUB_REPOSITORY" --ref main
+
+  deploy:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: true
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: The latest firmware, for installing from the browser
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Served from the site itself: the browser installer cannot fetch
+          # release assets, which GitHub serves without CORS headers.
+          mkdir -p inkwell-site/firmware
+          tag=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern inkwell-sticky-full.bin --dir inkwell-site/firmware --clobber
+          cat > inkwell-site/firmware/manifest.json <<EOF
+          {
+            "name": "Inkwell",
+            "version": "${tag#v}",
+            "new_install_prompt_erase": false,
+            "builds": [
+              { "chipFamily": "ESP32-S3", "parts": [{ "path": "inkwell-sticky-full.bin", "offset": 0 }] }
+            ]
+          }
+          EOF
+          ls -la inkwell-site/firmware
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

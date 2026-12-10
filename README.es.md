@@ -5,6 +5,7 @@
 
 <p align="center">
   <strong>Un compañero de escritorio en tinta electrónica.</strong><br>
+  Firmware libre para la reTerminal Sticky de <a href="https://www.seeedstudio.com/">Seeed</a>.<br><br>
   Reloj, tiempo, tu música, noticias y ochenta juegos y herramientas,<br>
   en una pantalla que descansa en su soporte y aguanta días.
 </p>
@@ -18,11 +19,11 @@
 </p>
 
 <p align="center">
-  <img src="docs/inkwell/hero.png" alt="Pantallas de Inkwell: dos esferas del Reloj, guías FM-1, Music Theory y Misterios" width="100%">
+  <img src="docs/inkwell/hero.png" alt="Pantallas de Inkwell: dos esferas del Reloj, Misterios, Music Theory y un reloj de matriz de puntos" width="100%">
 </p>
 
 Inkwell es un firmware libre para la **Seeed reTerminal Sticky**, la pantalla
-de papel electrónico de 7,5" con táctil, Wi-Fi y Bluetooth. Conserva el magnífico lector de libros
+de papel electrónico de 3,97" con táctil, Wi-Fi y Bluetooth. Conserva el magnífico lector de libros
 [CrossPoint](https://github.com/crosspoint-reader/crosspoint-reader) y los
 juegos de [CrossPlay](https://github.com/ma-r-s/crossplay), y añade lo que
 mejor se le da a una pantalla que se queda quieta: un reloj de sobremesa con
@@ -42,8 +43,12 @@ o meteoblue), Markets (acciones, ETF y bitcoin, con tu cartera), Casa
 (temperatura y humedad de la habitación), Pomodoro y Wallpapers (66 grabados
 de dominio público tramados para la pantalla).
 
+<p align="center">
+  <img src="docs/inkwell/live.png" alt="Inkwell en su soporte: dos páginas de Hoy, el tiempo en Barcelona, Markets y otro diseño de Hoy" width="100%">
+</p>
+
 **Lectura:** el lector completo de CrossPoint, News sobre Kagi News, RSS,
-The Batch, Wikipedia en español, Discover (GitHub), Efemérides y Aprende.
+The Batch, Wikipedia en español, Discover (GitHub) y Efemérides.
 
 **Música:** Jukebox (mando de Plexamp), Liner Notes (enciclopedia de tu propia
 colección), guías de firmwares de la M-VAVE FM-1 y Music Theory.
@@ -52,13 +57,14 @@ colección), guías de firmwares de la M-VAVE FM-1 y Music Theory.
 teclado por Bluetooth para Mac y Windows), Voz (notas de voz con Gemini u
 OpenAI y tu propia clave) y una calculadora financiera tipo HP-12C.
 
-**Idiomas:** Parlem (catalán para principiantes, 300 frases) y Dita (una
-frase hecha en catalán al día).
+**Idiomas:** Parlem (catalán para principiantes, 300 frases con su traducción
+al castellano o al inglés) y Dita (una frase hecha en catalán al día).
 
 **Juegos:** más de cincuenta, de CrossPlay y nuevos: ajedrez, go, Hive, Tak,
 Mancala, sudoku, kakuro, puzles japoneses, Murdle, Wordle, problemas de
-Lichess, seis casos de detectives y **diez juegos en catalán para niños
-pequeños**.
+Lichess, seis casos de detectives y **KIDS**, diez juegos para niños pequeños
+en catalán, castellano o inglés. La lista completa está en
+[docs/inkwell/apps-es.md](docs/inkwell/apps-es.md).
 
 <p align="center">
   <img src="docs/inkwell/games.png" alt="Una selección de juegos de Inkwell" width="100%">
@@ -66,7 +72,11 @@ pequeños**.
 
 ## Instalar
 
-Necesitas la Sticky, un cable USB-C y [esptool](https://github.com/espressif/esptool).
+**Lo más fácil:** abre la [página de instalación](https://davozola.github.io/Inkwell/#install)
+en Chrome o Edge en un ordenador, conecta la Sticky por USB y pulsa
+**Install Inkwell**. No hay que instalar nada en el ordenador.
+
+**Desde el terminal:** necesitas la Sticky, un cable USB-C y [esptool](https://github.com/espressif/esptool).
 Descarga `inkwell-sticky-full.bin` de la
 [última versión](https://github.com/davozola/Inkwell/releases/latest) y ejecuta:
 

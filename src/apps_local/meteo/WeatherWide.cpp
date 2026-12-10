@@ -1,13 +1,12 @@
 #include "WeatherWide.h"
 
-#include "../ui/Lang.h"
-
 #include <GfxRenderer.h>
 
 #include <cmath>
 #include <cstdio>
 #include <cstring>
 
+#include "../ui/Lang.h"
 #include "WeatherType.h"
 
 namespace meteowide {
@@ -144,7 +143,8 @@ void updatedLine(const meteoui::ForecastModel& m, char* out, const size_t cap) {
   } else if (m.autoMinutes > 0) {
     std::snprintf(autoPart, sizeof(autoPart), "  ·  AUTO %d M", m.autoMinutes);
   }
-  std::snprintf(out, cap, "ACTUALIZADO %.5s%s", f.current.time[0] ? f.current.time + 11 : "--:--", autoPart);
+  std::snprintf(out, cap, lang::pick("UPDATED %.5s%s", "ACTUALIZADO %.5s%s"),
+                f.current.time[0] ? f.current.time + 11 : "--:--", autoPart);
 }
 
 // --- the words --------------------------------------------------------------------
@@ -208,7 +208,8 @@ SkyWords skyWords(const int wmo) {
       return {lang::pick("Thunderstorm", "Tormenta"), lang::pick("THUNDERSTORM", "TORMENTA")};
     case 96:
     case 99:
-      return {lang::pick("Thunderstorm with hail", "Tormenta con granizo"), lang::pick("THUNDERSTORM WITH HAIL", "TORMENTA CON GRANIZO")};
+      return {lang::pick("Thunderstorm with hail", "Tormenta con granizo"),
+              lang::pick("THUNDERSTORM WITH HAIL", "TORMENTA CON GRANIZO")};
     default:
       return {lang::pick("Cloudy", "Nublado"), lang::pick("CLOUDY", "NUBLADO")};
   }
@@ -277,7 +278,9 @@ void outlook(const wx::Forecast& f, char* out, const size_t cap) {
     }
     if (f.hours[i].precip > peak) peak = f.hours[i].precip;
   }
-  std::snprintf(out, cap, "%s", peak >= 25 ? lang::pick("rain possible later.", "quizá llueva luego.") : lang::pick("dry until tomorrow.", "seco hasta mañana."));
+  std::snprintf(out, cap, "%s",
+                peak >= 25 ? lang::pick("rain possible later.", "quizá llueva luego.")
+                           : lang::pick("dry until tomorrow.", "seco hasta mañana."));
 }
 
 // `text` broken at its spaces into lines no wider than `room`. Returns how
@@ -323,10 +326,9 @@ struct Dress {
   const Font& label;
 };
 
-constexpr Dress kSerifDress = {
-    meteotype::kSerifHuge,   meteotype::kSerifPhrase,       meteotype::kSerifPhraseSmall,
-    meteotype::kSerifFigure, meteotype::kSerifFigureItalic, meteotype::kMonoBig,
-    meteotype::kMonoBold,    meteotype::kMonoBold,          meteotype::kMono};
+constexpr Dress kSerifDress = {meteotype::kSerifHuge,   meteotype::kSerifPhrase,       meteotype::kSerifPhraseSmall,
+                               meteotype::kSerifFigure, meteotype::kSerifFigureItalic, meteotype::kMonoBig,
+                               meteotype::kMonoBold,    meteotype::kMonoBold,          meteotype::kMono};
 constexpr Dress kGroteskDress = {
     meteotype::kGroteskHuge,      meteotype::kGroteskPhrase,      meteotype::kGroteskPhraseSmall,
     meteotype::kGroteskFigure,    meteotype::kGroteskFigureLight, meteotype::kGroteskStat,
@@ -368,7 +370,8 @@ void editorial(const Page& p, const meteoui::ForecastModel& m, const Dress& t) {
   outlook(f, next, sizeof(next));
   char sentence[kPhraseChars];
   if (next[0] != '\0') {
-    std::snprintf(sentence, sizeof(sentence), lang::pick("%s now, %s", "%s ahora, %s"), skyWords(f.current.code).phrase, next);
+    std::snprintf(sentence, sizeof(sentence), lang::pick("%s now, %s", "%s ahora, %s"), skyWords(f.current.code).phrase,
+                  next);
   } else {
     std::snprintf(sentence, sizeof(sentence), "%s.", skyWords(f.current.code).phrase);
   }
@@ -383,12 +386,13 @@ void editorial(const Page& p, const meteoui::ForecastModel& m, const Dress& t) {
   for (int i = 0; i < count; ++i) type(p, phrase, textX, firstLine + i * leading, lines[i]);
 
   char line[3][64];
-  std::snprintf(line[0], sizeof(line[0]), lang::pick("HIGH %d°  LOW %d°  FEELS %d°", "MÁX %d°  MÍN %d°  SENS. %d°"), wx::displayTemp(f.days[0].max, fahr),
-                wx::displayTemp(f.days[0].min, fahr), wx::displayTemp(f.current.feels, fahr));
-  std::snprintf(line[1], sizeof(line[1]), lang::pick("WIND %d %s %s", "VIENTO %d %s %s"), wx::displayWind(f.current.wind, fahr),
-                fahr ? "MPH" : "KM/H", compassPoint(f.current.windDir));
-  std::snprintf(line[2], sizeof(line[2]), lang::pick("HUMIDITY %d%%  SUN %s > %s", "HUMEDAD %d%%  SOL %s > %s"), f.current.humidity, f.days[0].sunrise,
-                f.days[0].sunset);
+  std::snprintf(line[0], sizeof(line[0]), lang::pick("HIGH %d°  LOW %d°  FEELS %d°", "MÁX %d°  MÍN %d°  SENS. %d°"),
+                wx::displayTemp(f.days[0].max, fahr), wx::displayTemp(f.days[0].min, fahr),
+                wx::displayTemp(f.current.feels, fahr));
+  std::snprintf(line[1], sizeof(line[1]), lang::pick("WIND %d %s %s", "VIENTO %d %s %s"),
+                wx::displayWind(f.current.wind, fahr), fahr ? "MPH" : "KM/H", compassPoint(f.current.windDir));
+  std::snprintf(line[2], sizeof(line[2]), lang::pick("HUMIDITY %d%%  SUN %s > %s", "HUMEDAD %d%%  SOL %s > %s"),
+                f.current.humidity, f.days[0].sunrise, f.days[0].sunset);
   bool tight = false;
   for (const auto& l : line) tight = tight || widthOf(t.stat, l) > room;
   const Font& stat = tight ? t.statTight : t.stat;
@@ -441,9 +445,9 @@ void editorial(const Page& p, const meteoui::ForecastModel& m, const Dress& t) {
   bar(p, margin, p.h - kFootHeight, p.w - margin * 2, 2);
   char updated[56];
   updatedLine(m, updated, sizeof(updated));
-  type(p, t.labelBold, margin, p.h - 18, "CIUDADES");
+  type(p, t.labelBold, margin, p.h - 18, lang::pick("CITIES", "CIUDADES"));
   type(p, t.label, p.w / 2, p.h - 18, updated, 0);
-  type(p, t.labelBold, right, p.h - 18, "ACTUALIZAR", 1);
+  type(p, t.labelBold, right, p.h - 18, lang::pick("UPDATE", "ACTUALIZAR"), 1);
 }
 
 // --- instruments -----------------------------------------------------------------
@@ -491,8 +495,9 @@ void instruments(const Page& p, const meteoui::ForecastModel& m) {
   type(p, kMonoUnit, after + 8, 158 - kMonoHuge.capTop + kMonoUnit.capTop, fahr ? "°F" : "°C");
   type(p, kMonoBold, margin + 2, 198, skyWords(f.current.code).label);
   char day[48];
-  std::snprintf(day, sizeof(day), lang::pick("HIGH %d  LOW %d  FEELS %d", "MÁX %d  MÍN %d  SENS %d"), wx::displayTemp(f.days[0].max, fahr),
-                wx::displayTemp(f.days[0].min, fahr), wx::displayTemp(f.current.feels, fahr));
+  std::snprintf(day, sizeof(day), lang::pick("HIGH %d  LOW %d  FEELS %d", "MÁX %d  MÍN %d  SENS %d"),
+                wx::displayTemp(f.days[0].max, fahr), wx::displayTemp(f.days[0].min, fahr),
+                wx::displayTemp(f.current.feels, fahr));
   type(p, kMono, margin + 2, 222, day);
 
   // The wind: a card with its needle pointing where it blows from.
@@ -525,8 +530,8 @@ void instruments(const Page& p, const meteoui::ForecastModel& m) {
   }
   disc(p, cx, cy, 7);
   char wind[40];
-  std::snprintf(wind, sizeof(wind), lang::pick("WIND %d %s %s", "VIENTO %d %s %s"), wx::displayWind(f.current.wind, fahr), fahr ? "MPH" : "KM/H",
-                compassPoint(f.current.windDir));
+  std::snprintf(wind, sizeof(wind), lang::pick("WIND %d %s %s", "VIENTO %d %s %s"),
+                wx::displayWind(f.current.wind, fahr), fahr ? "MPH" : "KM/H", compassPoint(f.current.windDir));
   type(p, kMonoBold, cx, cy + r + 24, wind, 0);
 
   // Three gauges and the sun's hours.
@@ -595,12 +600,16 @@ void instruments(const Page& p, const meteoui::ForecastModel& m) {
       type(p, kMono, x, py1 + 22, hour, 0);
     }
   } else {
-    type(p, kMono, p.w / 2, (py0 + py1) / 2, lang::pick("NO HOURLY DATA. UPDATE.", "SIN DATOS POR HORAS. ACTUALIZA."), 0);
+    type(p, kMono, p.w / 2, (py0 + py1) / 2, lang::pick("NO HOURLY DATA. UPDATE.", "SIN DATOS POR HORAS. ACTUALIZA."),
+         0);
   }
 
   bar(p, margin, p.h - kFootHeight, p.w - margin * 2, 1);
   type(p, kMonoBold, margin, p.h - 18, lang::pick("[ CITIES ]", "[ CIUDADES ]"));
-  type(p, kMono, p.w / 2, p.h - 18, fahr ? lang::pick("TEMP °F / RAIN %  24 H", "TEMP °F / LLUVIA %  24 H") : lang::pick("TEMP °C / RAIN %  24 H", "TEMP °C / LLUVIA %  24 H"), 0);
+  type(p, kMono, p.w / 2, p.h - 18,
+       fahr ? lang::pick("TEMP °F / RAIN %  24 H", "TEMP °F / LLUVIA %  24 H")
+            : lang::pick("TEMP °C / RAIN %  24 H", "TEMP °C / LLUVIA %  24 H"),
+       0);
   type(p, kMonoBold, right, p.h - 18, lang::pick("[ UPDATE ]", "[ ACTUALIZAR ]"), 1);
 }
 

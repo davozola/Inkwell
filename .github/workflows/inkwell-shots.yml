@@ -2,6 +2,11 @@ name: Inkwell screenshots
 
 on:
   workflow_dispatch:
+    inputs:
+      only:
+        description: 'Space-separated shot names to take (empty = all)'
+        required: false
+        default: ''
   push:
     branches: ["i18n/**"]
 
@@ -27,7 +32,7 @@ jobs:
       - name: Build simulator
         run: pio run -e simulator_x4_pro
       - name: Shoot
-        run: SDL_RENDER_DRIVER=software ./tools_local/inkwell/shots.sh shots
+        run: ONLY="${{ inputs.only }}" SDL_RENDER_DRIVER=software ./tools_local/inkwell/shots.sh shots
       - name: Convert
         run: cd shots && for f in $(find . -name '*.bmp'); do convert "$f" "${f%.bmp}.png" && rm "$f"; done; ls
       - name: Publish to a branch
