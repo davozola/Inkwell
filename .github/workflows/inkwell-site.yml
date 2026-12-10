@@ -10,14 +10,26 @@ permissions:
   contents: read
   pages: write
   id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: true
+  actions: write
 
 jobs:
-  deploy:
+  # Deploys started by a push fail every time on this repository ("Fetching
+  # artifact metadata failed"), while the same deploy started by hand goes
+  # through. So a push only starts the deploy by hand.
+  hand-off:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run inkwell-site.yml --repo "$GITHUB_REPOSITORY" --ref main
+
+  deploy:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: true
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
