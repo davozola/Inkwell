@@ -7,6 +7,7 @@
 
 #include "../Shelf.h"
 #include "../power/LightNap.h"
+#include "../ui/AutoRefresh.h"
 #include "../ui/Lang.h"
 #include "../ui/ToyboxFonts.h"
 
@@ -156,6 +157,13 @@ void ClockActivity::loop() {
       hintUntilMs_ = 0;
       ask();
     }
+    return;
+  }
+
+  // Every two hours the clock goes online to put itself right: the RTC crystal
+  // wanders by minutes a day. Between paints, so the panel is not mid-update.
+  if (!paintPending_ && autorefresh::syncClockIfDue()) {
+    ask();
     return;
   }
 

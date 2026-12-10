@@ -27,20 +27,25 @@ namespace {
 // to minutes a day depending on the part and the temperature. Nothing set it
 // again after the one sync from Settings, so the clock drifted for good. Now
 // any app that is already on the network for its own reasons (Today, Weather,
-// Markets...) puts the clock right when the last good sync is six hours old.
+// Markets...) puts the clock right when the last good sync is two hours old,
+// and the clock faces go online for it themselves (syncClockIfDue).
 // Kept in RTC memory: it survives deep sleep, and a cold boot just syncs once.
 RTC_DATA_ATTR int64_t lastClockSync = 0;
 RTC_DATA_ATTR int64_t lastClockTry = 0;
-constexpr int64_t kSyncEvery = 6 * 3600;
+constexpr int64_t kSyncEvery = 2 * 3600;
 constexpr int64_t kRetryAfter = 3600;
 
-void keepClockTrue() {
-  if (WiFi.status() != WL_CONNECTED || !halClock.isAvailable()) return;
+bool clockDue() {
+  if (!halClock.isAvailable()) return false;
   const int64_t now = static_cast<int64_t>(time(nullptr));
   const bool stale = lastClockSync == 0 || now - lastClockSync >= kSyncEvery || now < lastClockSync;
   const bool resting = lastClockTry != 0 && now >= lastClockTry && now - lastClockTry < kRetryAfter;
-  if (!stale || resting) return;
-  lastClockTry = now;
+  return stale && !resting;
+}
+
+void keepClockTrue() {
+  if (WiFi.status() != WL_CONNECTED || !clockDue()) return;
+  lastClockTry = static_cast<int64_t>(time(nullptr));
   if (halClock.syncFromNTP()) {
     lastClockSync = static_cast<int64_t>(time(nullptr));
     LOG_INF("AUTO", "clock put right from the network");
@@ -48,6 +53,16 @@ void keepClockTrue() {
 }
 
 }  // namespace
+
+bool syncClockIfDue() {
+  if (!clockDue()) return false;
+  if (!canJoinAlone()) {
+    lastClockTry = static_cast<int64_t>(time(nullptr));
+    return false;
+  }
+  const Radio radio;  // joining runs keepClockTrue; the radio goes down on the way out
+  return radio.online();
+}
 
 bool canJoinAlone() {
   WIFI_STORE.loadFromFile();

@@ -45,6 +45,12 @@ class Radio {
 // the radio, or the join did not happen in time -- the picker is the fallback.
 bool joinSaved();
 
+// For a page that stays up for hours with no network of its own (the clock
+// faces): when the clock was last put right over NTP two hours ago or more,
+// joins the saved network, syncs and puts the radio down again. Blocks for the
+// join, a few seconds. True when it went online.
+bool syncClockIfDue();
+
 // The one sign a page gives that it is fetching behind what it shows: a small
 // tag in the bottom right corner, drawn over the finished frame just before it
 // goes to the panel. No screen of its own, so what was cached stays readable.
