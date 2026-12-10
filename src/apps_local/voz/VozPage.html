@@ -57,36 +57,52 @@ footer{border-top:1px dotted var(--edge);padding-top:1rem;font-size:.9rem;color:
   <h1>Voz</h1>
   <div class="rule"></div>
 
-  <h3>Notas</h3>
+  <h3 data-en="Notes">Notas</h3>
   <div class="tools">
-    <a class="main" href="/v/export" download="voz-notas.md">Descargar todas</a>
+    <a class="main" href="/v/export" download="voz-notas.md" data-en="Download all">Descargar todas</a>
   </div>
-  <div id="notes"><div class="empty">Leyendo las notas...</div></div>
+  <div id="notes"><div class="empty" data-en="Reading the notes...">Leyendo las notas...</div></div>
 
-  <h3>Claves</h3>
-  <p>Pega aqu&iacute; la clave y toca Guardar. Se guarda en la tarjeta del lector y no vuelve a salir de &eacute;l.</p>
+  <h3 data-en="Keys">Claves</h3>
+  <p data-en="Paste the key here and tap Save. It is kept on the device's card and never leaves it.">Pega aqu&iacute; la clave y toca Guardar. Se guarda en la tarjeta del lector y no vuelve a salir de &eacute;l.</p>
 
   <section>
     <h2>Gemini <span id="have-gemini"></span></h2>
-    <label for="key-gemini">Clave de Gemini</label>
+    <label for="key-gemini" data-en="Gemini key">Clave de Gemini</label>
     <input id="key-gemini" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="AIza...">
-    <button type="button" id="save-gemini">Guardar</button>
+    <button type="button" id="save-gemini" data-en="Save">Guardar</button>
     <div class="said" id="said-gemini" role="status"></div>
   </section>
 
   <section>
     <h2>OpenAI <span id="have-openai"></span></h2>
-    <label for="key-openai">Clave de OpenAI</label>
+    <label for="key-openai" data-en="OpenAI key">Clave de OpenAI</label>
     <input id="key-openai" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="sk-...">
-    <button type="button" id="save-openai">Guardar</button>
+    <button type="button" id="save-openai" data-en="Save">Guardar</button>
     <div class="said" id="said-openai" role="status"></div>
   </section>
 
-  <footer>Cuando termines, toca la pantalla del lector para cerrar esta p&aacute;gina.</footer>
+  <footer data-en="When you are done, tap the device's screen to close this page.">Cuando termines, toca la pantalla del lector para cerrar esta p&aacute;gina.</footer>
 </main>
 <script>
 (function () {
   var services = ['gemini', 'openai'];
+  // In the phone's own language: Spanish or Catalan get Spanish, the rest English.
+  var ES = /^(es|ca)\b/i.test(navigator.language || '');
+  function T(en, es) { return ES ? es : en; }
+  if (!ES) {
+    document.documentElement.lang = 'en';
+    document.title = 'Voice notes on the device';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-en]'), function (node) {
+      node.textContent = node.getAttribute('data-en');
+    });
+  }
+  var serverEn = {
+    'Falta decir de quien es la clave.': 'Say whose key this is.',
+    'Eso es demasiado largo para una clave.': 'That is too long for a key.',
+    'Eso no parece una clave. Pegala entera.': 'That does not look like a key. Paste all of it.',
+    'El lector no tiene memoria ahora.': 'The device has no memory right now.'
+  };
 
   function el(id) { return document.getElementById(id); }
 
@@ -98,7 +114,7 @@ footer{border-top:1px dotted var(--edge);padding-top:1rem;font-size:.9rem;color:
 
   function showState(state) {
     services.forEach(function (service) {
-      el('have-' + service).textContent = state[service] ? 'Con clave' : 'Sin clave';
+      el('have-' + service).textContent = state[service] ? T('Key saved', 'Con clave') : T('No key', 'Sin clave');
     });
   }
 
@@ -114,11 +130,11 @@ footer{border-top:1px dotted var(--edge);padding-top:1rem;font-size:.9rem;color:
     var button = el('save-' + service);
     var key = input.value.replace(/\s+/g, '');
     if (key.length < 8) {
-      say(service, 'Pega la clave entera primero.', true);
+      say(service, T('Paste the whole key first.', 'Pega la clave entera primero.'), true);
       return;
     }
     button.disabled = true;
-    say(service, 'Guardando...', false);
+    say(service, T('Saving...', 'Guardando...'), false);
     fetch('/v/key?s=' + service, { method: 'PUT', headers: { 'Content-Type': 'text/plain' }, body: key })
       .then(function (response) {
         return response.text().then(function (text) { return { ok: response.ok, text: text }; });
@@ -127,15 +143,15 @@ footer{border-top:1px dotted var(--edge);padding-top:1rem;font-size:.9rem;color:
         button.disabled = false;
         if (result.ok) {
           input.value = '';
-          say(service, 'Guardada. Termina en ' + key.slice(-4) + '.', false);
+          say(service, T('Saved. Ends in ', 'Guardada. Termina en ') + key.slice(-4) + '.', false);
           refresh();
         } else {
-          say(service, result.text || 'No se pudo guardar.', true);
+          say(service, (ES ? result.text : serverEn[result.text]) || T('Could not save.', 'No se pudo guardar.'), true);
         }
       })
       .catch(function () {
         button.disabled = false;
-        say(service, 'No se pudo llegar al lector. Comprueba que su pantalla sigue en esta página.', true);
+        say(service, T('Could not reach the device. Check its screen is still on this page.', 'No se pudo llegar al lector. Comprueba que su pantalla sigue en esta p\u00e1gina.'), true);
       });
   }
 
@@ -148,6 +164,11 @@ footer{border-top:1px dotted var(--edge);padding-top:1rem;font-size:.9rem;color:
 
   function clock(seconds) {
     return Math.floor(seconds / 60) + ':' + ('0' + (seconds % 60)).slice(-2);
+  }
+
+  function kindName(kind) {
+    if (ES) { return kind; }
+    return { 'TAREA': 'TASK', 'NOTA': 'NOTE' }[kind] || kind;
   }
 
   function make(tag, cls, text) {
@@ -173,18 +194,18 @@ footer{border-top:1px dotted var(--edge);padding-top:1rem;font-size:.9rem;color:
     var done = false;
     try { done = document.execCommand('copy'); } catch (e) { done = false; }
     document.body.removeChild(area);
-    button.textContent = done ? 'Copiada' : 'No se pudo';
-    setTimeout(function () { button.textContent = 'Copiar'; }, 1800);
+    button.textContent = done ? T('Copied', 'Copiada') : T('Failed', 'No se pudo');
+    setTimeout(function () { button.textContent = T('Copy', 'Copiar'); }, 1800);
   }
 
   function asText(note) {
     var text = note.title + '\n' + note.when + ' \u00b7 ' + note.kind + '\n\n';
-    if (note.summary) { text += 'Resumen: ' + note.summary + '\n\n'; }
+    if (note.summary) { text += T('Summary: ', 'Resumen: ') + note.summary + '\n\n'; }
     return text + note.transcript + '\n';
   }
 
   function fill(body, row) {
-    body.textContent = 'Leyendo...';
+    body.textContent = T('Reading...', 'Leyendo...');
     fetch('/v/note?id=' + row.id, { cache: 'no-store' })
       .then(function (response) {
         if (!response.ok) { throw new Error('missing'); }
@@ -195,7 +216,7 @@ footer{border-top:1px dotted var(--edge);padding-top:1rem;font-size:.9rem;color:
         if (note.summary) { body.appendChild(make('p', 'sum', note.summary)); }
         body.appendChild(make('p', 'words', note.transcript));
         var acts = make('div', 'acts');
-        var copy = make('button', '', 'Copiar');
+        var copy = make('button', '', T('Copy', 'Copiar'));
         copy.type = 'button';
         copy.addEventListener('click', function () { copyText(asText(note), copy); });
         acts.appendChild(copy);
@@ -203,7 +224,7 @@ footer{border-top:1px dotted var(--edge);padding-top:1rem;font-size:.9rem;color:
         body.appendChild(acts);
         body.setAttribute('data-full', '1');
       })
-      .catch(function () { body.textContent = 'No se pudo leer la nota.'; });
+      .catch(function () { body.textContent = T('Could not read the note.', 'No se pudo leer la nota.'); });
   }
 
   function audioLink(row) {
@@ -217,14 +238,14 @@ footer{border-top:1px dotted var(--edge);padding-top:1rem;font-size:.9rem;color:
     var list = el('notes');
     list.textContent = '';
     if (!rows.length) {
-      list.appendChild(make('div', 'empty', 'Todav\u00eda no hay ninguna nota.'));
+      list.appendChild(make('div', 'empty', T('No notes yet.', 'Todav\u00eda no hay ninguna nota.')));
       return;
     }
     rows.forEach(function (row) {
       var item = make('div', 'note');
-      var kind = row.done ? row.kind : 'Sin transcribir';
+      var kind = row.done ? kindName(row.kind) : T('Not transcribed', 'Sin transcribir');
       item.appendChild(make('div', 'meta', kind + ' \u00b7 ' + row.when + ' \u00b7 ' + clock(row.seconds)));
-      var head = make('div', 'head', row.done ? row.title : 'Solo el audio');
+      var head = make('div', 'head', row.done ? row.title : T('Audio only', 'Solo el audio'));
       item.appendChild(head);
       var body = make('div', 'body');
       item.appendChild(body);
@@ -250,7 +271,7 @@ footer{border-top:1px dotted var(--edge);padding-top:1rem;font-size:.9rem;color:
     .then(showNotes)
     .catch(function () {
       el('notes').textContent = '';
-      el('notes').appendChild(make('div', 'empty', 'No se pudieron leer las notas.'));
+      el('notes').appendChild(make('div', 'empty', T('Could not read the notes.', 'No se pudieron leer las notas.')));
     });
 })();
 </script>

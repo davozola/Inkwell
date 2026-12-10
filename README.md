@@ -31,7 +31,8 @@ a slide clicker, a Bluetooth shortcut deck, voice notes, a news reader and
 more.
 
 Everything runs on the device. No companion app, no account with us, no
-server in the middle.
+server in the middle. The apps follow the reader's language setting: English,
+or Spanish when the device is set to Spanish or Catalan.
 
 ## What's on it
 
@@ -39,12 +40,12 @@ server in the middle.
 
 | | |
 | --- | --- |
-| **Hoy** (Today) | One page with the time, weather, markets, sea state and what happened on this day. Ten designs, portrait or landscape, swipe to change. |
-| **Reloj** (Clock) | Ten clock faces, each with its own typography: editorial, dot matrix, poster, grotesque, noir, terminal, capsule, pixel, words and analog. |
+| **Today** | One page with the time, weather, markets, sea state and what happened on this day. Ten designs, portrait or landscape, swipe to change. |
+| **Clock** | Ten clock faces, each with its own typography: editorial, dot matrix, poster, grotesque, noir, terminal, capsule, pixel, words and analog. |
 | **Weather** | Open-Meteo forecast for up to six cities, with landscape layouts designed for a desk. |
 | **Naval Weather** | A sailor's forecast: wind in knots, waves, swell and water temperature, from Open-Meteo or meteoblue (your own key), 8:00 to 21:00. |
 | **Markets** | Stocks, ETFs (European too) and Bitcoin in a dashboard, with a portfolio of what you own. |
-| **Casa** | Room temperature and humidity from the Sticky's own sensor, with the last 24 hours. |
+| **Room** | Room temperature and humidity from the Sticky's own sensor, with the last 24 hours. |
 | **Pomodoro** | Focus timer that keeps counting and rings even when you are in another app. |
 | **Wallpapers** | 66 public-domain prints (Hokusai, Hiroshige, Dürer, Piranesi, Rembrandt…) dithered for e-paper, for the sleep screen; one fixed, or a new one each sleep or each hour. |
 
@@ -56,9 +57,9 @@ server in the middle.
 | **News** | A calm reader for [Kagi News](https://news.kagi.com): pick your topics, read full stories, keep favourites on the card. |
 | **RSS** | Your own feeds in the same clean reading layout, set up from your phone with a QR code. |
 | **The Batch** | DeepLearning.AI's weekly newsletter, story by story. |
-| **Wikipedia** | Spanish Wikipedia with trending and featured articles, cached on the SD card. |
+| **Wikipedia** | Spanish Wikipedia with trending and featured articles, cached on the SD card (more languages coming). |
 | **Discover** | New and trending GitHub repositories by topic, with release tracking and QR codes. |
-| **Efemérides, Aprende** | On this day in history, and a five-minute lesson a day (in Spanish). |
+| **On This Day, Learn** | On this day in history, and a five-minute lesson a day (in Spanish for now). |
 
 ### Music
 
@@ -66,7 +67,7 @@ server in the middle.
 | --- | --- |
 | **Jukebox** | A remote for Plexamp: cover art, queue, browse, play, volume slider. Nothing to install on the player. |
 | **Liner Notes** | An encyclopaedia of *your own* record collection, built from a pack you generate, with a button that plays the album through Jukebox. |
-| **FM-1 Guías** | In-depth guides to the community firmwares for the M-VAVE FM-1 synth (SLOOP, Felucca, FM-1+VA, X0X, JIANT FM, SHRUB). |
+| **FM-1 Guides** | In-depth guides to the community firmwares for the M-VAVE FM-1 synth (SLOOP, Felucca, FM-1+VA, X0X, JIANT FM, SHRUB). |
 | **Music Theory** | Scales, chords, progressions and Euclidean rhythms. |
 
 ### At work
@@ -75,7 +76,7 @@ server in the middle.
 | --- | --- |
 | **Presenter** | A Bluetooth slide clicker for PowerPoint, Keynote and Google Slides, with a talk timer. Pairs as a keyboard; nothing to install. |
 | **Deck** | A Stream Deck over Bluetooth: beautifully drawn shortcut pages for macOS or Windows, Chrome, Office and ON1 Photo RAW, in three styles. |
-| **Voz** | Voice notes transcribed and summarised by Gemini or OpenAI with your own key; read and export them from your phone. |
+| **Voice** | Voice notes transcribed and summarised by Gemini or OpenAI with your own key; read and export them from your phone. |
 | **RPN 12C** | An HP-12C style financial calculator. |
 
 ### Languages

@@ -827,7 +827,7 @@ void VozActivity::render(RenderLock&&) {
 void VozActivity::drawList() {
   const GfxRenderer& r = renderer;
   const int w = r.getScreenWidth();
-  put(r, df::kItalicFontId, df::kItalicCut, kMargin, 28 + df::kItalicCut.cap, "Voz");
+  put(r, df::kItalicFontId, df::kItalicCut, kMargin, 28 + df::kItalicCut.cap, lang::pick("Voice", "Voz"));
   putRight(r, toybox::kTileFontId, kSmall, w - kMargin, 60, lang::pick("SETTINGS", "AJUSTES"));
   putRight(r, toybox::kTileFontId, kSmall, w - kMargin - kHeadWord, 60, lang::pick("PHONE", "MÓVIL"));
   char line[64];

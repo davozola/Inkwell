@@ -257,7 +257,7 @@ void CasaActivity::buildPage(toybox::Screen& screen) {
   const float hum = static_cast<float>(now_.humCenti) / 100.0f;
   lab::value(screen, x, y, half + 20, airLabel(casa::airOf(hum)));
   casa::formatTenths(static_cast<int>(casa::dewPoint(temp, hum) * 100.0f), a, sizeof(a));
-  std::snprintf(b, sizeof(b), lang::pick("DEW POINT %s", "ROCIO %s"), a);
+  std::snprintf(b, sizeof(b), lang::pick("DEW %s", "ROCIO %s"), a);
   lab::value(screen, x + half + 30, y, half - 30, b);
   y += toybox::kUiCut.inkHeight + 12;
   int dt = 0;
@@ -282,7 +282,8 @@ void CasaActivity::buildPage(toybox::Screen& screen) {
   plot(screen, x, y + plotH + 14, inner, plotH, true);
 
   lab::button(screen, lab::rect(x, bottom - buttonH, inner, buttonH),
-              sleepLogging_ ? "MEDIR TAMBIEN DORMIDA: ACTIVO" : "MEDIR TAMBIEN DORMIDA: APAGADO", ActionSleepLogging, 0,
+              sleepLogging_ ? lang::pick("ALSO WHILE ASLEEP: ON", "MEDIR TAMBIEN DORMIDA: ACTIVO")
+                            : lang::pick("ALSO WHILE ASLEEP: OFF", "MEDIR TAMBIEN DORMIDA: APAGADO"), ActionSleepLogging, 0,
               sleepLogging_);
 }
 
