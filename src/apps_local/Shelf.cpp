@@ -41,7 +41,6 @@
 #include "hive/HiveActivity.h"
 #include "innerclock/InnerClockActivity.h"
 #include "insider/InsiderActivity.h"
-#include "instapaper/InstapaperActivity.h"
 #include "jaipur/JaipurActivity.h"
 #include "jukebox/JukeboxActivity.h"
 #include "kakuro/KakuroActivity.h"
@@ -243,9 +242,9 @@ constexpr shelf::Item kApps[] = {
     {"EFEMERIDES", &icon_history_32, &HistoryActivity::create, 0, true, "Qué pasó un día como hoy",
      "Un hecho de ciencia, uno de historia y uno de cultura en portada, y la lista completa del día detrás. De "
      "Wikipedia en español."},
-    {"INSTAPAPER", &icon_instapaper_32, &InstapaperActivity::create, 1, true, "Tu lista de lectura pendiente",
-     "Tu cola de Instapaper sincronizada en los dos sentidos. Se empareja a través de un servidor del autor original "
-     "del firmware."},
+    // INSTAPAPER (instapaper/) is off the shelf: it pairs through a server that
+    // CrossPlay's author runs, and Inkwell depends on no one's server. The
+    // code stays, should it get a way to pair of its own.
     {"WALLPAPERS", &icon_wallpapers_32, &FondosActivity::create, 3, false, "Estampas para el reposo",
      "Estampas japonesas, grabados, láminas de naturaleza y vistas, hechas para esta pantalla. Elige una como fondo de "
      "reposo, o que cambie sola cada vez que la Sticky se duerme o cada hora mientras duerme."},
