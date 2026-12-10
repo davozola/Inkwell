@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/inkwell/hero.png" alt="Pantallas de Inkwell: dos esferas del Reloj, guías FM-1, Music Theory y Misterios" width="100%">
+  <img src="docs/inkwell/hero.png" alt="Pantallas de Inkwell: dos esferas del Reloj, Misterios, Music Theory y un reloj de matriz de puntos" width="100%">
 </p>
 
 Inkwell es un firmware libre para la **Seeed reTerminal Sticky**, la pantalla

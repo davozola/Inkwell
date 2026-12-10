@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/inkwell/hero.png" alt="Inkwell screens: two clock faces, FM-1 guides, Music Theory and Misterios" width="100%">
+  <img src="docs/inkwell/hero.png" alt="Inkwell screens: two clock faces, Mysteries, Music Theory and a dot-matrix clock" width="100%">
 </p>
 
 Inkwell is open-source firmware for the **Seeed reTerminal Sticky**, the 7.5"
