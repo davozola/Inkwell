@@ -1,5 +1,7 @@
 #include "WeatherWide.h"
 
+#include "../ui/Lang.h"
+
 #include <GfxRenderer.h>
 
 #include <cmath>
@@ -128,8 +130,10 @@ int minutesOf(const char* hhmm) {
 const char* compassPoint(const int degrees) {
   static const char* const kPoints[16] = {"N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE",
                                           "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO"};
+  static const char* const kPointsEn[16] = {"N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE",
+                                            "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"};
   if (degrees < 0) return "";
-  return kPoints[((degrees % 360) * 2 + 22) / 45 % 16];
+  return (lang::spanish() ? kPoints : kPointsEn)[((degrees % 360) * 2 + 22) / 45 % 16];
 }
 
 void updatedLine(const meteoui::ForecastModel& m, char* out, const size_t cap) {
@@ -154,87 +158,91 @@ struct SkyWords {
 SkyWords skyWords(const int wmo) {
   switch (wmo) {
     case 0:
-      return {"Despejado", "DESPEJADO"};
+      return {lang::pick("Clear", "Despejado"), lang::pick("CLEAR", "DESPEJADO")};
     case 1:
-      return {"Poco nuboso", "POCO NUBOSO"};
+      return {lang::pick("Mostly clear", "Poco nuboso"), lang::pick("MOSTLY CLEAR", "POCO NUBOSO")};
     case 2:
-      return {"Intervalos nubosos", "INTERVALOS NUBOSOS"};
+      return {lang::pick("Partly cloudy", "Intervalos nubosos"), lang::pick("PARTLY CLOUDY", "INTERVALOS NUBOSOS")};
     case 3:
-      return {"Cubierto", "CUBIERTO"};
+      return {lang::pick("Overcast", "Cubierto"), lang::pick("OVERCAST", "CUBIERTO")};
     case 45:
-      return {"Niebla", "NIEBLA"};
+      return {lang::pick("Fog", "Niebla"), lang::pick("FOG", "NIEBLA")};
     case 48:
-      return {"Niebla helada", "NIEBLA HELADA"};
+      return {lang::pick("Freezing fog", "Niebla helada"), lang::pick("FREEZING FOG", "NIEBLA HELADA")};
     case 51:
-      return {"Llovizna débil", "LLOVIZNA DÉBIL"};
+      return {lang::pick("Light drizzle", "Llovizna débil"), lang::pick("LIGHT DRIZZLE", "LLOVIZNA DÉBIL")};
     case 53:
-      return {"Llovizna", "LLOVIZNA"};
+      return {lang::pick("Drizzle", "Llovizna"), lang::pick("DRIZZLE", "LLOVIZNA")};
     case 55:
-      return {"Llovizna intensa", "LLOVIZNA INTENSA"};
+      return {lang::pick("Heavy drizzle", "Llovizna intensa"), lang::pick("HEAVY DRIZZLE", "LLOVIZNA INTENSA")};
     case 56:
     case 57:
-      return {"Llovizna helada", "LLOVIZNA HELADA"};
+      return {lang::pick("Freezing drizzle", "Llovizna helada"), lang::pick("FREEZING DRIZZLE", "LLOVIZNA HELADA")};
     case 61:
-      return {"Lluvia débil", "LLUVIA DÉBIL"};
+      return {lang::pick("Light rain", "Lluvia débil"), lang::pick("LIGHT RAIN", "LLUVIA DÉBIL")};
     case 63:
-      return {"Lluvia", "LLUVIA"};
+      return {lang::pick("Rain", "Lluvia"), lang::pick("RAIN", "LLUVIA")};
     case 65:
-      return {"Lluvia intensa", "LLUVIA INTENSA"};
+      return {lang::pick("Heavy rain", "Lluvia intensa"), lang::pick("HEAVY RAIN", "LLUVIA INTENSA")};
     case 66:
     case 67:
-      return {"Lluvia helada", "LLUVIA HELADA"};
+      return {lang::pick("Freezing rain", "Lluvia helada"), lang::pick("FREEZING RAIN", "LLUVIA HELADA")};
     case 71:
-      return {"Nevada débil", "NEVADA DÉBIL"};
+      return {lang::pick("Light snow", "Nevada débil"), lang::pick("LIGHT SNOW", "NEVADA DÉBIL")};
     case 73:
-      return {"Nieve", "NIEVE"};
+      return {lang::pick("Snow", "Nieve"), lang::pick("SNOW", "NIEVE")};
     case 75:
-      return {"Nevada intensa", "NEVADA INTENSA"};
+      return {lang::pick("Heavy snow", "Nevada intensa"), lang::pick("HEAVY SNOW", "NEVADA INTENSA")};
     case 77:
-      return {"Granos de nieve", "GRANOS DE NIEVE"};
+      return {lang::pick("Snow grains", "Granos de nieve"), lang::pick("SNOW GRAINS", "GRANOS DE NIEVE")};
     case 80:
-      return {"Chubascos débiles", "CHUBASCOS DÉBILES"};
+      return {lang::pick("Light showers", "Chubascos débiles"), lang::pick("LIGHT SHOWERS", "CHUBASCOS DÉBILES")};
     case 81:
-      return {"Chubascos", "CHUBASCOS"};
+      return {lang::pick("Showers", "Chubascos"), lang::pick("SHOWERS", "CHUBASCOS")};
     case 82:
-      return {"Chubascos fuertes", "CHUBASCOS FUERTES"};
+      return {lang::pick("Heavy showers", "Chubascos fuertes"), lang::pick("HEAVY SHOWERS", "CHUBASCOS FUERTES")};
     case 85:
     case 86:
-      return {"Chubascos de nieve", "CHUBASCOS DE NIEVE"};
+      return {lang::pick("Snow showers", "Chubascos de nieve"), lang::pick("SNOW SHOWERS", "CHUBASCOS DE NIEVE")};
     case 95:
-      return {"Tormenta", "TORMENTA"};
+      return {lang::pick("Thunderstorm", "Tormenta"), lang::pick("THUNDERSTORM", "TORMENTA")};
     case 96:
     case 99:
-      return {"Tormenta con granizo", "TORMENTA CON GRANIZO"};
+      return {lang::pick("Thunderstorm with hail", "Tormenta con granizo"), lang::pick("THUNDERSTORM WITH HAIL", "TORMENTA CON GRANIZO")};
     default:
-      return {"Nublado", "NUBLADO"};
+      return {lang::pick("Cloudy", "Nublado"), lang::pick("CLOUDY", "NUBLADO")};
   }
 }
 
 // 0 = Monday, as meteo::weekday counts.
 const char* weekdayShort(const int wd) {
   static const char* const kNames[7] = {"LUN", "MAR", "MIÉ", "JUE", "VIE", "SÁB", "DOM"};
-  return wd >= 0 && wd < 7 ? kNames[wd] : "";
+  static const char* const kNamesEn[7] = {"MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"};
+  return wd >= 0 && wd < 7 ? (lang::spanish() ? kNames : kNamesEn)[wd] : "";
 }
 
 const char* weekdayFull(const int wd) {
   static const char* const kNames[7] = {"LUNES", "MARTES", "MIÉRCOLES", "JUEVES", "VIERNES", "SÁBADO", "DOMINGO"};
-  return wd >= 0 && wd < 7 ? kNames[wd] : "";
+  static const char* const kNamesEn[7] = {"MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY"};
+  return wd >= 0 && wd < 7 ? (lang::spanish() ? kNames : kNamesEn)[wd] : "";
 }
 
 const char* monthShort(const int month) {
   static const char* const kNames[12] = {"ENE", "FEB", "MAR", "ABR", "MAY", "JUN",
                                          "JUL", "AGO", "SEP", "OCT", "NOV", "DIC"};
-  return month >= 1 && month <= 12 ? kNames[month - 1] : "";
+  static const char* const kNamesEn[12] = {"JAN", "FEB", "MAR", "APR", "MAY", "JUN",
+                                           "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"};
+  return month >= 1 && month <= 12 ? (lang::spanish() ? kNames : kNamesEn)[month - 1] : "";
 }
 
 // --- editorial -------------------------------------------------------------------
 
 const char* partOfDay(const int hour) {
-  if (hour >= 6 && hour < 12) return "por la mañana";
-  if (hour >= 12 && hour < 15) return "a mediodía";
-  if (hour >= 15 && hour < 20) return "por la tarde";
-  if (hour >= 20 && hour < 24) return "por la noche";
-  return "de madrugada";
+  if (hour >= 6 && hour < 12) return lang::pick("in the morning", "por la mañana");
+  if (hour >= 12 && hour < 15) return lang::pick("around midday", "a mediodía");
+  if (hour >= 15 && hour < 20) return lang::pick("in the afternoon", "por la tarde");
+  if (hour >= 20 && hour < 24) return lang::pick("in the evening", "por la noche");
+  return lang::pick("overnight", "de madrugada");
 }
 
 bool wet(const int code) {
@@ -254,22 +262,22 @@ void outlook(const wx::Forecast& f, char* out, const size_t cap) {
   if (wet(f.current.code)) {
     for (int i = first + 1; i < last; ++i) {
       if (f.hours[i].precip < 20) {
-        std::snprintf(out, cap, "amaina %s.", partOfDay(f.hours[i].hour));
+        std::snprintf(out, cap, lang::pick("easing off %s.", "amaina %s."), partOfDay(f.hours[i].hour));
         return;
       }
     }
-    std::snprintf(out, cap, "lluvia todo el día.");
+    std::snprintf(out, cap, "%s", lang::pick("rain all day.", "lluvia todo el día."));
     return;
   }
   int peak = 0;
   for (int i = first + 1; i < last; ++i) {
     if (f.hours[i].precip >= 50) {
-      std::snprintf(out, cap, "lluvia %s.", partOfDay(f.hours[i].hour));
+      std::snprintf(out, cap, lang::pick("rain %s.", "lluvia %s."), partOfDay(f.hours[i].hour));
       return;
     }
     if (f.hours[i].precip > peak) peak = f.hours[i].precip;
   }
-  std::snprintf(out, cap, "%s", peak >= 25 ? "quizá llueva luego." : "seco hasta mañana.");
+  std::snprintf(out, cap, "%s", peak >= 25 ? lang::pick("rain possible later.", "quizá llueva luego.") : lang::pick("dry until tomorrow.", "seco hasta mañana."));
 }
 
 // `text` broken at its spaces into lines no wider than `room`. Returns how
@@ -360,7 +368,7 @@ void editorial(const Page& p, const meteoui::ForecastModel& m, const Dress& t) {
   outlook(f, next, sizeof(next));
   char sentence[kPhraseChars];
   if (next[0] != '\0') {
-    std::snprintf(sentence, sizeof(sentence), "%s ahora, %s", skyWords(f.current.code).phrase, next);
+    std::snprintf(sentence, sizeof(sentence), lang::pick("%s now, %s", "%s ahora, %s"), skyWords(f.current.code).phrase, next);
   } else {
     std::snprintf(sentence, sizeof(sentence), "%s.", skyWords(f.current.code).phrase);
   }
@@ -375,11 +383,11 @@ void editorial(const Page& p, const meteoui::ForecastModel& m, const Dress& t) {
   for (int i = 0; i < count; ++i) type(p, phrase, textX, firstLine + i * leading, lines[i]);
 
   char line[3][64];
-  std::snprintf(line[0], sizeof(line[0]), "MÁX %d°  MÍN %d°  SENS. %d°", wx::displayTemp(f.days[0].max, fahr),
+  std::snprintf(line[0], sizeof(line[0]), lang::pick("HIGH %d°  LOW %d°  FEELS %d°", "MÁX %d°  MÍN %d°  SENS. %d°"), wx::displayTemp(f.days[0].max, fahr),
                 wx::displayTemp(f.days[0].min, fahr), wx::displayTemp(f.current.feels, fahr));
-  std::snprintf(line[1], sizeof(line[1]), "VIENTO %d %s %s", wx::displayWind(f.current.wind, fahr),
+  std::snprintf(line[1], sizeof(line[1]), lang::pick("WIND %d %s %s", "VIENTO %d %s %s"), wx::displayWind(f.current.wind, fahr),
                 fahr ? "MPH" : "KM/H", compassPoint(f.current.windDir));
-  std::snprintf(line[2], sizeof(line[2]), "HUMEDAD %d%%  SOL %s > %s", f.current.humidity, f.days[0].sunrise,
+  std::snprintf(line[2], sizeof(line[2]), lang::pick("HUMIDITY %d%%  SUN %s > %s", "HUMEDAD %d%%  SOL %s > %s"), f.current.humidity, f.days[0].sunrise,
                 f.days[0].sunset);
   bool tight = false;
   for (const auto& l : line) tight = tight || widthOf(t.stat, l) > room;
@@ -404,7 +412,7 @@ void editorial(const Page& p, const meteoui::ForecastModel& m, const Dress& t) {
       const int x = margin + colW * i;
       if (i > 0) bar(p, x - 7, 312, 1, 108);
       type(p, i == 0 ? t.labelBold : t.label, x + 2, 326,
-           i == 0 ? "HOY" : weekdayShort(wx::weekday(d.year, d.month, d.day)));
+           i == 0 ? lang::pick("TODAY", "HOY") : weekdayShort(wx::weekday(d.year, d.month, d.day)));
       char figure[8];
       std::snprintf(figure, sizeof(figure), "%d", wx::displayTemp(d.max, fahr));
       const int after = type(p, t.figure, x + 2, 368, figure);
@@ -483,7 +491,7 @@ void instruments(const Page& p, const meteoui::ForecastModel& m) {
   type(p, kMonoUnit, after + 8, 158 - kMonoHuge.capTop + kMonoUnit.capTop, fahr ? "°F" : "°C");
   type(p, kMonoBold, margin + 2, 198, skyWords(f.current.code).label);
   char day[48];
-  std::snprintf(day, sizeof(day), "MÁX %d  MÍN %d  SENS %d", wx::displayTemp(f.days[0].max, fahr),
+  std::snprintf(day, sizeof(day), lang::pick("HIGH %d  LOW %d  FEELS %d", "MÁX %d  MÍN %d  SENS %d"), wx::displayTemp(f.days[0].max, fahr),
                 wx::displayTemp(f.days[0].min, fahr), wx::displayTemp(f.current.feels, fahr));
   type(p, kMono, margin + 2, 222, day);
 
@@ -517,18 +525,18 @@ void instruments(const Page& p, const meteoui::ForecastModel& m) {
   }
   disc(p, cx, cy, 7);
   char wind[40];
-  std::snprintf(wind, sizeof(wind), "VIENTO %d %s %s", wx::displayWind(f.current.wind, fahr), fahr ? "MPH" : "KM/H",
+  std::snprintf(wind, sizeof(wind), lang::pick("WIND %d %s %s", "VIENTO %d %s %s"), wx::displayWind(f.current.wind, fahr), fahr ? "MPH" : "KM/H",
                 compassPoint(f.current.windDir));
   type(p, kMonoBold, cx, cy + r + 24, wind, 0);
 
   // Three gauges and the sun's hours.
   const int gx = 500;
   const int gw = right - gx;
-  gauge(p, gx, 52, gw, "HUMEDAD", f.current.humidity);
-  gauge(p, gx, 104, gw, "LLUVIA HOY", f.days[0].precip);
-  if (f.current.cloud >= 0) gauge(p, gx, 156, gw, "NUBES", f.current.cloud);
+  gauge(p, gx, 52, gw, lang::pick("HUMIDITY", "HUMEDAD"), f.current.humidity);
+  gauge(p, gx, 104, gw, lang::pick("RAIN TODAY", "LLUVIA HOY"), f.days[0].precip);
+  if (f.current.cloud >= 0) gauge(p, gx, 156, gw, lang::pick("CLOUD", "NUBES"), f.current.cloud);
   char sun[32];
-  std::snprintf(sun, sizeof(sun), "SOL %s > %s", f.days[0].sunrise, f.days[0].sunset);
+  std::snprintf(sun, sizeof(sun), lang::pick("SUN %s > %s", "SOL %s > %s"), f.days[0].sunrise, f.days[0].sunset);
   type(p, kMono, gx, 226, sun);
   bar(p, margin, 244, p.w - margin * 2, 1);
 
@@ -587,13 +595,13 @@ void instruments(const Page& p, const meteoui::ForecastModel& m) {
       type(p, kMono, x, py1 + 22, hour, 0);
     }
   } else {
-    type(p, kMono, p.w / 2, (py0 + py1) / 2, "SIN DATOS POR HORAS. ACTUALIZA.", 0);
+    type(p, kMono, p.w / 2, (py0 + py1) / 2, lang::pick("NO HOURLY DATA. UPDATE.", "SIN DATOS POR HORAS. ACTUALIZA."), 0);
   }
 
   bar(p, margin, p.h - kFootHeight, p.w - margin * 2, 1);
-  type(p, kMonoBold, margin, p.h - 18, "[ CIUDADES ]");
-  type(p, kMono, p.w / 2, p.h - 18, fahr ? "TEMP °F / LLUVIA %  24 H" : "TEMP °C / LLUVIA %  24 H", 0);
-  type(p, kMonoBold, right, p.h - 18, "[ ACTUALIZAR ]", 1);
+  type(p, kMonoBold, margin, p.h - 18, lang::pick("[ CITIES ]", "[ CIUDADES ]"));
+  type(p, kMono, p.w / 2, p.h - 18, fahr ? lang::pick("TEMP °F / RAIN %  24 H", "TEMP °F / LLUVIA %  24 H") : lang::pick("TEMP °C / RAIN %  24 H", "TEMP °C / LLUVIA %  24 H"), 0);
+  type(p, kMonoBold, right, p.h - 18, lang::pick("[ UPDATE ]", "[ ACTUALIZAR ]"), 1);
 }
 
 }  // namespace

@@ -16,12 +16,32 @@
 #include "../presenter/PresenterLink.h"
 #include "../ui/ToyboxFonts.h"
 #include "../ui/ToyboxSerif.h"
+#include "../ui/Lang.h"
 #include "../ui/ToyboxTokens.h"
+#include "DeckEnglish.h"
 #include "DeckFonts.h"
 
 namespace radio = presenter::link;
 
 namespace {
+
+// A template's words in the reader's language.
+const char* shown(const char* s) { return lang::spanish() ? s : deck::english(s); }
+
+// The Spanish key names describe() writes, in English.
+void englishKeys(char* text, const size_t cap) {
+  if (lang::spanish()) return;
+  static const char* const kKeys[][2] = {{"ESPACIO", "SPACE"}, {"INTRO", "ENTER"}, {"DCHA", "RIGHT"}, {"IZDA", "LEFT"},
+                                         {"ARRIBA", "UP"},     {"ABAJO", "DOWN"},  {"RE PAG", "PG UP"}, {"AV PAG", "PG DN"}};
+  for (const auto& k : kKeys) {
+    char* at = std::strstr(text, k[0]);
+    if (at == nullptr) continue;
+    char rest[48];
+    std::snprintf(rest, sizeof(rest), "%s", at + std::strlen(k[0]));
+    std::snprintf(at, cap - static_cast<size_t>(at - text), "%s%s", k[1], rest);
+  }
+}
+
 
 // The page is set like a printed table: Instrument Serif, the italic for the
 // template's name and the roman for each button, with the chords in Jersey,
@@ -169,7 +189,7 @@ const char* linkLine(const radio::State state) {
     case radio::State::Waiting:
       return "ESPERANDO";
     case radio::State::Failed:
-      return "SIN BLUETOOTH";
+      return lang::pick("NO BLUETOOTH", "SIN BLUETOOTH");
     case radio::State::Off:
       break;
   }
@@ -247,7 +267,7 @@ const char* DeckActivity::statusLine() const { return note_ ? note_ : linkLine(s
 void DeckActivity::press(const int button) {
   const deck::Chord chord = deck::kTemplates[template_].buttons[button].on(os_);
   const bool sent = radio::chord(chord.mods, chord.usage);
-  note_ = sent ? nullptr : (radio::state() == radio::State::Failed ? "SIN BLUETOOTH" : "SIN ENLACE");
+  note_ = sent ? nullptr : (radio::state() == radio::State::Failed ? lang::pick("NO BLUETOOTH", "SIN BLUETOOTH") : lang::pick("NOT LINKED", "SIN ENLACE"));
   lit_ = button;
   litUntilMs_ = static_cast<uint32_t>(millis()) + kLitMs;
   requestUpdate();
@@ -422,7 +442,7 @@ void DeckActivity::drawAsk() {
   base += 16;
   r.fillRect(kMargin + 6, base, kSide - kMargin - 20, 2, true);
   base += 28;
-  for (const char* line : {"LOS ATAJOS", "CAMBIAN", "SEGÚN EL", "SISTEMA"}) {
+  for (const char* line : {lang::pick("SHORTCUTS", "LOS ATAJOS"), "CAMBIAN", lang::pick("FOR YOUR", "SEGÚN EL"), "SISTEMA"}) {
     put(r, toybox::kTileFontId, kSmallCut, kMargin + 6, base, line);
     base += 20;
   }
@@ -435,7 +455,7 @@ void DeckActivity::drawAsk() {
     const char* keys;
     const char* more;
   };
-  const Answer answers[2] = {{"Mac", "CMD  OPT  CTRL", "MACOS"}, {"Windows", "CTRL  ALT  WIN", "WINDOWS 10 Y 11"}};
+  const Answer answers[2] = {{"Mac", "CMD  OPT  CTRL", "MACOS"}, {"Windows", "CTRL  ALT  WIN", lang::pick("WINDOWS 10 AND 11", "WINDOWS 10 Y 11")}};
   for (int i = 0; i < 2; ++i) {
     const int x = kSide + i * half + 34;
     const int mid = h / 2;
@@ -445,7 +465,7 @@ void DeckActivity::drawAsk() {
     put(r, toybox::kTileFontId, kSmallCut, x, mid + 76, answers[i].keys);
     put(r, toybox::kTileFontId, kSmallCut, x, mid + 98, answers[i].more);
   }
-  put(r, toybox::kTileFontId, kSmallCut, kSide + 34, h - kMargin - 6, "TOCA EL TUYO");
+  put(r, toybox::kTileFontId, kSmallCut, kSide + 34, h - kMargin - 6, lang::pick("TAP YOURS", "TOCA EL TUYO"));
 }
 
 void DeckActivity::drawEditorial() {
@@ -460,7 +480,7 @@ void DeckActivity::drawEditorial() {
   int base = kMargin + kNumeralCut.ascender - 10;
   put(r, kNumeralFontId, kNumeralCut, kMargin + 4, base, number);
   base += 18 + kItalicCut.cap;
-  const char* title = deck::kTitles[template_];
+  const char* title = shown(deck::kTitles[template_]);
   // The italic leans past its advance, so the large cut keeps clear of the rule.
   const int titleWidth = kSide - kMargin - 14;
   if (r.getTextWidth(kItalicFontId, title) <= titleWidth - 10) {
@@ -495,11 +515,11 @@ void DeckActivity::drawEditorial() {
   put(r, toybox::kTileFontId, kSmallCut, kMargin + 6, base, statusLine());
   if (static_cast<radio::State>(linkShown_) != radio::State::Linked) {
     base += 20;
-    put(r, toybox::kTileFontId, kSmallCut, kMargin + 6, base, "CÓMO ENLAZAR >");
+    put(r, toybox::kTileFontId, kSmallCut, kMargin + 6, base, lang::pick("HOW TO PAIR >", "CÓMO ENLAZAR >"));
   }
 
   char of[16];
-  std::snprintf(of, sizeof(of), "de %d", deck::kTemplateCount);
+  std::snprintf(of, sizeof(of), lang::pick("of %d", "de %d"), deck::kTemplateCount);
   put(r, kItalicSmallFontId, kItalicSmallCut, kMargin + 6, h - kMargin - 30, of);
   put(r, toybox::kTileFontId, kSmallCut, kMargin + 6, h - kMargin - 6, "DESLIZA");
   r.fillRect(kSide, kMargin, 3, h - 2 * kMargin, true);
@@ -524,11 +544,12 @@ void DeckActivity::drawEditorial() {
 
     const deck::Button& b = tpl.buttons[i];
     char text[48];
-    sentenceCase(b.label, text, sizeof(text));
+    sentenceCase(shown(b.label), text, sizeof(text));
     label(r, text, x + 16, y + 54, cellW - 18, ink);
 
     char said[32];
     deck::describe(b.on(os_), os_, said, sizeof(said));
+    englishKeys(said, sizeof(said));
     // Two lines at most: a third would run into a label that takes two.
     char lines[2][40];
     const int count = wrapWords(r, toybox::kTileFontId, said, cellW - 24, lines, 2);
@@ -550,7 +571,7 @@ void DeckActivity::drawTeclado() {
   r.fillRect(0, 0, w, h, true);
 
   // The strip: the program, then the computer, the link and the page.
-  put(r, toybox::kUiFontId, kBandCut, kKeyEdge + 2, 14 + kBandCut.cap, tpl.name, false);
+  put(r, toybox::kUiFontId, kBandCut, kKeyEdge + 2, 14 + kBandCut.cap, shown(tpl.name), false);
   char info[64];
   std::snprintf(info, sizeof(info), "%s  ·  %s  ·  %d/%d", osName(os_), statusLine(), template_ + 1,
                 deck::kTemplateCount);
@@ -577,14 +598,14 @@ void DeckActivity::drawTeclado() {
     const int inner = keyW - 16;
     int font = toybox::kButtonFontId;
     Cut cut = kKeyCut;
-    int count = wrapWords(r, font, b.label, inner, words, 2);
+    int count = wrapWords(r, font, shown(b.label), inner, words, 2);
     for (int n = 0; n < count; ++n) {
       if (r.getTextWidth(font, words[n]) > inner) {
         font = toybox::kTileFontId;
         cut = kSmallCut;
       }
     }
-    if (font == toybox::kTileFontId) count = wrapWords(r, font, b.label, inner, words, 2);
+    if (font == toybox::kTileFontId) count = wrapWords(r, font, shown(b.label), inner, words, 2);
     const int lead = cut.cap + 10;
     // One line sits where the first of two would, so the legends line up
     // along a row of keys.
@@ -595,6 +616,7 @@ void DeckActivity::drawTeclado() {
 
     char said[32];
     deck::describe(b.on(os_), os_, said, sizeof(said));
+    englishKeys(said, sizeof(said));
     char lines[2][40];
     const int chordLines = wrapWords(r, toybox::kTileFontId, said, inner, lines, 2);
     const int chordLead = kSmallCut.cap + 6;
@@ -614,7 +636,7 @@ void DeckActivity::drawIndice() {
   const deck::Template& tpl = deck::kTemplates[template_];
 
   r.fillRect(0, 0, w, kBand - 8, true);
-  put(r, toybox::kReadingBoldFontId, kBoldCut, kIndexEdge + 4, (kBand - 8 + kBoldCut.cap) / 2, deck::kTitles[template_],
+  put(r, toybox::kReadingBoldFontId, kBoldCut, kIndexEdge + 4, (kBand - 8 + kBoldCut.cap) / 2, shown(deck::kTitles[template_]),
       false);
   char info[64];
   std::snprintf(info, sizeof(info), "%s  ·  %s  ·  %d DE %d", osName(os_), statusLine(), template_ + 1,
@@ -637,7 +659,7 @@ void DeckActivity::drawIndice() {
 
     const deck::Button& b = tpl.buttons[i];
     char text[48];
-    sentenceCase(b.label, text, sizeof(text));
+    sentenceCase(shown(b.label), text, sizeof(text));
     const int inner = colW - 30;
     // On one line in the larger bold when it fits, in the smaller when it
     // does not, and on two lines only when neither holds it.
@@ -652,6 +674,7 @@ void DeckActivity::drawIndice() {
 
     char said[32];
     deck::describe(b.on(os_), os_, said, sizeof(said));
+    englishKeys(said, sizeof(said));
     // The label and its chord, centred in the row as one block.
     const int labelLead = cut.cap + 8;
     const int block = cut.cap + (count - 1) * labelLead + 12 + kSmallCut.cap;
@@ -671,23 +694,23 @@ void DeckActivity::drawHelp() {
   const int w = r.getScreenWidth();
   const int h = r.getScreenHeight();
   int base = kMargin + 20 + kItalicCut.cap;
-  put(r, kItalicFontId, kItalicCut, kMargin + 6, base, "Enlazar");
+  put(r, kItalicFontId, kItalicCut, kMargin + 6, base, lang::pick("Pair", "Enlazar"));
   base += 16;
   r.fillRect(kMargin + 6, base, kSide - kMargin - 20, 2, true);
   base += 28;
-  put(r, toybox::kTileFontId, kSmallCut, kMargin + 6, base, "SE LLAMA");
+  put(r, toybox::kTileFontId, kSmallCut, kMargin + 6, base, lang::pick("IT IS CALLED", "SE LLAMA"));
   base += 20;
   put(r, toybox::kTileFontId, kSmallCut, kMargin + 6, base, "STICKY");
   base += 20;
   put(r, toybox::kTileFontId, kSmallCut, kMargin + 6, base, linkLine(static_cast<radio::State>(linkShown_)));
-  put(r, toybox::kTileFontId, kSmallCut, kMargin + 6, h - kMargin - 6, "TOCA PARA VOLVER");
+  put(r, toybox::kTileFontId, kSmallCut, kMargin + 6, h - kMargin - 6, lang::pick("TAP TO GO BACK", "TOCA PARA VOLVER"));
   r.fillRect(kSide, kMargin, 3, h - 2 * kMargin, true);
 
-  static const char* const kSteps[] = {
-      "EN EL ORDENADOR, ABRE BLUETOOTH: EN EL MAC, AJUSTES DEL SISTEMA; EN WINDOWS, CONFIGURACIÓN.",
-      "ELIGE STICKY Y CONECTA. SOLO HACE FALTA LA PRIMERA VEZ; DESPUÉS SE ENLAZA SOLA AL ABRIR DECK O PRESENTER.",
-      "SI SALE STICKY O STICKY PRESENTER PERO NO CONECTA, OLVÍDALO EN EL ORDENADOR Y VUELVE AL PASO 2. PASA AL "
-      "GRABAR UNA IMAGEN NUEVA, QUE BORRA EL EMPAREJAMIENTO DE ESTE LADO."};
+  const char* const kSteps[] = {
+      lang::pick("ON THE COMPUTER, OPEN BLUETOOTH: ON A MAC, SYSTEM SETTINGS; ON WINDOWS, SETTINGS.", "EN EL ORDENADOR, ABRE BLUETOOTH: EN EL MAC, AJUSTES DEL SISTEMA; EN WINDOWS, CONFIGURACIÓN."),
+      lang::pick("CHOOSE STICKY AND CONNECT. ONLY THE FIRST TIME; AFTER THAT IT LINKS BY ITSELF WHEN YOU OPEN DECK OR PRESENTER.", "ELIGE STICKY Y CONECTA. SOLO HACE FALTA LA PRIMERA VEZ; DESPUÉS SE ENLAZA SOLA AL ABRIR DECK O PRESENTER."),
+      lang::pick("IF STICKY OR STICKY PRESENTER SHOWS BUT WON'T CONNECT, FORGET IT ON THE COMPUTER AND GO BACK TO STEP 2. IT HAPPENS AFTER FLASHING A NEW IMAGE, WHICH CLEARS THE PAIRING ON THIS SIDE.", "SI SALE STICKY O STICKY PRESENTER PERO NO CONECTA, OLVÍDALO EN EL ORDENADOR Y VUELVE AL PASO 2. PASA AL "
+      "GRABAR UNA IMAGEN NUEVA, QUE BORRA EL EMPAREJAMIENTO DE ESTE LADO.")};
   const int x = kSide + 34;
   const int textX = x + 64;
   const int width = w - textX - kMargin;
@@ -709,7 +732,7 @@ void DeckActivity::drawHelp() {
   forgetTop_ = h - kMargin - 64;
   r.drawRect(x, forgetTop_, w - x - kMargin, 56, 2, true);
   put(r, toybox::kTileFontId, kSmallCut, x + 18, forgetTop_ + 34,
-      forgotten_ ? "HECHO: LA STICKY YA NO RECUERDA NINGÚN ORDENADOR" : "OLVIDAR LOS ORDENADORES EN LA STICKY");
+      forgotten_ ? lang::pick("DONE: THE STICKY NO LONGER REMEMBERS ANY COMPUTER", "HECHO: LA STICKY YA NO RECUERDA NINGÚN ORDENADOR") : lang::pick("FORGET COMPUTERS ON THE STICKY", "OLVIDAR LOS ORDENADORES EN LA STICKY"));
 }
 
 void DeckActivity::render(RenderLock&&) {

@@ -25,12 +25,32 @@
 #include "../ui/ToyboxSerif.h"
 #include "../ui/ToyboxTheme.h"
 #include "HistoryStore.h"
+#include "../ui/Lang.h"
 
 namespace fui = freeink::ui;
 namespace lab = toyboxlab;
 namespace hs = history;
 
 namespace {
+
+const char* kindText(const hs::Kind kind) {
+  if (lang::spanish()) return hs::kindName(kind);
+  static const char* const kEn[3] = {"SCIENCE", "HISTORY", "CULTURE"};
+  const int k = static_cast<int>(kind);
+  return k >= 0 && k < 3 ? kEn[k] : hs::kindName(kind);
+}
+
+// "9 DECEMBER" or "9 DE DICIEMBRE".
+void dayText(const int month, const int day, char* out, const size_t cap) {
+  if (lang::spanish()) {
+    hs::dayLabel(month, day, out, cap);
+    return;
+  }
+  static const char* const kMonthsEn[12] = {"JANUARY", "FEBRUARY", "MARCH",     "APRIL",   "MAY",      "JUNE",
+                                            "JULY",    "AUGUST",   "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"};
+  std::snprintf(out, cap, "%d %s", day % 100, kMonthsEn[month >= 1 && month <= 12 ? month - 1 : 0]);
+}
+
 
 enum : fui::ActionId {
   ActionDayPrev = 1,
@@ -129,7 +149,7 @@ void HistoryActivity::startFetch() {
     ActivityResultHandler afterWifi = [this](const ActivityResult& result) {
       if (result.isCancelled) {
         step_ = Step::Idle;
-        showStatus("SIN WIFI", "LOS DIAS QUE YA SE BUSCARON SIGUEN EN LA TARJETA.", true);
+        showStatus(lang::pick("NO WI-FI", "SIN WIFI"), lang::pick("THE DAYS ALREADY FETCHED ARE STILL ON THE CARD.", "LOS DIAS QUE YA SE BUSCARON SIGUEN EN LA TARJETA."), true);
       } else {
         step_ = Step::Ready;
       }
@@ -154,7 +174,7 @@ void HistoryActivity::runFetch() {
   view_ = statusBack_;
   std::vector<hs::Event> fresh;
   if (!historystore::fetchDay(month_, day_, fresh)) {
-    showStatus("SIN RESPUESTA", "WIKIPEDIA NO HA CONTESTADO, O NO TIENE NADA PARA ESE DIA. PRUEBA MAS TARDE.", true);
+    showStatus(lang::pick("NO ANSWER", "SIN RESPUESTA"), lang::pick("WIKIPEDIA DID NOT ANSWER, OR HAS NOTHING FOR THAT DAY. TRY LATER.", "WIKIPEDIA NO HA CONTESTADO, O NO TIENE NADA PARA ESE DIA. PRUEBA MAS TARDE."), true);
     return;
   }
   events_.swap(fresh);
@@ -196,10 +216,10 @@ void HistoryActivity::loop() {
   }
   if (step_ == Step::Ready) {
     step_ = Step::Running;
-    statusHeadline_ = "BUSCANDO";
+    statusHeadline_ = lang::pick("SEARCHING", "BUSCANDO");
     char label[40];
-    hs::dayLabel(month_, day_, label, sizeof(label));
-    std::snprintf(statusDetail_, sizeof(statusDetail_), "%s. LA LISTA COMPLETA TARDA UN POCO.", label);
+    dayText(month_, day_, label, sizeof(label));
+    std::snprintf(statusDetail_, sizeof(statusDetail_), lang::pick("%s. THE FULL LIST TAKES A MOMENT.", "%s. LA LISTA COMPLETA TARDA UN POCO."), label);
     // The status frame must be on the panel before the fetch blocks.
     requestUpdateAndWait();
     return;
@@ -314,7 +334,7 @@ void HistoryActivity::route(const fui::ActionEvent& event) {
 }
 
 void HistoryActivity::buildDay(toybox::Screen& screen) {
-  lab::chrome(screen, "EFEMERIDES");
+  lab::chrome(screen, lang::pick("ON THIS DAY", "EFEMERIDES"));
   const int x = toybox::kMargin;
   const int inner = screen.device().width - x * 2;
   int y = toybox::kChromeHeight + 12;
@@ -324,22 +344,22 @@ void HistoryActivity::buildDay(toybox::Screen& screen) {
   const int side = 52;
   lab::button(screen, lab::rect(x, y, side, 48), "<", ActionDayPrev, 0, false, false);
   lab::button(screen, lab::rect(x + inner - side, y, side, 48), ">", ActionDayNext, 0, false, false);
-  hs::dayLabel(month_, day_, text, sizeof(text));
+  dayText(month_, day_, text, sizeof(text));
   lab::label(screen, lab::rect(x + side, y, inner - side * 2, 48), text, toybox::kUiFont, toybox::kUiCut);
   y += 48 + 12;
 
   const int footY = screen.device().height - kBottomReserve - kFootH - 6;
   if (events_.empty()) {
-    lab::label(screen, lab::rect(x, y + 60, inner, toybox::kDisplayCut.inkHeight), "SIN BUSCAR", toybox::kDisplayFont,
+    lab::label(screen, lab::rect(x, y + 60, inner, toybox::kDisplayCut.inkHeight), lang::pick("NOT FETCHED", "SIN BUSCAR"), toybox::kDisplayFont,
                toybox::kDisplayCut, fui::TextAlign::Left);
     lab::paragraph(screen, x, y + 60 + toybox::kDisplayCut.inkHeight + 22, inner,
                    thisYear_ == 0
-                       ? "EL RELOJ NO ESTA EN HORA, ASI QUE NO SE QUE DIA ES HOY: ELIGE EL DIA CON LAS FLECHAS. "
-                         "LO QUE SE BUSCA SE QUEDA EN LA TARJETA."
-                       : "TOCA BUSCAR PARA TRAER DE WIKIPEDIA LO QUE PASO UN DIA COMO ESTE. LO QUE SE BUSCA SE "
-                         "QUEDA EN LA TARJETA.",
+                       ? lang::pick("THE CLOCK IS NOT SET, SO TODAY IS UNKNOWN: PICK THE DAY WITH THE ARROWS. WHAT IS FETCHED STAYS ON THE CARD.", "EL RELOJ NO ESTA EN HORA, ASI QUE NO SE QUE DIA ES HOY: ELIGE EL DIA CON LAS FLECHAS. "
+                         "LO QUE SE BUSCA SE QUEDA EN LA TARJETA.")
+                       : lang::pick("TAP FETCH TO BRING FROM WIKIPEDIA WHAT HAPPENED ON A DAY LIKE THIS. WHAT IS FETCHED STAYS ON THE CARD.", "TOCA BUSCAR PARA TRAER DE WIKIPEDIA LO QUE PASO UN DIA COMO ESTE. LO QUE SE BUSCA SE "
+                         "QUEDA EN LA TARJETA."),
                    5);
-    lab::button(screen, lab::rect(x, footY, inner, kFootH), "BUSCAR", ActionFetch, 0, true, false);
+    lab::button(screen, lab::rect(x, footY, inner, kFootH), lang::pick("FETCH", "BUSCAR"), ActionFetch, 0, true, false);
     return;
   }
 
@@ -352,16 +372,16 @@ void HistoryActivity::buildDay(toybox::Screen& screen) {
     const int cy = y + k * (cardH + gap);
     renderer.drawRoundedRect(x, cy, inner, cardH, 2, 12, true);
     // The kind on a black tab in the frame's corner.
-    const int tabW = renderer.getTextWidth(toybox::kTileFontId, hs::kindName(kind)) + 20;
+    const int tabW = renderer.getTextWidth(toybox::kTileFontId, kindText(kind)) + 20;
     renderer.fillRoundedRect(x, cy, tabW, 26, 12, Color::Black);
     renderer.fillRect(x + tabW - 12, cy, 12, 26, true);
     renderer.fillRect(x, cy + 13, 12, 13, true);
     renderer.drawText(
         toybox::kTileFontId, x + 10,
         cy + (26 - toybox::kTileCut.inkHeight) / 2 - (toybox::kTileCut.ascender - toybox::kTileCut.inkHeight),
-        hs::kindName(kind), false);
+        kindText(kind), false);
     if (index < 0) {
-      lab::caption(screen, x, cy + cardH / 2, inner, "NADA ESE DIA", fui::TextAlign::Center, fui::Color::DarkGray);
+      lab::caption(screen, x, cy + cardH / 2, inner, lang::pick("NOTHING THAT DAY", "NADA ESE DIA"), fui::TextAlign::Center, fui::Color::DarkGray);
       continue;
     }
     const hs::Event& e = events_[static_cast<size_t>(index)];
@@ -387,7 +407,7 @@ void HistoryActivity::buildDay(toybox::Screen& screen) {
   }
 
   const int third = (inner - 6 * 3) / 4;
-  static constexpr const char* kShort[4] = {"TODO", "CIENCIA", "HISTORIA", "CULTURA"};
+  const char* const kShort[4] = {lang::pick("ALL", "TODO"), lang::pick("SCIENCE", "CIENCIA"), lang::pick("HISTORY", "HISTORIA"), lang::pick("CULTURE", "CULTURA")};
   for (int i = 0; i < 4; ++i) {
     lab::button(screen, lab::rect(x + i * (third + 6), footY, third, kFootH), kShort[i], ActionKind, i - 1);
   }
@@ -395,8 +415,8 @@ void HistoryActivity::buildDay(toybox::Screen& screen) {
 
 void HistoryActivity::buildList(toybox::Screen& screen) {
   char title[40];
-  hs::dayLabel(month_, day_, title, sizeof(title));
-  lab::chrome(screen, filter_ < 0 ? "TODO" : hs::kindName(static_cast<hs::Kind>(filter_)));
+  dayText(month_, day_, title, sizeof(title));
+  lab::chrome(screen, filter_ < 0 ? lang::pick("ALL", "TODO") : kindText(static_cast<hs::Kind>(filter_)));
   const int x = toybox::kMargin;
   const int inner = screen.device().width - x * 2;
   const int footY = screen.device().height - kBottomReserve - kFootH - 6;
@@ -420,13 +440,13 @@ void HistoryActivity::buildList(toybox::Screen& screen) {
     screen.button(open, lab::rect(x, y, inner, rowH - 2));
     hs::yearLabel(e.year, text, sizeof(text));
     lab::value(screen, x, y + 8, inner, text);
-    lab::caption(screen, x, y + 12, inner, hs::kindName(e.kind), fui::TextAlign::Right, fui::Color::DarkGray);
+    lab::caption(screen, x, y + 12, inner, kindText(e.kind), fui::TextAlign::Right, fui::Color::DarkGray);
     const int textY = y + 8 + toybox::kUiCut.inkHeight + 6;
     toyboxserif::draw(renderer, kBodyFont, 26, x, textY, inner, e.text.c_str(), (y + rowH - 6 - textY) / 26);
     y += rowH;
     lab::box(screen, x, y - 3, inner, 1, fui::Paint::dither(fui::Color::DarkGray));
   }
-  if (count == 0) lab::caption(screen, x, y + 60, inner, "NADA DE ESTO ESE DIA.", fui::TextAlign::Center);
+  if (count == 0) lab::caption(screen, x, y + 60, inner, lang::pick("NONE OF THIS THAT DAY.", "NADA DE ESTO ESE DIA."), fui::TextAlign::Center);
 
   const int side = 56;
   lab::button(screen, lab::rect(x, footY, side, kFootH), "<", ActionPagePrev, 0, false, false);
@@ -441,12 +461,12 @@ void HistoryActivity::buildList(toybox::Screen& screen) {
 void HistoryActivity::buildEvent(toybox::Screen& screen) {
   if (open_ < 0 || open_ >= static_cast<int>(events_.size())) return;
   const hs::Event& e = events_[static_cast<size_t>(open_)];
-  lab::chrome(screen, hs::kindName(e.kind));
+  lab::chrome(screen, kindText(e.kind));
   const int x = toybox::kMargin;
   const int inner = screen.device().width - x * 2;
   int y = toybox::kChromeHeight + 24;
   char text[64];
-  hs::dayLabel(month_, day_, text, sizeof(text));
+  dayText(month_, day_, text, sizeof(text));
   lab::caption(screen, x, y, inner, text, fui::TextAlign::Left, fui::Color::DarkGray);
   y += toybox::kTileCut.inkHeight + 10;
   hs::yearLabel(e.year, text, sizeof(text));
@@ -454,7 +474,7 @@ void HistoryActivity::buildEvent(toybox::Screen& screen) {
   y += (e.year >= 0 ? toybox::kHugeCut.ascender : toybox::kLargeCut.ascender) + 14;
   if (thisYear_ > 0 && e.year > 0 && thisYear_ > e.year) {
     // In the serif: the pixel face has no letter for the year's word.
-    std::snprintf(text, sizeof(text), "Hace %d a\xC3\xB1os", (thisYear_ - e.year) % 100000);
+    std::snprintf(text, sizeof(text), lang::pick("%d years ago", "Hace %d a\xC3\xB1os"), (thisYear_ - e.year) % 100000);
     renderer.drawText(toybox::kReadingBoldSmallFontId, x, y + 2, text, true);
     y += 40;
   }
@@ -466,7 +486,7 @@ void HistoryActivity::buildEvent(toybox::Screen& screen) {
 }
 
 void HistoryActivity::buildStatus(toybox::Screen& screen) {
-  lab::chrome(screen, "EFEMERIDES");
+  lab::chrome(screen, lang::pick("ON THIS DAY", "EFEMERIDES"));
   const int x = toybox::kMargin;
   const int inner = screen.device().width - x * 2;
   const int y = screen.device().height / 2 - 90;

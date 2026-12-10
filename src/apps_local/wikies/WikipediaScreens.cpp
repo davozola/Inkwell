@@ -4,6 +4,7 @@
 #include <cstring>
 
 #include "../ui/ToyboxIcons.h"
+#include "../ui/Lang.h"
 
 // The home is "reading first", chosen from three rendered arrangements
 // (docs/apps/wikipedia-plan.md, "After the second critic"): the keyboard rises
@@ -225,7 +226,7 @@ fui::Rect drawField(toybox::Screen& screen, const SearchModel& model, const bool
   const int16_t right = static_cast<int16_t>(clear ? 52 + 4 : 12);
   const fui::Rect text = field.inset(fui::Insets{0, right, 0, 12});
   if (empty) {
-    drawLabel(screen, text, "BUSCAR EN WIKIPEDIA", toybox::kSmallFont, fui::TextAlign::Left, toybox::kButtonCut);
+    drawLabel(screen, text, lang::pick("SEARCH WIKIPEDIA", "BUSCAR EN WIKIPEDIA"), toybox::kSmallFont, fui::TextAlign::Left, toybox::kButtonCut);
   } else {
     drawLine(screen, text, model.query, toybox::kBodyFont);
   }
@@ -249,7 +250,7 @@ void drawResults(toybox::Screen& screen, const SearchModel& model, int16_t y, co
     drawProse(screen,
               fui::Rect{static_cast<int16_t>(body.x + kMargin), static_cast<int16_t>(y + 12),
                         static_cast<int16_t>(body.width - kMargin * 2), 60},
-              "Ningún artículo con ese nombre.");
+              lang::pick("No article with that name.", "Ningún artículo con ese nombre."));
   }
   // The list looks complete when it is not ("Where did Tokyo go?"): when
   // there are more matches than the panel holds, the last line says so,
@@ -313,7 +314,7 @@ void drawCountLine(toybox::Screen& screen, const int16_t bottom, const char* tex
     drawLabel(screen,
               fui::Rect{static_cast<int16_t>(body.x + kMargin), static_cast<int16_t>(top + kCountLine - 4),
                         static_cast<int16_t>(body.width - kMargin * 2), static_cast<int16_t>(kDoorLine - 4)},
-              "TOCA PARA VER O BORRAR", toybox::kSmallFont, fui::TextAlign::Center, toybox::kButtonCut);
+              lang::pick("TAP TO VIEW OR DELETE", "TOCA PARA VER O BORRAR"), toybox::kSmallFont, fui::TextAlign::Center, toybox::kButtonCut);
     screen.frame().hit(row, ActionSaved);
   }
 }
@@ -349,7 +350,7 @@ void buildSearch(toybox::Screen& screen, const SearchModel& model) {
     // The card: filled, the loudest thing on the page, when there is an
     // article to go back to. Dimmed, not gone, when there is none yet, so the
     // page keeps its shape from the first open on.
-    const char* title = model.continueTitle ? model.continueTitle : "Abre un artículo y te esperará aquí.";
+    const char* title = model.continueTitle ? model.continueTitle : lang::pick("Open an article and it will wait for you here.", "Abre un artículo y te esperará aquí.");
     const TitleFit fit = fitTitle(screen, static_cast<int16_t>(inner - 28), title, toybox::kBodyFont);
     const int16_t textHeight = static_cast<int16_t>(fit.lines * screen.target().lineHeight(toybox::kBodyFont));
     const fui::Rect card{static_cast<int16_t>(body.x + kMargin), y, inner,
@@ -360,7 +361,7 @@ void buildSearch(toybox::Screen& screen, const SearchModel& model) {
       screen.target().fill(card,
                            live ? fui::Paint::solid(fui::Color::Black) : fui::Paint::dither(fui::Color::LightGray));
       drawLabel(screen, fui::Rect{static_cast<int16_t>(card.x + 14), static_cast<int16_t>(card.y + 12), 220, 24},
-                "CONTINUAR", toybox::kSmallFont, fui::TextAlign::Left, toybox::kButtonCut, ink);
+                lang::pick("CONTINUE", "CONTINUAR"), toybox::kSmallFont, fui::TextAlign::Left, toybox::kButtonCut, ink);
       if (live && model.continuePage > 0) {
         // Where it lands, so the card says what it does before it is pressed.
         char page[24];
@@ -384,8 +385,8 @@ void buildSearch(toybox::Screen& screen, const SearchModel& model) {
     const fui::Rect second{static_cast<int16_t>(box.right() + toybox::kGutter), y,
                            static_cast<int16_t>(inner - half - toybox::kGutter), 52};
     if (box.bottom() <= list) {
-      drawAction(screen, box, "AL AZAR", ActionRandom, false);
-      drawAction(screen, second, "DESCUBRIR", ActionDiscover, false);
+      drawAction(screen, box, lang::pick("RANDOM", "AL AZAR"), ActionRandom, false);
+      drawAction(screen, second, lang::pick("DISCOVER", "DESCUBRIR"), ActionDiscover, false);
     }
     y = static_cast<int16_t>(box.bottom() + 20);
   }
@@ -431,7 +432,7 @@ void buildArticleFooter(toybox::Screen& screen, const ArticleFooterModel& model)
 }
 
 int buildContents(toybox::Screen& screen, const ContentsModel& model) {
-  chrome(screen, model.title, "CERRAR", ActionClose, false, true);
+  chrome(screen, model.title, lang::pick("CLOSE", "CERRAR"), ActionClose, false, true);
   const fui::Rect body = screen.body();
   int16_t y = static_cast<int16_t>(body.y + 8);
   // Room for the window line under the rows.

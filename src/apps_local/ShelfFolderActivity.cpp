@@ -1,5 +1,7 @@
 #include "ShelfFolderActivity.h"
 
+#include "ShelfEnglish.h"
+
 #include <FreeInkUIIcon.h>
 #include <InflateReader.h>
 #include <Logging.h>
@@ -147,7 +149,7 @@ void ShelfFolderActivity::buildPage(const int first, const int count) {
       items[i].actionValue = -1;
       continue;
     }
-    items[i].label = self.items[item].title;
+    items[i].label = shelf::titleOf(self.items[item]);
     icons[i] = self.items[item].icon;
     checks[i] = !shelf::isHidden(folder, item);
     stars[i] = shelf::isFavourite(folder, item);
@@ -505,9 +507,9 @@ void ShelfFolderActivity::render(RenderLock&&) {
   if (!choosing && sheetItem >= 0 && sheetItem < self.count) {
     const shelf::Item& item = self.items[sheetItem];
     shelfcat::SheetModel sheet;
-    sheet.title = item.title;
-    sheet.about = item.about;
-    sheet.kind = self.tabs[item.category];
+    sheet.title = shelf::titleOf(item);
+    sheet.about = shelf::aboutOf(item);
+    sheet.kind = shelf::tabName(self.tabs[item.category]);
     sheet.online = item.online;
     sheet.favourite = shelf::isFavourite(folder, sheetItem);
     sheet.picture = sheetPicture.get();
@@ -522,8 +524,8 @@ void ShelfFolderActivity::render(RenderLock&&) {
     for (int i = 0; i < onThisPage && i < shelfcat::kRowsPerPage; ++i) {
       const int item = itemAtRow(first + i);
       if (item < 0) continue;
-      rows[i].title = self.items[item].title;
-      rows[i].blurb = self.items[item].blurb;
+      rows[i].title = shelf::titleOf(self.items[item]);
+      rows[i].blurb = shelf::blurbOf(self.items[item]);
       rows[i].icon = self.items[item].icon;
       rows[i].star = stars[i];
       rows[i].value = static_cast<int16_t>(first + i);
@@ -531,7 +533,9 @@ void ShelfFolderActivity::render(RenderLock&&) {
     shelfcat::ListModel list;
     list.title = shouted;
     list.mark = self.mark;
-    list.kinds = self.tabs;
+    const char* kinds[12];
+    for (int k = 0; k < self.tabCount && k < 12; ++k) kinds[k] = shelf::tabName(self.tabs[k]);
+    list.kinds = kinds;
     list.kindCount = self.tabCount;
     list.tab = tab;
     list.rows = rows;

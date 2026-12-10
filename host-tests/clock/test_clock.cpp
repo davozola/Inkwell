@@ -97,6 +97,37 @@ int main() {
         "months");
   for (int f = 0; f < kFaces; ++f) check(faceName(f)[0] != 0, "faces are named", f);
 
+  // English, as a word clock says it: letters and spaces only, for the type.
+  setEnglish(true);
+  check(says(10, 0, "it is", "ten", "exactly") && says(9, 25, "it is", "twenty five", "past nine"), "english past");
+  check(says(9, 45, "it is", "quarter", "to ten") && says(23, 30, "it is", "half", "past eleven") &&
+            says(12, 59, "it is", "one", "to one"),
+        "english to and half");
+  {
+    char got[96];
+    longTimeEs(23, 57, got, sizeof(got));
+    check(!std::strcmp(got, "fifty seven minutes past eleven at night"), "english long time");
+    for (int h = 0; h < 24; ++h) {
+      for (int m = 0; m < 60; ++m) {
+        const Said w = saidEs(h, m);
+        longTimeEs(h, m, got, sizeof(got));
+        bool plain = true;
+        for (const char* t : {w.lead, w.hour, static_cast<const char*>(w.tail), static_cast<const char*>(got)}) {
+          for (const char* c = t; *c; ++c) plain = plain && ((*c >= 'a' && *c <= 'z') || *c == ' ');
+        }
+        check(plain, "english words are letters and spaces", h * 100 + m);
+      }
+    }
+    char ord[24];
+    ordinalEn(21, ord, sizeof(ord));
+    check(!std::strcmp(ord, "twenty first"), "ordinal");
+  }
+  check(!std::strcmp(weekdayLong(3, false), "wednesday") && !std::strcmp(monthLong(12), "december") &&
+            !std::strcmp(weekdayEs(0), "SUN") && !std::strcmp(monthEs(8), "AUG"),
+        "english names");
+  setEnglish(false);
+  check(!std::strcmp(weekdayLong(3, true), "MIÉRCOLES"), "back to spanish");
+
   if (failures == 0) std::printf("clock: all tests passed\n");
   return failures == 0 ? 0 : 1;
 }

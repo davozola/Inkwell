@@ -55,9 +55,108 @@ constexpr const char* kTens[6] = {"", "", "", "treinta", "cuarenta", "cincuenta"
 constexpr const char* kHourNames[12] = {"doce", "una",   "dos",  "tres",  "cuatro", "cinco",
                                         "seis", "siete", "ocho", "nueve", "diez",   "once"};
 
+constexpr const char* kUnitsEn[20] = {"zero",    "one",     "two",       "three",    "four",
+                                      "five",    "six",     "seven",     "eight",    "nine",
+                                      "ten",     "eleven",  "twelve",    "thirteen", "fourteen",
+                                      "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"};
+constexpr const char* kTensEn[6] = {"", "", "twenty", "thirty", "forty", "fifty"};
+constexpr const char* kHourNamesEn[12] = {"twelve", "one",   "two",   "three", "four", "five",
+                                          "six",    "seven", "eight", "nine",  "ten",  "eleven"};
+
+bool gEnglish = false;
+
+void numberEn(int n, char* out, const size_t cap) {
+  if (n < 0) n = 0;
+  if (n > 59) n = 59;
+  if (n < 20) {
+    std::snprintf(out, cap, "%s", kUnitsEn[n]);
+  } else if (n % 10 == 0) {
+    std::snprintf(out, cap, "%s", kTensEn[n / 10]);
+  } else {
+    std::snprintf(out, cap, "%s %s", kTensEn[n / 10], kUnitsEn[n % 10]);
+  }
+}
+
+const char* partOfDayEn(const int h24) {
+  return h24 < 6 ? "in the small hours" : h24 < 12 ? "in the morning" : h24 < 18 ? "in the afternoon"
+                                                    : h24 < 21               ? "in the evening"
+                                                                             : "at night";
+}
+
+// As a word clock says it, in English: "it is" / "nine" / "exactly", or
+// "it is" / "twenty five" / "past nine", "it is" / "quarter" / "to ten". No
+// apostrophes or hyphens: the faces' type carries letters and spaces only.
+Said saidEn(const int hour, const int minute) {
+  static char count[24];
+  Said said;
+  said.lead = "it is";
+  const int m = minute < 0 ? 0 : (minute > 59 ? 59 : minute);
+  const bool toward = m > 30;
+  const int h = (((hour + (toward ? 1 : 0)) % 12) + 12) % 12;
+  const int n = toward ? 60 - m : m;
+  if (n == 0) {
+    said.hour = kHourNamesEn[h];
+    std::snprintf(said.tail, sizeof(said.tail), "exactly");
+    return said;
+  }
+  if (n == 15) {
+    std::snprintf(count, sizeof(count), "quarter");
+  } else if (n == 30) {
+    std::snprintf(count, sizeof(count), "half");
+  } else {
+    numberEn(n, count, sizeof(count));
+  }
+  said.hour = count;
+  std::snprintf(said.tail, sizeof(said.tail), "%s %s", toward ? "to" : "past", kHourNamesEn[h]);
+  return said;
+}
+
+void longTimeEn(const int hour, const int minute, char* out, const size_t cap) {
+  const int m = minute < 0 ? 0 : (minute > 59 ? 59 : minute);
+  const int h24 = ((hour % 24) + 24) % 24;
+  const char* part = partOfDayEn(h24);
+  const char* name = kHourNamesEn[h24 % 12];
+  if (m == 0) {
+    std::snprintf(out, cap, "exactly %s %s", name, part);
+  } else if (m == 15) {
+    std::snprintf(out, cap, "quarter past %s %s", name, part);
+  } else if (m == 30) {
+    std::snprintf(out, cap, "half past %s %s", name, part);
+  } else {
+    char number[24];
+    numberEn(m, number, sizeof(number));
+    std::snprintf(out, cap, "%s %s past %s %s", number, m == 1 ? "minute" : "minutes", name, part);
+  }
+}
+
 }  // namespace
 
+void setEnglish(const bool english) { gEnglish = english; }
+bool english() { return gEnglish; }
+
+void ordinalEn(int n, char* out, const size_t cap) {
+  static const char* const kOrd[20] = {"zeroth",    "first",     "second",      "third",      "fourth",
+                                       "fifth",     "sixth",     "seventh",     "eighth",     "ninth",
+                                       "tenth",     "eleventh",  "twelfth",     "thirteenth", "fourteenth",
+                                       "fifteenth", "sixteenth", "seventeenth", "eighteenth", "nineteenth"};
+  if (n < 0) n = 0;
+  if (n > 31) n = 31;
+  if (n < 20) {
+    std::snprintf(out, cap, "%s", kOrd[n]);
+  } else if (n == 20) {
+    std::snprintf(out, cap, "twentieth");
+  } else if (n == 30) {
+    std::snprintf(out, cap, "thirtieth");
+  } else {
+    std::snprintf(out, cap, "%s %s", n < 30 ? "twenty" : "thirty", kOrd[n % 10]);
+  }
+}
+
 void numberEs(int n, char* out, const size_t cap) {
+  if (gEnglish) {
+    numberEn(n, out, cap);
+    return;
+  }
   if (n < 0) n = 0;
   if (n > 59) n = 59;
   if (n < 30) {
@@ -70,6 +169,7 @@ void numberEs(int n, char* out, const size_t cap) {
 }
 
 Said saidEs(const int hour, const int minute) {
+  if (gEnglish) return saidEn(hour, minute);
   Said said;
   const int m = minute < 0 ? 0 : (minute > 59 ? 59 : minute);
   // Past the half the hour named is the next one, and the minutes count down.
@@ -95,6 +195,10 @@ Said saidEs(const int hour, const int minute) {
 }
 
 void longTimeEs(const int hour, const int minute, char* out, const size_t cap) {
+  if (gEnglish) {
+    longTimeEn(hour, minute, out, cap);
+    return;
+  }
   const int m = minute < 0 ? 0 : (minute > 59 ? 59 : minute);
   const int h24 = ((hour % 24) + 24) % 24;
   const int h = h24 % 12;
@@ -137,24 +241,38 @@ int isoWeek(const int year, const int yearDay, const int weekday) {
 const char* weekdayLong(const int weekday, const bool capitals) {
   static const char* const kLower[7] = {"domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"};
   static const char* const kUpper[7] = {"DOMINGO", "LUNES", "MARTES", "MIÉRCOLES", "JUEVES", "VIERNES", "SÁBADO"};
+  static const char* const kLowerEn[7] = {"sunday",   "monday", "tuesday", "wednesday",
+                                          "thursday", "friday", "saturday"};
+  static const char* const kUpperEn[7] = {"SUNDAY",   "MONDAY", "TUESDAY", "WEDNESDAY",
+                                          "THURSDAY", "FRIDAY", "SATURDAY"};
+  if (gEnglish) return (capitals ? kUpperEn : kLowerEn)[((weekday % 7) + 7) % 7];
   return (capitals ? kUpper : kLower)[((weekday % 7) + 7) % 7];
 }
 
 const char* weekdayShort(const int weekday, const bool capitals) {
   static const char* const kLower[7] = {"dom", "lun", "mar", "mié", "jue", "vie", "sáb"};
   static const char* const kUpper[7] = {"DOM", "LUN", "MAR", "MIÉ", "JUE", "VIE", "SÁB"};
+  static const char* const kLowerEn[7] = {"sun", "mon", "tue", "wed", "thu", "fri", "sat"};
+  static const char* const kUpperEn[7] = {"SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"};
+  if (gEnglish) return (capitals ? kUpperEn : kLowerEn)[((weekday % 7) + 7) % 7];
   return (capitals ? kUpper : kLower)[((weekday % 7) + 7) % 7];
 }
 
 const char* monthLong(const int month) {
   static const char* const kMonths[12] = {"enero", "febrero", "marzo",      "abril",   "mayo",      "junio",
                                           "julio", "agosto",  "septiembre", "octubre", "noviembre", "diciembre"};
+  static const char* const kMonthsEn[12] = {"january", "february", "march",     "april",   "may",      "june",
+                                            "july",    "august",   "september", "october", "november", "december"};
+  if (gEnglish) return kMonthsEn[month < 1 ? 0 : (month > 12 ? 11 : month - 1)];
   return kMonths[month < 1 ? 0 : (month > 12 ? 11 : month - 1)];
 }
 
 const char* monthShort(const int month, const bool capitals) {
   static const char* const kLower[12] = {"ene", "feb", "mar", "abr", "may", "jun",
                                          "jul", "ago", "sep", "oct", "nov", "dic"};
+  static const char* const kLowerEn[12] = {"jan", "feb", "mar", "apr", "may", "jun",
+                                           "jul", "aug", "sep", "oct", "nov", "dec"};
+  if (gEnglish && !capitals) return kLowerEn[month < 1 ? 0 : (month > 12 ? 11 : month - 1)];
   return capitals ? monthEs(month) : kLower[month < 1 ? 0 : (month > 12 ? 11 : month - 1)];
 }
 
@@ -165,12 +283,17 @@ const char* monthRoman(const int month) {
 
 const char* weekdayEs(const int weekday) {
   static const char* const kDays[7] = {"DOM", "LUN", "MAR", "MIE", "JUE", "VIE", "SAB"};
+  static const char* const kDaysEn[7] = {"SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"};
+  if (gEnglish) return kDaysEn[((weekday % 7) + 7) % 7];
   return kDays[((weekday % 7) + 7) % 7];
 }
 
 const char* monthEs(const int month) {
   static const char* const kMonths[12] = {"ENE", "FEB", "MAR", "ABR", "MAY", "JUN",
                                           "JUL", "AGO", "SEP", "OCT", "NOV", "DIC"};
+  static const char* const kMonthsEn[12] = {"JAN", "FEB", "MAR", "APR", "MAY", "JUN",
+                                            "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"};
+  if (gEnglish) return kMonthsEn[month < 1 ? 0 : (month > 12 ? 11 : month - 1)];
   return kMonths[month < 1 ? 0 : (month > 12 ? 11 : month - 1)];
 }
 

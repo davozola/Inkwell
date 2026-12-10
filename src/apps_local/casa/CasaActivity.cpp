@@ -14,11 +14,18 @@
 #include "../ui/ToyboxLab.h"
 #include "../ui/ToyboxTheme.h"
 #include "CasaStore.h"
+#include "../ui/Lang.h"
 
 namespace fui = freeink::ui;
 namespace lab = toyboxlab;
 
 namespace {
+
+const char* airLabel(const casa::Air air) {
+  if (lang::spanish()) return casa::airEs(air);
+  return air == casa::Air::Dry ? "DRY AIR" : (air == casa::Air::Humid ? "VERY HUMID" : "COMFORTABLE");
+}
+
 
 enum : fui::ActionId {
   ActionSleepLogging = 1,
@@ -121,7 +128,7 @@ void CasaActivity::plot(toybox::Screen& screen, const int x, const int y, const 
   char b[40];
 
   // The title, and the day's low and high beside it.
-  lab::caption(screen, x, y, w, humidity ? "HUMEDAD 24 H" : "TEMPERATURA 24 H", fui::TextAlign::Left,
+  lab::caption(screen, x, y, w, humidity ? lang::pick("HUMIDITY 24 H", "HUMEDAD 24 H") : lang::pick("TEMPERATURE 24 H", "TEMPERATURA 24 H"), fui::TextAlign::Left,
                fui::Color::DarkGray);
   if (range.count > 0) {
     if (humidity) {
@@ -180,7 +187,7 @@ void CasaActivity::plot(toybox::Screen& screen, const int x, const int y, const 
 
   if (range.count < 2) {
     lab::paragraph(screen, px + 12, top + ph / 2 - toybox::kTileCut.lineHeight - 6, pw - 24,
-                   "TODAVIA NO HAY UN DIA QUE DIBUJAR. LA LINEA CRECE CON CADA LECTURA.", 2);
+                   lang::pick("NO DAY TO DRAW YET. THE LINE GROWS WITH EACH READING.", "TODAVIA NO HAY UN DIA QUE DIBUJAR. LA LINEA CRECE CON CADA LECTURA."), 2);
     return;
   }
 
@@ -212,7 +219,7 @@ void CasaActivity::plot(toybox::Screen& screen, const int x, const int y, const 
 }
 
 void CasaActivity::buildPage(toybox::Screen& screen) {
-  lab::chrome(screen, "CASA");
+  lab::chrome(screen, lang::pick("ROOM", "CASA"));
   const int width = screen.device().width;
   const int x = toybox::kMargin;
   const int inner = width - x * 2;
@@ -222,19 +229,19 @@ void CasaActivity::buildPage(toybox::Screen& screen) {
 
   int y = 96;
   if (!hasNow_) {
-    lab::label(screen, lab::rect(x, y + 60, inner, toybox::kDisplayCut.inkHeight), "SIN SENSOR", toybox::kDisplayFont,
+    lab::label(screen, lab::rect(x, y + 60, inner, toybox::kDisplayCut.inkHeight), lang::pick("NO SENSOR", "SIN SENSOR"), toybox::kDisplayFont,
                toybox::kDisplayCut, fui::TextAlign::Left);
     lab::paragraph(screen, x, y + 60 + toybox::kDisplayCut.inkHeight + 22, inner,
-                   "EL SENSOR DE TEMPERATURA NO HA CONTESTADO. SAL Y VUELVE A ENTRAR; SI SIGUE ASI, ESTA PLACA NO LO "
-                   "TIENE.",
+                   lang::pick("THE TEMPERATURE SENSOR DID NOT ANSWER. LEAVE AND COME BACK; IF IT STAYS LIKE THIS, THIS BOARD DOES NOT HAVE ONE.", "EL SENSOR DE TEMPERATURA NO HA CONTESTADO. SAL Y VUELVE A ENTRAR; SI SIGUE ASI, ESTA PLACA NO LO "
+                   "TIENE."),
                    4);
     return;
   }
 
   // Now: the temperature large on the left, the humidity on the right.
   const int half = inner / 2;
-  lab::caption(screen, x, y, half, "TEMPERATURA", fui::TextAlign::Left, fui::Color::DarkGray);
-  lab::caption(screen, x + half + 30, y, half - 30, "HUMEDAD", fui::TextAlign::Left, fui::Color::DarkGray);
+  lab::caption(screen, x, y, half, lang::pick("TEMPERATURE", "TEMPERATURA"), fui::TextAlign::Left, fui::Color::DarkGray);
+  lab::caption(screen, x + half + 30, y, half - 30, lang::pick("HUMIDITY", "HUMEDAD"), fui::TextAlign::Left, fui::Color::DarkGray);
   y += toybox::kTileCut.inkHeight + 16;
   // The large cut has no slot of its own in this frame, so it is drawn straight.
   const int base = y - (toybox::kLargeCut.ascender - toybox::kLargeCut.inkHeight);
@@ -248,9 +255,9 @@ void CasaActivity::buildPage(toybox::Screen& screen) {
   // Under them: how the air is, where it would bead, and the last hour.
   const float temp = static_cast<float>(now_.tempCenti) / 100.0f;
   const float hum = static_cast<float>(now_.humCenti) / 100.0f;
-  lab::value(screen, x, y, half + 20, casa::airEs(casa::airOf(hum)));
+  lab::value(screen, x, y, half + 20, airLabel(casa::airOf(hum)));
   casa::formatTenths(static_cast<int>(casa::dewPoint(temp, hum) * 100.0f), a, sizeof(a));
-  std::snprintf(b, sizeof(b), "ROCIO %s", a);
+  std::snprintf(b, sizeof(b), lang::pick("DEW POINT %s", "ROCIO %s"), a);
   lab::value(screen, x + half + 30, y, half - 30, b);
   y += toybox::kUiCut.inkHeight + 12;
   int dt = 0;
@@ -259,7 +266,7 @@ void CasaActivity::buildPage(toybox::Screen& screen) {
     casa::formatTenths(dt < 0 ? -dt : dt, a, sizeof(a));
     const int dhWhole = (dh < 0 ? -dh + 50 : dh + 50) / 100;
     // The sign of what is printed, so a fall too small to show is not "-0.0".
-    std::snprintf(b, sizeof(b), "EN UNA HORA  %s%s  Y  %s%d%%", tenthsOf(dt) < 0 ? "-" : "+", a,
+    std::snprintf(b, sizeof(b), lang::pick("IN AN HOUR  %s%s  AND  %s%d%%", "EN UNA HORA  %s%s  Y  %s%d%%"), tenthsOf(dt) < 0 ? "-" : "+", a,
                   dh < 0 && dhWhole > 0 ? "-" : "+", dhWhole);
     lab::caption(screen, x, y, inner, b, fui::TextAlign::Left, fui::Color::DarkGray);
   }

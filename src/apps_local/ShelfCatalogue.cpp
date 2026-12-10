@@ -9,6 +9,7 @@
 #include "ShelfScreen.h"
 #include "ShelfShots.h"
 #include "ui/ExtraIcons.h"
+#include "ui/Lang.h"
 #include "ui/Toybox.h"
 #include "ui/ToyboxFonts.h"
 #include "ui/ToyboxFormat.h"
@@ -87,7 +88,7 @@ void drawList(toybox::Screen& screen, GfxRenderer& renderer, const ListModel& mo
   const int tabW = (inner - kTabGap * (perRow - 1)) / perRow;
   int y = toybox::kChromeHeight + 8;
   for (int i = 0; i < tabs; ++i) {
-    const char* name = i == 0 ? kHomeTab : (i == tabs - 1 ? kAllTab : model.kinds[i - 1]);
+    const char* name = i == 0 ? kHomeTab : (i == tabs - 1 ? lang::pick("ALL", kAllTab) : model.kinds[i - 1]);
     lab::button(screen,
                 lab::rect(x + (i % perRow) * (tabW + kTabGap), y + (i / perRow) * (kTabH + kTabGap), tabW, kTabH), name,
                 ActionTab, i, i == model.tab, true);
@@ -97,9 +98,11 @@ void drawList(toybox::Screen& screen, GfxRenderer& renderer, const ListModel& mo
   if (model.rowCount == 0) {
     // Only the favourites tab can be empty: nothing starred yet.
     toyboxserif::draw(renderer, toybox::kReadingSmallFontId, 25, x + 12, y + 40, inner - 24,
-                      "Aqu\xC3\xAD aparecen tus favoritas. Mant\xC3\xA9n pulsada cualquier entrada de las otras "
-                      "pesta\xC3\xB1"
-                      "as para ver su ficha y marcarla como favorita.",
+                      lang::pick("Your favourites show up here. Press and hold any entry on the other tabs to "
+                                 "see its card and mark it as a favourite.",
+                                 "Aqu\xC3\xAD aparecen tus favoritas. Mant\xC3\xA9n pulsada cualquier entrada de "
+                                 "las otras pesta\xC3\xB1"
+                                 "as para ver su ficha y marcarla como favorita."),
                       6);
     return;
   }
@@ -181,12 +184,12 @@ void drawSheet(toybox::Screen& screen, GfxRenderer& renderer, const SheetModel& 
   pixelText(renderer, toybox::kTileFontId, toybox::kTileCut, cx + 8, y + (22 - toybox::kTileCut.inkHeight) / 2,
             model.kind, false);
   y += 32;
-  pixelText(renderer, toybox::kTileFontId, toybox::kTileCut, cx, y, model.online ? "USA WIFI" : "SIN CONEXION");
+  pixelText(renderer, toybox::kTileFontId, toybox::kTileCut, cx, y, model.online ? lang::pick("USES WI-FI", "USA WIFI") : lang::pick("OFFLINE", "SIN CONEXION"));
   y += toybox::kTileCut.inkHeight + 10;
   if (model.favourite) {
     screen.target().bitmap(lab::rect(cx, y - 4, 24, 24), fui::bitmapFromIcon(icon_star_24), fui::BitmapMode::Contain,
                            fui::Paint::solid(fui::Color::Black));
-    pixelText(renderer, toybox::kTileFontId, toybox::kTileCut, cx + 30, y + 3, "FAVORITA");
+    pixelText(renderer, toybox::kTileFontId, toybox::kTileCut, cx + 30, y + 3, lang::pick("FAVOURITE", "FAVORITA"));
     y += 28;
   }
   y += 6;
@@ -196,15 +199,15 @@ void drawSheet(toybox::Screen& screen, GfxRenderer& renderer, const SheetModel& 
 
   // What can be done with it.
   y = top + ph + 6 + 18;
-  lab::button(screen, lab::rect(x, y, inner, 68), "ABRIR", ActionSheetOpen, 0, true, false);
+  lab::button(screen, lab::rect(x, y, inner, 68), lang::pick("OPEN", "ABRIR"), ActionSheetOpen, 0, true, false);
   y += 68 + 10;
-  lab::button(screen, lab::rect(x, y, inner, 54), model.favourite ? "QUITAR DE FAVORITAS" : "MARCAR COMO FAVORITA",
+  lab::button(screen, lab::rect(x, y, inner, 54), model.favourite ? lang::pick("REMOVE FROM FAVOURITES", "QUITAR DE FAVORITAS") : lang::pick("MARK AS FAVOURITE", "MARCAR COMO FAVORITA"),
               ActionSheetFavourite, 0);
   y += 54 + 10;
-  lab::button(screen, lab::rect(x, y, inner, 54), "OCULTAR DE LA LISTA", ActionSheetHide, 0);
+  lab::button(screen, lab::rect(x, y, inner, 54), lang::pick("HIDE FROM THE LIST", "OCULTAR DE LA LISTA"), ActionSheetHide, 0);
   y += 54 + 14;
   toyboxserif::draw(renderer, toybox::kReadingSmallFontId, 25, x, y, inner,
-                    "Lo que ocultas no se borra: vuelve tocando la cabecera de la lista.", 2);
+                    lang::pick("Hidden items are not deleted: tap the list header to bring them back.", "Lo que ocultas no se borra: vuelve tocando la cabecera de la lista."), 2);
 }
 
 }  // namespace shelfcat

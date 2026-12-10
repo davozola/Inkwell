@@ -9,6 +9,15 @@
 
 namespace clockcore {
 
+// English or Spanish for every word below. The activities that draw with
+// clockcore set it from the reader's language as they open; the core itself
+// stays free of the settings so the host tests can build it.
+void setEnglish(bool english);
+bool english();
+
+// "ninth", "twenty first": the day of the month as an ordinal, in English.
+void ordinalEn(int n, char* out, size_t cap);
+
 constexpr int kFaces = 11;
 const char* faceName(int face);
 

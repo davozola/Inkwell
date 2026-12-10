@@ -27,6 +27,7 @@
 #include "../Shelf.h"
 #include "../ui/ToyboxTheme.h"
 #include "../ui/SerifFontIds.h"
+#include "../ui/Lang.h"
 
 namespace fui = freeink::ui;
 
@@ -41,6 +42,12 @@ constexpr const char* kIncomingPath = "/.crosspoint/wikipedia-es/incoming.part";
 constexpr int kListMax = 24;
 constexpr const char* kMonths[] = {"enero", "febrero", "marzo",      "abril",   "mayo",      "junio",
                                    "julio", "agosto",  "septiembre", "octubre", "noviembre", "diciembre"};
+const char* monthName(const int m) {
+  static const char* const kEn[] = {"January", "February", "March",     "April",   "May",      "June",
+                                    "July",    "August",   "September", "October", "November", "December"};
+  const int i = m >= 0 && m < 12 ? m : 0;
+  return lang::spanish() ? kMonths[i] : kEn[i];
+}
 // Wikimedia asks every client to say who it is.
 constexpr const char* kAgent = "crossplay-wikipedia/1.0 (e-ink reader; https://github.com/davozola/crossplay)";
 // Articles kept on the card. A long one is a few hundred KB with its laid-out
@@ -151,7 +158,7 @@ void WikiesActivity::showNotice(const char* headline, const char* body, const ch
 void WikiesActivity::noticeAbout(const char* headline, const char* fmt, const std::string& title) {
   char body[260];
   snprintf(body, sizeof(body), fmt, title.c_str());
-  showNotice(headline, body, "VOLVER", wikiesui::ActionBack);
+  showNotice(headline, body, lang::pick("BACK", "VOLVER"), wikiesui::ActionBack);
 }
 
 // ---------------------------------------------------------------- network
@@ -171,10 +178,10 @@ void WikiesActivity::startJob(const Job job) {
                          [this](const ActivityResult& result) {
                            if (result.isCancelled) {
                              job_ = Job::None;
-                             showNotice("SIN WIFI",
-                                        "Wikipedia necesita una red. Los artículos que ya abriste siguen en la "
-                                        "tarjeta.",
-                                        "VOLVER", wikiesui::ActionBack);
+                             showNotice(lang::pick("NO WI-FI", "SIN WIFI"),
+                                        lang::pick("Wikipedia needs a network. The articles you already opened are still on the card.", "Wikipedia necesita una red. Los artículos que ya abriste siguen en la "
+                                        "tarjeta."),
+                                        lang::pick("BACK", "VOLVER"), wikiesui::ActionBack);
                            } else {
                              jobArmed_ = true;
                            }
@@ -279,7 +286,7 @@ WikiesActivity::Fail WikiesActivity::download(uint32_t& id, const std::string& t
     } else {
       FileSink sink(outFile);
       wikies::ExtractReader reader(sink);
-      reader.setCredit("Texto de Wikipedia en español, bajo licencia CC BY-SA 4.0.");
+      reader.setCredit(lang::pick("Text from Spanish Wikipedia, under the CC BY-SA 4.0 licence.", "Texto de Wikipedia en español, bajo licencia CC BY-SA 4.0."));
       while (true) {
         const int n = in.read(reinterpret_cast<uint8_t*>(buffer.get()), 2048);
         if (n <= 0) break;
@@ -340,7 +347,7 @@ void WikiesActivity::runRandom() {
   std::vector<wikies::Hit> hits;
   if (!online() || !fetchSmall(wikies::randomUrl(), body, kMaxSmallAnswer) ||
       wikies::parseHits(body.data(), body.size(), 1, hits) < 1) {
-    showNotice("NO RESPONDE", "No se ha podido llegar a Wikipedia. Comprueba la wifi y prueba otra vez.", "VOLVER",
+    showNotice(lang::pick("NO ANSWER", "NO RESPONDE"), lang::pick("Could not reach Wikipedia. Check the Wi-Fi and try again.", "No se ha podido llegar a Wikipedia. Comprueba la wifi y prueba otra vez."), lang::pick("BACK", "VOLVER"),
                wikiesui::ActionBack);
     return;
   }
@@ -352,8 +359,8 @@ void WikiesActivity::runRandom() {
 
 namespace {
 const char* feedName(const int feed) {
-  static const char* const kNames[] = {"Más leídos ayer", "Más leídos del mes", "Artículos destacados",
-                                       "Artículos buenos"};
+  const char* const kNames[] = {lang::pick("Most read yesterday", "Más leídos ayer"), lang::pick("Most read this month", "Más leídos del mes"), lang::pick("Featured articles", "Artículos destacados"),
+                                       lang::pick("Good articles", "Artículos buenos")};
   return kNames[feed];
 }
 }  // namespace
@@ -371,8 +378,8 @@ void WikiesActivity::showDiscover() {
   listRows_.clear();
   listHits_.clear();
   for (int feed = 0; feed < 4; ++feed) listRows_.push_back(feedName(feed));
-  listRows_.push_back("Un artículo al azar");
-  showList(ListKind::Discover, "Descubrir");
+  listRows_.push_back(lang::pick("A random article", "Un artículo al azar"));
+  showList(ListKind::Discover, lang::pick("Discover", "Descubrir"));
 }
 
 // The articles on the card, most recently opened first. Read mode opens them;
@@ -383,13 +390,13 @@ void WikiesActivity::showSaved(const bool deleting) {
   listHits_.clear();
   char line[48];
   if (deleting) {
-    snprintf(line, sizeof(line), "BORRAR LOS %d", static_cast<int>(saved_.size()));
-    listRows_.push_back(saved_.size() > 1 ? line : "BORRAR TODO");
+    snprintf(line, sizeof(line), lang::pick("DELETE ALL %d", "BORRAR LOS %d"), static_cast<int>(saved_.size()));
+    listRows_.push_back(saved_.size() > 1 ? line : lang::pick("DELETE ALL", "BORRAR TODO"));
   } else {
-    listRows_.push_back("BORRAR ARTÍCULOS...");
+    listRows_.push_back(lang::pick("DELETE ARTICLES...", "BORRAR ARTÍCULOS..."));
   }
   for (const wikies::Hit& hit : saved_) listRows_.push_back(hit.title);
-  showList(deleting ? ListKind::Delete : ListKind::Saved, deleting ? "Toca uno para borrarlo" : "En la tarjeta");
+  showList(deleting ? ListKind::Delete : ListKind::Saved, deleting ? lang::pick("Tap one to delete it", "Toca uno para borrarlo") : lang::pick("On the card", "En la tarjeta"));
   if (keepFirst < static_cast<int>(listRows_.size())) listFirst_ = keepFirst;
 }
 
@@ -458,9 +465,9 @@ void WikiesActivity::listTapped(const int row) {
       if (row == 0) {
         char body[160];
         snprintf(body, sizeof(body),
-                 "Se borrarán de la tarjeta los %d artículos guardados. Para dejarlos, vuelve atrás.",
+                 lang::pick("The %d saved articles will be deleted from the card. To keep them, go back.", "Se borrarán de la tarjeta los %d artículos guardados. Para dejarlos, vuelve atrás."),
                  static_cast<int>(saved_.size()));
-        showNotice("BORRAR TODO", body, "BORRAR", wikiesui::ActionRetry);
+        showNotice(lang::pick("DELETE ALL", "BORRAR TODO"), body, lang::pick("DELETE", "BORRAR"), wikiesui::ActionRetry);
       } else if (row - 1 < static_cast<int>(saved_.size())) {
         forget(saved_[row - 1].id);
         saveIndex();
@@ -477,7 +484,7 @@ void WikiesActivity::listTapped(const int row) {
 }
 
 void WikiesActivity::forgetAll() {
-  showNotice("BORRANDO", "Un momento.", nullptr, 0);
+  showNotice("BORRANDO", lang::pick("One moment.", "Un momento."), nullptr, 0);
   requestUpdateAndWait();
   while (!saved_.empty()) forget(saved_.back().id);
   state_ = wikipedia::State{};
@@ -491,10 +498,10 @@ void WikiesActivity::forgetAll() {
 // last month, and the articles its editors have marked as their best.
 void WikiesActivity::runFeed() {
   const auto fail = [this](const char* headline, const char* body) {
-    showNotice(headline, body, "VOLVER", wikiesui::ActionBack);
+    showNotice(headline, body, lang::pick("BACK", "VOLVER"), wikiesui::ActionBack);
   };
   if (!online()) {
-    fail("NO RESPONDE", "No se ha podido llegar a Wikipedia. Comprueba la wifi y prueba otra vez.");
+    fail(lang::pick("NO ANSWER", "NO RESPONDE"), lang::pick("Could not reach Wikipedia. Check the Wi-Fi and try again.", "No se ha podido llegar a Wikipedia. Comprueba la wifi y prueba otra vez."));
     return;
   }
   std::vector<wikies::Hit> hits;
@@ -505,7 +512,7 @@ void WikiesActivity::runFeed() {
     time_t now = time(nullptr);
     if (now < 1700000000 && halClock.syncFromNTP()) now = time(nullptr);
     if (now < 1700000000) {
-      fail("SIN HORA", "Hace falta la hora del dispositivo para saber qué día pedir.");
+      fail(lang::pick("NO TIME", "SIN HORA"), lang::pick("The device needs the time to know which day to ask for.", "Hace falta la hora del dispositivo para saber qué día pedir."));
       return;
     }
     // The counts are kept by UTC day and arrive some hours after it ends, so
@@ -517,7 +524,7 @@ void WikiesActivity::runFeed() {
         const time_t then = now - static_cast<time_t>(back) * 86400;
         gmtime_r(&then, &when);
         day = when.tm_mday;
-        snprintf(title, sizeof(title), "Más leídos el %d de %s", when.tm_mday, kMonths[when.tm_mon]);
+        snprintf(title, sizeof(title), lang::pick("Most read on %d %s", "Más leídos el %d de %s"), when.tm_mday, monthName(when.tm_mon));
       } else {
         gmtime_r(&now, &when);
         when.tm_mon -= back;
@@ -525,7 +532,7 @@ void WikiesActivity::runFeed() {
           when.tm_mon += 12;
           when.tm_year -= 1;
         }
-        snprintf(title, sizeof(title), "Más leídos en %s", kMonths[when.tm_mon]);
+        snprintf(title, sizeof(title), lang::pick("Most read in %s", "Más leídos en %s"), monthName(when.tm_mon));
       }
       if (fetchSmall(wikies::topUrl(when.tm_year + 1900, when.tm_mon + 1, day), body, 12 * 1024)) {
         wikies::parseTop(body.data(), body.size(), kListMax, hits);
@@ -545,7 +552,7 @@ void WikiesActivity::runFeed() {
     }
   }
   if (hits.empty()) {
-    fail("NO RESPONDE", "Wikipedia no ha devuelto esa lista. Prueba otra vez dentro de un rato.");
+    fail(lang::pick("NO ANSWER", "NO RESPONDE"), lang::pick("Wikipedia did not return that list. Try again in a while.", "Wikipedia no ha devuelto esa lista. Prueba otra vez dentro de un rato."));
     return;
   }
   listHits_ = std::move(hits);
@@ -651,10 +658,10 @@ void WikiesActivity::saveState() { writeFile(kStatePath, state_.toJson()); }
 void WikiesActivity::refreshFooter() {
   char line[64];
   if (saved_.empty()) {
-    snprintf(line, sizeof(line), "WIKIPEDIA EN ESPANOL");
+    snprintf(line, sizeof(line), "%s", lang::pick("SPANISH WIKIPEDIA", "WIKIPEDIA EN ESPANOL"));
   } else {
-    snprintf(line, sizeof(line), "%d %s EN LA TARJETA", static_cast<int>(saved_.size()),
-             saved_.size() == 1 ? "ARTICULO" : "ARTICULOS");
+    snprintf(line, sizeof(line), lang::pick("%d %s ON THE CARD", "%d %s EN LA TARJETA"), static_cast<int>(saved_.size()),
+             saved_.size() == 1 ? lang::pick("ARTICLE", "ARTICULO") : lang::pick("ARTICLES", "ARTICULOS"));
   }
   footer_ = line;
 }
@@ -826,22 +833,22 @@ bool WikiesActivity::openLocator(uint32_t id, const int page, const std::string&
       renderer.waitRefreshComplete();
       cuePainted_ = false;
     }
-    showNotice(headline, body, "VOLVER", wikiesui::ActionBack);
+    showNotice(headline, body, lang::pick("BACK", "VOLVER"), wikiesui::ActionBack);
     return false;
   };
   if (id == 0 || !isCached(id)) {
     paintOpeningCue(title, "Descargando");
     const Fail why = download(id, title);
     if (why == Fail::Network) {
-      return fail("NO RESPONDE", "No se ha podido llegar a Wikipedia. Comprueba la wifi y prueba otra vez.");
+      return fail(lang::pick("NO ANSWER", "NO RESPONDE"), lang::pick("Could not reach Wikipedia. Check the Wi-Fi and try again.", "No se ha podido llegar a Wikipedia. Comprueba la wifi y prueba otra vez."));
     }
-    if (why == Fail::Missing) return fail("NO EXISTE", "Wikipedia no tiene texto para este artículo.");
-    if (why == Fail::Card) return fail("LO SIENTO", "No se ha podido guardar el artículo en la tarjeta.");
+    if (why == Fail::Missing) return fail(lang::pick("NOT FOUND", "NO EXISTE"), lang::pick("Wikipedia has no text for this article.", "Wikipedia no tiene texto para este artículo."));
+    if (why == Fail::Card) return fail("LO SIENTO", lang::pick("The article could not be saved on the card.", "No se ha podido guardar el artículo en la tarjeta."));
   }
   cacheDir_ = dirFor(id);
   if (!loadMeta()) {
     removeArticleCache(cacheDir_);
-    return fail("LO SIENTO", "No se ha podido abrir este artículo.");
+    return fail("LO SIENTO", lang::pick("This article could not be opened.", "No se ha podido abrir este artículo."));
   }
   touchIndex(id, article_.title);
   locator_ = id;
@@ -1011,7 +1018,7 @@ void WikiesActivity::renderArticle(toybox::Screen& screen) {
     if (total) {
       snprintf(left, sizeof(left), "%d de %d", shown, section_->pageCount);
     } else {
-      snprintf(left, sizeof(left), "pág. %d", shown);
+      snprintf(left, sizeof(left), lang::pick("p. %d", "pág. %d"), shown);
     }
     const int h = headingForPage(section_->currentPage);
     if (h >= 0 && h < static_cast<int>(article_.headings.size())) {
@@ -1158,13 +1165,13 @@ void WikiesActivity::loop() {
     if (!jobArmed_) return;  // the Wi-Fi picker is in front
     if (!jobReady_) {
       if (job_ == Job::Search) {
-        showNotice("BUSCANDO", query_.c_str(), nullptr, 0);
+        showNotice(lang::pick("SEARCHING", "BUSCANDO"), query_.c_str(), nullptr, 0);
         requestUpdateAndWait();
       } else if (job_ == Job::Random) {
-        showNotice("AL AZAR", "Buscando un artículo cualquiera.", nullptr, 0);
+        showNotice(lang::pick("RANDOM", "AL AZAR"), lang::pick("Looking for any article.", "Buscando un artículo cualquiera."), nullptr, 0);
         requestUpdateAndWait();
       } else if (job_ == Job::Feed) {
-        showNotice("BUSCANDO",
+        showNotice(lang::pick("SEARCHING", "BUSCANDO"),
                    listRows_.size() > static_cast<size_t>(feed_) ? listRows_[static_cast<size_t>(feed_)].c_str() : "",
                    nullptr, 0);
         requestUpdateAndWait();
@@ -1363,9 +1370,9 @@ void WikiesActivity::render(RenderLock&&) {
       model.noMatch = searched_ && !offline_ && results_.empty();
       if (!query_.empty()) {
         if (!searched_) {
-          model.hint = "IR: BUSCAR EN WIKIPEDIA";
+          model.hint = lang::pick("GO: SEARCH WIKIPEDIA", "IR: BUSCAR EN WIKIPEDIA");
         } else if (offline_) {
-          model.hint = results_.empty() ? "SIN WIFI. NADA GUARDADO" : "SIN WIFI: SOLO GUARDADOS";
+          model.hint = results_.empty() ? lang::pick("NO WI-FI. NOTHING SAVED", "SIN WIFI. NADA GUARDADO") : lang::pick("NO WI-FI: SAVED ONLY", "SIN WIFI: SOLO GUARDADOS");
         }
       }
       model.continueTitle = state_.current.title.empty() ? nullptr : state_.current.title.c_str();

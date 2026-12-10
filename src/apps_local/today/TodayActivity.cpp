@@ -27,6 +27,7 @@
 #include "../live/LiveEngine.h"
 #include "../power/LightNap.h"
 #include "../ui/AutoRefresh.h"
+#include "../ui/Lang.h"
 #include "../ui/ToyboxFonts.h"
 #include "../ui/ToyboxFormat.h"
 #include "../ui/ToyboxLab.h"
@@ -67,6 +68,7 @@ std::unique_ptr<Activity> TodayActivity::create(GfxRenderer& renderer, MappedInp
 
 void TodayActivity::onEnter() {
   Activity::onEnter();
+  clockcore::setEnglish(!lang::spanish());
   toybox::ensureFonts(renderer);
   data_ = makeUniqueNoThrow<todaystore::Snapshot>();
   if (!data_) {
@@ -153,8 +155,8 @@ void TodayActivity::startRefresh(const bool asked) {
       cleanNext_ = true;
       if (result.isCancelled) {
         step_ = Step::Idle;
-        statusHeadline_ = "SIN WI-FI";
-        std::snprintf(report_, sizeof(report_), "LO ULTIMO DESCARGADO SIGUE EN LA TARJETA.");
+        statusHeadline_ = lang::pick("NO WI-FI", "SIN WI-FI");
+        std::snprintf(report_, sizeof(report_), "%s", lang::pick("THE LAST DOWNLOAD IS STILL ON THE CARD.", "LO ULTIMO DESCARGADO SIGUE EN LA TARJETA."));
         statusDismissable_ = true;
       } else {
         step_ = Step::Ready;
@@ -173,8 +175,8 @@ void TodayActivity::loop() {
   if (!data_) return;
   if (step_ == Step::Ready) {
     step_ = Step::Running;
-    statusHeadline_ = "DESCARGANDO";
-    std::snprintf(report_, sizeof(report_), "TIEMPO, MAR, MERCADOS Y EFEMERIDES");
+    statusHeadline_ = lang::pick("DOWNLOADING", "DESCARGANDO");
+    std::snprintf(report_, sizeof(report_), "%s", lang::pick("WEATHER, SEA, MARKETS AND ON THIS DAY", "TIEMPO, MAR, MERCADOS Y EFEMERIDES"));
     // The status frame must be on the panel before the fetch blocks.
     requestUpdateAndWait();
     return;
@@ -185,9 +187,9 @@ void TodayActivity::loop() {
     lastFetchMs_ = static_cast<uint32_t>(millis());
     lastInputMs_ = lastFetchMs_;
     if (kinds < 0) {
-      statusHeadline_ = "SIN WI-FI";
-      std::snprintf(report_, sizeof(report_),
-                    "NO SE PUDO UNIR A LA RED GUARDADA. LO ULTIMO DESCARGADO SIGUE EN LA TARJETA.");
+      statusHeadline_ = lang::pick("NO WI-FI", "SIN WI-FI");
+      std::snprintf(report_, sizeof(report_), "%s",
+                    lang::pick("COULD NOT JOIN THE SAVED NETWORK. THE LAST DOWNLOAD IS STILL ON THE CARD.", "NO SE PUDO UNIR A LA RED GUARDADA. LO ULTIMO DESCARGADO SIGUE EN LA TARJETA."));
       statusDismissable_ = true;
       ask();
       return;
@@ -196,7 +198,7 @@ void TodayActivity::loop() {
       statusHeadline_ = nullptr;
     } else {
       // Say which source it was; what did arrive is on the page behind this.
-      statusHeadline_ = kinds == 0 ? "SIN RESPUESTA" : "FALTA ALGO";
+      statusHeadline_ = kinds == 0 ? lang::pick("NO ANSWER", "SIN RESPUESTA") : lang::pick("SOMETHING MISSING", "FALTA ALGO");
       statusDismissable_ = true;
     }
     ask();
@@ -219,13 +221,13 @@ void TodayActivity::loop() {
     lastFetchMs_ = static_cast<uint32_t>(millis());
     lastInputMs_ = lastFetchMs_;
     if (behindAsked_ && kinds < 0) {
-      statusHeadline_ = "SIN WI-FI";
-      std::snprintf(report_, sizeof(report_),
-                    "NO SE PUDO UNIR A LA RED GUARDADA. LO ULTIMO DESCARGADO SIGUE EN LA TARJETA.");
+      statusHeadline_ = lang::pick("NO WI-FI", "SIN WI-FI");
+      std::snprintf(report_, sizeof(report_), "%s",
+                    lang::pick("COULD NOT JOIN THE SAVED NETWORK. THE LAST DOWNLOAD IS STILL ON THE CARD.", "NO SE PUDO UNIR A LA RED GUARDADA. LO ULTIMO DESCARGADO SIGUE EN LA TARJETA."));
       statusDismissable_ = true;
     } else if (behindAsked_ && kinds != 3) {
       // Say which source it was; what did arrive is on the page behind this.
-      statusHeadline_ = kinds == 0 ? "SIN RESPUESTA" : "FALTA ALGO";
+      statusHeadline_ = kinds == 0 ? lang::pick("NO ANSWER", "SIN RESPUESTA") : lang::pick("SOMETHING MISSING", "FALTA ALGO");
       statusDismissable_ = true;
     } else if (kinds < 0 && autoMinutes_ > 0 && intervalMs > kRetryMs) {
       // Nobody asked: the page keeps what it shows and tries again in a minute.

@@ -7,6 +7,7 @@
 
 #include "../Shelf.h"
 #include "../power/LightNap.h"
+#include "../ui/Lang.h"
 #include "../ui/ToyboxFonts.h"
 
 namespace {
@@ -29,6 +30,7 @@ std::unique_ptr<Activity> ClockActivity::create(GfxRenderer& renderer, MappedInp
 
 void ClockActivity::onEnter() {
   Activity::onEnter();
+  clockcore::setEnglish(!lang::spanish());
   toybox::ensureFonts(renderer);
   loadState();
   applyOrientation();
@@ -176,8 +178,10 @@ void ClockActivity::render(RenderLock&&) {
   renderer.clearScreen();
   clockfaces::draw(renderer, face_, m);
   if (hintUntilMs_ != 0 && static_cast<int32_t>(static_cast<uint32_t>(millis()) - hintUntilMs_) < 0) {
-    clockfaces::drawHint(renderer, m.valid ? "DESLIZA: ESTILO    ARRIBA: GIRAR    TOCA: INVERTIR"
-                                           : "EL RELOJ NO TIENE HORA: PONLA EN AJUSTES");
+    clockfaces::drawHint(renderer, m.valid ? lang::pick("SWIPE: STYLE    UP: ROTATE    TAP: INVERT",
+                                                        "DESLIZA: ESTILO    ARRIBA: GIRAR    TOCA: INVERTIR")
+                                           : lang::pick("THE CLOCK HAS NO TIME: SET IT IN SETTINGS",
+                                                        "EL RELOJ NO TIENE HORA: PONLA EN AJUSTES"));
   } else {
     hintUntilMs_ = 0;
   }

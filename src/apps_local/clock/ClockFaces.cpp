@@ -221,9 +221,10 @@ Said saidOf(const Moment& now) {
   std::snprintf(s.time, sizeof(s.time), "%s:%s", s.hh, s.mm);
   std::snprintf(s.day, sizeof(s.day), "%d", now.day % 100);
   const int week = cc::isoWeek(now.year, now.yearDay, now.weekday) % 100;
-  std::snprintf(s.week, sizeof(s.week), "semana %d", week);
-  std::snprintf(s.weekCaps, sizeof(s.weekCaps), "SEMANA %d", week);
-  std::snprintf(s.weekShort, sizeof(s.weekShort), "S%d", week);
+  const bool en = cc::english();
+  std::snprintf(s.week, sizeof(s.week), en ? "week %d" : "semana %d", week);
+  std::snprintf(s.weekCaps, sizeof(s.weekCaps), en ? "WEEK %d" : "SEMANA %d", week);
+  std::snprintf(s.weekShort, sizeof(s.weekShort), en ? "W%d" : "S%d", week);
   std::snprintf(s.shortCaps, sizeof(s.shortCaps), "%s %d %s", cc::weekdayShort(now.weekday, true), now.day % 100,
                 cc::monthShort(now.month, true));
   s.weekday = cc::weekdayLong(now.weekday, false);
@@ -442,8 +443,13 @@ void faceNoir(const Canvas& c, const Moment& now) {
   char date[48] = "";
   if (now.valid) {
     char number[24];
-    cc::numberEs(now.day, number, sizeof(number));
-    std::snprintf(date, sizeof(date), "%s de %s", number, cc::monthLong(now.month));
+    if (cc::english()) {
+      cc::ordinalEn(now.day, number, sizeof(number));
+      std::snprintf(date, sizeof(date), "the %s of %s", number, cc::monthLong(now.month));
+    } else {
+      cc::numberEs(now.day, number, sizeof(number));
+      std::snprintf(date, sizeof(date), "%s de %s", number, cc::monthLong(now.month));
+    }
   }
   typeAt(c, clocktype::kNoirDay, c.w / 2, wide ? 54 : 62, s.weekdayCaps, 0, false, 5);
   typeAt(c, clocktype::kNoirDate, c.w / 2, wide ? c.h - 46 : c.h - 54, date, 0, false);
@@ -470,16 +476,17 @@ void faceTerminal(const Canvas& c, const Moment& now) {
   int gone = 0;
   if (now.valid) {
     std::snprintf(line, sizeof(line), "%s %d %s %d · %s %d", cc::weekdayShort(now.weekday, false), now.day % 100,
-                  cc::monthShort(now.month, false), now.year % 10000, wide ? "semana" : "sem",
+                  cc::monthShort(now.month, false), now.year % 10000, wide ? (cc::english() ? "week" : "semana") : (cc::english() ? "wk" : "sem"),
                   cc::isoWeek(now.year, now.yearDay, now.weekday) % 100);
     gone = (now.hour * 60 + now.minute) * 100 / 1440;
     std::snprintf(percent, sizeof(percent), "%d%%", gone % 1000);
   }
   const int barBase = c.h - (wide ? 36 : 40);
   type(c, label, pad, barBase - 36, line);
-  type(c, label, pad, barBase, "día");
+  const char* dayWord = cc::english() ? "day" : "día";
+  type(c, label, pad, barBase, dayWord);
   typeAt(c, label, c.w - pad, barBase, percent, 1);
-  const int barX = pad + widthOf(label, "día") + 14;
+  const int barX = pad + widthOf(label, dayWord) + 14;
   const int barW = c.w - pad - widthOf(label, "100%") - 14 - barX;
   const int barY = barBase - 18;
   c.r.fillRect(barX, barY, barW, 22, true);
@@ -551,7 +558,11 @@ void facePalabras(const Canvas& c, const Moment& now) {
   type(c, clocktype::kWords50, padX, leadBase, said.lead, false, -2, true);
 
   char date[48];
-  std::snprintf(date, sizeof(date), "%s %d de %s", s.weekday, now.day % 100, cc::monthLong(now.month));
+  if (cc::english()) {
+    std::snprintf(date, sizeof(date), "%s %d %s", s.weekday, now.day % 100, cc::monthLong(now.month));
+  } else {
+    std::snprintf(date, sizeof(date), "%s %d de %s", s.weekday, now.day % 100, cc::monthLong(now.month));
+  }
   const Font& label = clocktype::kWordsLabel;
   if (wide) {
     type(c, label, padX, c.h - 34, date, false);
