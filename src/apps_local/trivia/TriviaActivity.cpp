@@ -31,13 +31,13 @@ constexpr const char* kPartPath = "/trivia/pack.dat.part";
 // A rolling PRERELEASE, so the OTA's releases/latest can never see it and a
 // 6MB question pack never lands in a firmware update. Same arrangement as the
 // xkcd archive; see docs/apps/trivia-pack-format.md.
-constexpr const char* kPackUrl = "https://github.com/ma-r-s/crossplay/releases/download/trivia-pack/pack.dat";
+constexpr const char* kPackUrl = "https://github.com/davozola/Inkwell/releases/download/trivia-pack/pack.dat";
 constexpr const char* kStatePath = "/trivia/pack.state";
 // Published in the SAME release upload as pack.dat, so the two cannot skew.
 // Fetched straight from GitHub rather than through a service: the device is not
 // a browser, so the CORS problem that put api/firmware.js on the site does not
 // apply to it, and a freshness check needing no service beats one that does.
-constexpr const char* kManifestUrl = "https://github.com/ma-r-s/crossplay/releases/download/trivia-pack/pack.json";
+constexpr const char* kManifestUrl = "https://github.com/davozola/Inkwell/releases/download/trivia-pack/pack.json";
 // Which build this card holds, and the reports waiting to go up.
 constexpr const char* kMetaPath = "/trivia/pack.meta";
 constexpr const char* kReportsPath = "/trivia/reports.dat";
@@ -62,12 +62,9 @@ constexpr const char* kReportsPath = "/trivia/reports.dat";
 // trusted directly. If SYNC ever fails on TLS and nothing else changed, this is
 // the first thing to re-check: drop a newer bundle at the path below, which
 // wins over the baked copy and needs no reflash.
-constexpr bridge::Endpoint kReportEndpoint = {
-    "crossplay.ma-r-s.com",
-    "TRIVIASYNC",
-    "CROSSPLAY_SITE_URL",
-    "/.crosspoint/trivia/.bridge-roots.pem",
-};
+// INKWELL: there is no report endpoint. CrossPlay's went to its own site;
+// Inkwell sends nothing anywhere, so a reported question is hidden on this card
+// and the queue is cleared as if it had been delivered.
 // One byte: the difficulty filter. It lived only in the activity, which is
 // deleted on exit, so leaving Trivia and coming back silently put a player who
 // had chosen Level 4 back on "Any" with nothing on screen to say so.
@@ -714,12 +711,9 @@ void TriviaActivity::runSync() {
     }
     body += "]}";
 
-    std::string response;
     std::string message;
-    const int status =
-        written == 0 ? 200
-                     : bridge::request(kReportEndpoint, "POST", "/api/trivia", "",
-                                       reinterpret_cast<const uint8_t*>(body.data()), body.size(), response, message);
+    // INKWELL: delivered locally (see the note where the endpoint used to be).
+    const int status = 200;
     if (status >= 200 && status < 300) {
       // Marks the entries that were BUILT INTO THIS REQUEST as sent, not the
       // whole queue: a report filed while the request was in flight sits after

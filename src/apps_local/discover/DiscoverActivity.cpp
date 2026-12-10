@@ -71,7 +71,7 @@ constexpr char kTabPath[] = "/.crosspoint/discover/tab";
 constexpr char kNotesDir[] = "/.crosspoint/discover/notes";
 // Watched from the first run: the reader this firmware is built on, and the
 // fork it is.
-constexpr const char* kWatchedAtFirst[] = {"crosspoint-reader/crosspoint-reader", "ma-r-s/crossplay"};
+constexpr const char* kWatchedAtFirst[] = {"crosspoint-reader/crosspoint-reader", "ma-r-s/crossplay", "davozola/Inkwell"};
 // A rising search reads further pages until it has this many nobody has seen.
 constexpr int kMaxFound = 30;
 constexpr int kMaxSearchPages = 3;

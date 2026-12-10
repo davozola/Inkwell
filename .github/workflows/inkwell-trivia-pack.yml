@@ -1,0 +1,41 @@
+name: Inkwell trivia pack
+
+# Copies the Trivia question pack (pack.dat and its manifest, pack.json) into
+# Inkwell's own "trivia-pack" prerelease, which is where the device downloads
+# it from. A prerelease, so releases/latest never sees a 6 MB question pack.
+# Run it again by hand to refresh the copy from CrossPlay's published pack.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [inkwell/independent]
+    paths: ['.github/workflows/inkwell-trivia-pack.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch the published pack
+        run: |
+          mkdir pack && cd pack
+          for f in pack.dat pack.json; do
+            curl -fsSL -o "$f" "https://github.com/ma-r-s/crossplay/releases/download/trivia-pack/$f"
+          done
+          ls -l
+          python3 -c "import json; m=json.load(open('pack.json')); print(m)"
+      - name: Publish it as Inkwell's trivia-pack prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          cd pack
+          if gh release view trivia-pack -R "$REPO" >/dev/null 2>&1; then
+            gh release upload trivia-pack pack.dat pack.json --clobber -R "$REPO"
+          else
+            gh release create trivia-pack pack.dat pack.json -R "$REPO" --prerelease \
+              --target main --title "Trivia question pack" \
+              --notes "The question pack the Trivia app downloads to the SD card. Questions from J! Archive, prepared by the CrossPlay project (github.com/ma-r-s/crossplay). Not a firmware release."
+          fi
