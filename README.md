@@ -48,6 +48,10 @@ or Spanish when the device is set to Spanish or Catalan.
 | **Pomodoro** | Focus timer that keeps counting and rings even when you are in another app. |
 | **Wallpapers** | 66 public-domain prints (Hokusai, Hiroshige, Dürer, Piranesi, Rembrandt…) dithered for e-paper, for the sleep screen; one fixed, or a new one each sleep or each hour. |
 
+<p align="center">
+  <img src="docs/inkwell/live.png" alt="Inkwell on the stand: two Today pages, the Barcelona forecast, Markets and a third Today design" width="100%">
+</p>
+
 ### Reading
 
 | | |

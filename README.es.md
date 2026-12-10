@@ -42,6 +42,10 @@ o meteoblue), Markets (acciones, ETF y bitcoin, con tu cartera), Casa
 (temperatura y humedad de la habitación), Pomodoro y Wallpapers (66 grabados
 de dominio público tramados para la pantalla).
 
+<p align="center">
+  <img src="docs/inkwell/live.png" alt="Inkwell en su soporte: dos páginas de Hoy, el tiempo en Barcelona, Markets y otro diseño de Hoy" width="100%">
+</p>
+
 **Lectura:** el lector completo de CrossPoint, News sobre Kagi News, RSS,
 The Batch, Wikipedia en español, Discover (GitHub), Efemérides y Aprende.
 
