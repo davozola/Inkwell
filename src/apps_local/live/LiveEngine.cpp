@@ -11,6 +11,8 @@
 
 #if !defined(SIMULATOR)
 #include <BatteryMonitor.h>
+#else
+#include <WiFi.h>
 #endif
 
 #if defined(FREEINK_NET_WOLFSSL)
