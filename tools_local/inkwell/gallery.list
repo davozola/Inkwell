@@ -10,43 +10,64 @@ shoot g_reloj "RELOJ" 4000 "$LEFT;$LEFT;$LEFT;$LEFT;$LEFT;$LEFT;$LEFT;$LEFT;$LEF
 shoot g_hoy "HOY" 8000 "TAP:450,779;W25000;SHOT;$LEFT;$LEFT;$LEFT;$LEFT;$LEFT;$LEFT;$LEFT;$LEFT;$LEFT"
 shoot g_markets "MARKETS" 6000 "TAP:392,731;W30000;SHOT;$UP"
 shoot g_weather "WEATHER" 8000 "TAP:406,736;W20000;SHOT;$UP;$LEFT"
-shoot g_naval "NAVAL WEATHER" 15000 "W15000;SHOT;$LEFT"
+shoot g_naval "NAVAL WEATHER" 8000 "TAP:355,730;W20000;SHOT;$LEFT"
 shoot g_casa "CASA" 6000 ""
 shoot g_pomodoro "POMODORO" 4000 "TAP:240,700"
 
 # Reading and discovery
 shoot g_news "NEWS" 6000 "TAP:240,384;W60000;SHOT;TAP:240,300;W5000;SHOT"
-shoot g_hn "HACKER NEWS" 15000 "W10000;SHOT;TAP:240,250;W15000;SHOT"
-shoot g_batch "THE BATCH" 20000 "TAP:240,300;W15000;SHOT"
-shoot g_wikipedia "WIKIPEDIA" 15000 "TAP:240,300;W10000;SHOT"
+shoot g_hn "HACKER NEWS" 5000 "TAP:240,530;W20000;SHOT;TAP:240,200;W20000;SHOT"
+shoot g_batch "THE BATCH" 20000 "TAP:240,300;W15000;SHOT;TAP:240,360;W12000;SHOT"
+shoot g_wikipedia "WIKIPEDIA" 6000 "TAP:125,337;W15000;SHOT"
 shoot g_efemerides "EFEMERIDES" 15000 ""
-shoot g_discover "DISCOVER" 20000 "TAP:240,300;W8000;SHOT"
-shoot g_rss "RSS" 8000 "W20000;SHOT"
+shoot g_discover "DISCOVER" 6000 "TAP:370,730;W25000;SHOT;TAP:240,300;W10000;SHOT"
+seed_g_rss() {
+  mkdir -p "$1/.crosspoint/rss"
+  printf 'rssfeeds 1\nhttps://daringfireball.net/feeds/main\tDaring Fireball\t0\nhttps://feeds.kottke.org/main\tkottke.org\t0\nhttps://www.theverge.com/rss/index.xml\tThe Verge\t0\n' > "$1/.crosspoint/rss/feeds.tsv"
+}
+shoot g_rss "RSS" 8000 "W25000;SHOT;TAP:240,250;W10000;SHOT"
 
 # Music
-shoot g_theory "MUSIC THEORY" 4000 "$LEFT;$LEFT;$LEFT"
+shoot g_theory "MUSIC THEORY" 4000 "TAP:183,113;TAP:296,113;TAP:408,113"
 shoot g_linernotes "LINER NOTES" 5000 ""
 shoot g_jukebox "JUKEBOX" 5000 ""
 shoot g_fmguide "FM-1 GUIAS" 4000 "TAP:240,300"
 
 # Productivity and tools
 shoot g_presenter "PRESENTER" 4000 ""
-shoot g_deck "DECK" 4000 "$UP;$UP"
 shoot g_voz "VOZ" 4000 ""
 shoot g_rpn "RPN 12C" 4000 ""
 shoot g_parlem "PARLEM" 4000 "$UP"
 shoot g_dita "DITA" 4000 "$UP"
 shoot g_wallpapers "WALLPAPERS" 4000 "$LEFT;$LEFT"
 
-# Games: into a game, to see the board
-shoot g_chess "CHESS" 4000 "TAP:240,605;TAP:240,700"
-shoot g_sudoku "SUDOKU" 4000 "TAP:240,604"
-shoot g_tak "TAK" 4000 "TAP:240,469"
-shoot g_hive "HIVE" 4000 "TAP:240,245"
+# Games, played into a state worth looking at. Landscape games take taps in
+# the panel's own portrait coordinates.
+W="W2500"
+shoot g_chess "CHESS" 4000 "TAP:240,605;TAP:265,482;TAP:265,376;$W;TAP:212,482;TAP:212,376;$W;TAP:371,537;TAP:318,428;$W;TAP:318,537;TAP:160,376;$W;SHOT"
+shoot g_sudoku "SUDOKU" 4000 "TAP:240,604;TAP:350,752;TAP:350,752;TAP:350,752;TAP:350,752;TAP:350,752;TAP:350,752;TAP:350,752;TAP:350,752;TAP:130,300"
+P1="TAP:150,295;TAP:430,295"; P2="TAP:150,365;TAP:220,365;TAP:290,365;TAP:360,365;TAP:430,365"
+P3="TAP:150,435;TAP:290,435;TAP:430,435"; P4="TAP:150,505;TAP:220,505;TAP:290,505"
+shoot g_picross "PICROSS" 4000 "TAP:68,250;TAP:240,757;$P1;$P2;$P3;$P4"
+shoot g_tak "TAK" 4000 "TAP:240,469;TAP:240,340;$W;TAP:148,248;$W;TAP:332,432;$W;TAP:240,248;$W;TAP:148,340;$W;TAP:332,340;$W;SHOT"
+shoot g_hive "HIVE" 4000 "TAP:240,245;TAP:418,720;TAP:240,400;$W;TAP:58,720;TAP:240,300;$W;SHOT"
+M="TAP:345,720;$W"
+shoot g_mastermind "MASTERMIND" 4000 "TAP:240,537;TAP:50,655;TAP:125,655;TAP:200,655;TAP:278,655;$M;TAP:125,655;TAP:200,655;TAP:278,655;TAP:355,655;$M;TAP:50,655;TAP:200,655;TAP:355,655;TAP:430,655;$M;TAP:278,655;TAP:50,655;TAP:125,655;TAP:430,655;$M;SHOT"
+shoot g_misterios "MISTERIOS" 4000 "TAP:240,230;TAP:240,400;TAP:240,730;TAP:240,300"
+shoot g_murdle "MURDLE" 4000 "TAP:240,560;TAP:240,640;TAP:240,400"
+shoot g_reversi "REVERSI" 4000 "TAP:240,745"
+shoot g_minesweeper "MINESWEEPER" 4000 "TAP:240,672;TAP:240,400;$W;TAP:120,300;$W;TAP:360,560;$W;SHOT"
+shoot g_laberint "LABERINT" 4000 "TAP:240,745"
+shoot g_punts "PUNTS" 4000 "TAP:240,745"
+shoot g_hashi "HASHI" 4000 "TAP:50,265"
+shoot g_slitherlink "SLITHERLINK" 4000 "TAP:50,265"
 shoot g_kakuro "KAKURO" 4000 "TAP:240,537"
-shoot g_picross "PICROSS" 4000 "TAP:68,250;TAP:240,757"
-shoot g_mastermind "MASTERMIND" 4000 "TAP:240,537"
-shoot g_misterios "MISTERIOS" 4000 "TAP:240,230;TAP:240,400"
-for g in MANCALA WORDLE CONNECTIONS MURDLE SOLITAIRE GO REVERSI HEARTS SLITHERLINK HASHI TACTICS LABERINT PUNTS YAHTZEE MINESWEEPER; do
+shoot g_solitaire "SOLITAIRE" 4000 "TAP:42,200;TAP:438,600"
+shoot g_hearts "HEARTS" 4000 "TAP:50,150;TAP:430,650"
+shoot g_deck "DECK" 4000 "TAP:230,250;TAP:250,550"
+shoot g_wordle "WORDLE" 4000 "TAP:240,748;W20000;SHOT;TAP:240,420;TAP:240,500"
+shoot g_connections "CONNECTIONS" 4000 "TAP:240,748;W20000;SHOT;TAP:240,500;TAP:150,300;TAP:300,300"
+shoot g_mancala "MANCALA" 4000 "TAP:628,230;TAP:250,172"
+for g in GO YAHTZEE; do
   shoot "g_$(echo "$g" | tr 'A-Z ' 'a-z_')" "$g" 4000 "TAP:240,560;TAP:240,640"
 done

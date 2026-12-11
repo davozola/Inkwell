@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!-- The README's tour plates: real firmware screenshots set like pages of a
+     type specimen. render.py --plates renders each, light and dark, from the
+     screens in ./screens (named after the gallery shots). Open by hand with
+     ?plate=clocks&theme=dark. -->
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family:"Serif"; font-weight:900; src:url(../../../inkwell-site/fonts/source-serif-4-latin-900-normal.woff2); }
+@font-face { font-family:"Serif"; font-weight:700; src:url(../../../inkwell-site/fonts/source-serif-4-latin-700-normal.woff2); }
+@font-face { font-family:"Sans"; font-weight:400; src:url(../../../inkwell-site/fonts/inter-latin-400-normal.woff2); }
+@font-face { font-family:"Sans"; font-weight:600; src:url(../../../inkwell-site/fonts/inter-latin-600-normal.woff2); }
+:root { --paper:#f1f0eb; --ink:#161615; --mute:#6b6963; --panel:#e2e1da; --bezel:#d3d1c9; }
+.dark { --paper:#151514; --ink:#efeee8; --mute:#9a978f; --bezel:#3a3936; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body { width:2400px; }
+body { background:var(--paper); color:var(--ink); font-family:Sans; padding:84px 120px 96px; }
+.head { display:flex; align-items:baseline; justify-content:space-between; border-bottom:4px solid var(--ink); padding-bottom:22px; margin-bottom:64px; }
+.head .n { font:900 120px/.8 Serif; letter-spacing:-.03em; }
+.head .t { font:600 26px/1 Sans; letter-spacing:.34em; text-transform:uppercase; }
+.grid { display:grid; gap:56px 48px; align-items:end; }
+figure { margin:0; }
+.screen { background:var(--panel); padding:12px; box-shadow:0 0 0 2px var(--bezel); }
+.screen img { display:block; width:100%; height:auto; mix-blend-mode:multiply; }
+figcaption { margin-top:22px; font:600 21px/1.3 Sans; letter-spacing:.26em; text-transform:uppercase; color:var(--mute); }
+figcaption b { color:var(--ink); font-weight:600; }
+.span2 { grid-column:span 2; }
+</style></head>
+<body>
+<div class="head"><span class="n" id="n"></span><span class="t" id="t"></span></div>
+<div class="grid" id="g"></div>
+<script>
+// cols: grid template; items: [shot, caption, extra class]
+const PLATES = {
+  clocks: { n:"01", t:"Clocks & dashboards", cols:"repeat(6,1fr)", items:[
+    ["g_hoy_1","Today · Dials"],["g_hoy_3","Today · Newspaper"],["g_reloj_4","Clock · Noir"],["g_reloj_8","Clock · Words"],["g_reloj_6","Clock · Capsule"],["g_reloj_9","Clock · Analog"],
+    ["g_weather","Weather"],["g_markets","Markets"],["g_naval","Naval weather"],["g_casa","Room"],["g_reloj_1","Clock · Dot matrix"],["g_pomodoro_1","Pomodoro"]]},
+  reading: { n:"02", t:"Reading & discovery", cols:"repeat(5,1fr)", items:[
+    ["g_news_1","News"],["g_hn_2","Hacker News"],["g_wikipedia_1","Wikipedia"],["g_batch_1","The Batch"],["g_discover","Discover"]]},
+  music: { n:"03", t:"Music", cols:"repeat(4,1fr)", items:[
+    ["g_theory","Music theory"],["g_theory_2","Music theory · Rhythm"],["g_linernotes","Liner notes"],["g_fmguide_1","FM-1 guides"]]},
+  work: { n:"04", t:"Productivity & tools", cols:"repeat(5,1fr)", items:[
+    ["g_presenter","Presenter"],["g_voz","Voice"],["g_rpn","RPN 12C"],["g_parlem_1","Parlem"],["g_dita_1","Dita"]]},
+  games: { n:"05", t:"Games", cols:"repeat(6,1fr)", items:[
+    ["g_chess_2","Chess"],["g_sudoku_1","Sudoku"],["g_tak_1","Tak"],["g_hive_1","Hive"],["g_kakuro_1","Kakuro"],["g_picross_2","Picross"],
+    ["g_wordle_1","Wordle"],["g_connections_1","Connections"],["g_misterios_2","Mysteries"],["g_mancala_1","Mancala"],["g_mastermind_1","Mastermind"],["g_laberint_1","Kids · Maze"]]},
+};
+const q = new URLSearchParams(location.search);
+const P = PLATES[q.get("plate") || "clocks"];
+document.body.className = q.get("theme") || "light";
+document.getElementById("n").textContent = P.n;
+document.getElementById("t").textContent = P.t;
+const g = document.getElementById("g");
+g.style.gridTemplateColumns = P.cols;
+g.innerHTML = P.items.map(([s, c, k]) => `<figure class="${k||""}"><div class="screen"><img src="screens/${s}.png"></div><figcaption>${c}</figcaption></figure>`).join("");
+window.PLATE_NAMES = Object.keys(PLATES);
+</script>
+</body></html>

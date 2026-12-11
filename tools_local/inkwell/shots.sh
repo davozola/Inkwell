@@ -27,6 +27,8 @@ for i in range(6):
     out += n.encode().ljust(28, b"\0") + r.encode().ljust(36, b"\0") + struct.pack("<ff", la, lo)
 open(sys.argv[1], "wb").write(out)
 PY
+  # A gallery entry can seed its card first: a function named seed_<name>.
+  if declare -F "seed_$name" >/dev/null; then "seed_$name" "$sd"; fi
   local input="" shots="$wait:$PWD/$OUT/$name.bmp" t=$wait i=1
   IFS=';' read -ra acts <<< "$extra"
   for a in "${acts[@]}"; do

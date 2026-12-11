@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<!-- Inkwell's README hero. Rendered to PNG by render.py, in a light and a
+     dark version, from real firmware screenshots in ./screens. Open it in a
+     browser with ?layout=a&theme=dark to look at one by hand. -->
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family:"Serif"; font-weight:900; src:url(../../../inkwell-site/fonts/source-serif-4-latin-900-normal.woff2); }
+@font-face { font-family:"Serif"; font-weight:700; src:url(../../../inkwell-site/fonts/source-serif-4-latin-700-normal.woff2); }
+@font-face { font-family:"Serif"; font-weight:400; font-style:italic; src:url(../../../inkwell-site/fonts/source-serif-4-latin-400-italic.woff2); }
+@font-face { font-family:"Sans"; font-weight:400; src:url(../../../inkwell-site/fonts/inter-latin-400-normal.woff2); }
+@font-face { font-family:"Sans"; font-weight:600; src:url(../../../inkwell-site/fonts/inter-latin-600-normal.woff2); }
+@font-face { font-family:"Sans"; font-weight:700; src:url(../../../inkwell-site/fonts/inter-latin-700-normal.woff2); }
+:root { --paper:#f1f0eb; --ink:#161615; --mute:#6b6963; --panel:#e2e1da; --bezel:#d3d1c9; }
+.dark { --paper:#151514; --ink:#efeee8; --mute:#9a978f; --panel:#e2e1da; --bezel:#3a3936; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body { width:2400px; height:1200px; overflow:hidden; }
+body { background:var(--paper); color:var(--ink); font-family:Sans; position:relative; }
+.caps { font:600 26px/1 Sans; letter-spacing:.34em; text-transform:uppercase; }
+.rule { position:absolute; left:120px; right:120px; height:4px; background:var(--ink); }
+.hair { position:absolute; left:120px; right:120px; height:2px; background:var(--ink); }
+.screen { position:absolute; background:var(--panel); padding:14px; box-shadow:0 0 0 2px var(--bezel); }
+.screen img { display:block; width:100%; height:auto; mix-blend-mode:multiply; }
+.word { font:900 330px/.8 Serif; letter-spacing:-.045em; position:absolute; }
+.tag { font:700 84px/1.04 Sans; letter-spacing:-.025em; position:absolute; }
+.sub { font:400 40px/1.35 Sans; color:var(--mute); position:absolute; }
+
+/* A: the masthead */
+.a .top { position:absolute; left:124px; top:92px; }
+.a .rule.t { top:150px; }
+.a .word { left:108px; top:206px; }
+.a .tag { left:124px; top:520px; }
+.a .sub { left:124px; top:760px; }
+.a .rule.b { top:1020px; }
+.a .foot { position:absolute; left:124px; right:124px; top:1056px; display:flex; justify-content:space-between; }
+.a .s1 { left:1270px; top:190px; width:470px; }
+.a .s2 { left:1800px; top:250px; width:470px; }
+
+/* B: a contact sheet, five screens with captions, the name underneath */
+.b .row { position:absolute; left:120px; right:120px; top:96px; display:flex; justify-content:space-between; }
+.b .row figure { width:384px; }
+.b .row .screen { position:relative; }
+.b .row figcaption { margin-top:26px; font:600 22px/1 Sans; letter-spacing:.3em; text-transform:uppercase; color:var(--mute); }
+.b .hair.b { top:860px; }
+.b .word { left:108px; top:910px; font-size:250px; }
+.b .tag { right:120px; top:930px; font-size:64px; text-align:right; }
+
+/* C: Swiss, the name rotated up the left edge */
+.c .vert { position:absolute; left:150px; top:1090px; transform:rotate(-90deg); transform-origin:0 0; font:900 300px/.8 Serif; letter-spacing:-.045em; }
+.c .col { position:absolute; left:520px; top:120px; width:560px; }
+.c .col .caps { margin-bottom:46px; }
+.c .col .tg { font:700 88px/1.02 Sans; letter-spacing:-.025em; }
+.c .col .sb { font:400 38px/1.4 Sans; color:var(--mute); margin-top:44px; }
+.c .col .list { margin-top:80px; border-top:3px solid var(--ink); }
+.c .col .list div { font:600 26px/1 Sans; letter-spacing:.3em; padding:22px 0; border-bottom:2px solid var(--ink); display:flex; justify-content:space-between; }
+.c .s1 { left:1200px; top:120px; width:520px; }
+.c .s2 { left:1770px; top:120px; width:510px; }
+.c .s3 { left:1770px; top:1000px; width:510px; }
+</style></head>
+<body>
+<div id="root"></div>
+<script>
+const q = new URLSearchParams(location.search);
+const layout = q.get("layout") || "a", theme = q.get("theme") || "light";
+const shot = (n) => `screens/${n}.png`;
+const S = (cls, n, alt) => `<div class="screen ${cls}"><img src="${shot(n)}" alt="${alt||""}"></div>`;
+document.body.className = `${layout} ${theme}`;
+const tpl = {
+a: `<div class="top caps">Open-source firmware &nbsp;/&nbsp; reTerminal Sticky</div>
+    <div class="rule t"></div>
+    <div class="word">Inkwell.</div>
+    <div class="tag">A little screen.<br>A lot to explore.</div>
+    <div class="sub">An e-ink desk companion,<br>drawn for paper.</div>
+    ${S("s1","today")}${S("s2","clock")}
+    <div class="rule b"></div>
+    <div class="foot caps"><span>Read · Play · Work · Explore</span><span>Free &amp; open source</span></div>`,
+b: `<div class="row">${["today:Today","clock:Clock · Noir","clock2:Clock · Words","clock3:Clock · Capsule","game:Mancala"].map(x=>{const [n,c]=x.split(":");return `<figure>${S("",n)}<figcaption>${c}</figcaption></figure>`}).join("")}</div>
+    <div class="hair b"></div>
+    <div class="word">Inkwell.</div>
+    <div class="tag">A little screen.<br>A lot to explore.</div>`,
+c: `<div class="vert">Inkwell.</div>
+    <div class="col"><div class="caps">reTerminal Sticky</div>
+      <div class="tg">A little screen. A lot to explore.</div>
+      <div class="sb">Open-source firmware that turns a small e-paper display into a desk companion.</div>
+      <div class="list"><div><span>READ</span><span>01</span></div><div><span>PLAY</span><span>02</span></div><div><span>WORK</span><span>03</span></div><div><span>EXPLORE</span><span>04</span></div></div></div>
+    ${S("s1","today")}${S("s2","clock")}`,
+};
+document.getElementById("root").innerHTML = tpl[layout];
+</script>
+</body></html>
