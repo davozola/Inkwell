@@ -43,6 +43,13 @@ PY
     timeout 240 xvfb-run -a "$BIN" > "$OUT/$name.log" 2>&1 || true
   echo "$name: $(ls $OUT/${name}*.bmp 2>/dev/null | wc -l) shots"
 }
+# GALLERY=1 takes the curated README and site gallery instead (gallery.list),
+# with the seed pinned so generated puzzles come out the same every time.
+if [ -n "${GALLERY:-}" ]; then
+  export CROSSPLAY_SEED=${CROSSPLAY_SEED:-7}
+  source "$(dirname "$0")/gallery.list"
+  exit 0
+fi
 shoot home "" 3000 ""
 shoot gamelist "" 3000 "TAP:120,635"
 shoot hoy "HOY" 8000 "TAP:450,779;W25000;SHOT;$LEFT;$LEFT;$LEFT;$LEFT;$UP;$LEFT;$LEFT"
