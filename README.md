@@ -19,7 +19,7 @@
 
 ---
 
-The [reTerminal Sticky](https://www.seeedstudio.com/) is a 3.97-inch e-paper
+The [reTerminal Sticky](https://www.seeedstudio.com/reTerminal-Sticky-p-6861.html) is a 3.97-inch e-paper
 screen with touch, Wi-Fi, Bluetooth, a microphone and a temperature sensor,
 made to sit on a desk. Inkwell started as a few apps for mine. Then came a
 clock, a weather page, a couple of games, a Catalan course, a Bluetooth slide
@@ -169,8 +169,8 @@ also speaks Catalan.
 
 ## Hardware
 
-Inkwell runs on the **Seeed reTerminal Sticky** (ESP32-S3, 16 MB flash, 8 MB
-PSRAM, 3.97" e-paper with touch). That's the only device it's built and tested
+Inkwell runs on the **Seeed reTerminal Sticky** (ESP32-S3, 3.97" 800×480
+e-paper with touch). That's the only device it's built and tested
 for. The underlying CrossPoint firmware also runs on Xteink e-readers; if
 that's what you have, use [CrossPoint](https://github.com/crosspoint-reader/crosspoint-reader)
 or [CrossPlay](https://github.com/ma-r-s/crossplay).

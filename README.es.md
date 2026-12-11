@@ -19,7 +19,7 @@
 
 ---
 
-La [reTerminal Sticky](https://www.seeedstudio.com/) es una pantalla de papel
+La [reTerminal Sticky](https://www.seeedstudio.com/reTerminal-Sticky-p-6861.html) es una pantalla de papel
 electrónico de 3,97 pulgadas con pantalla táctil, wifi, Bluetooth, micrófono y
 sensor de temperatura, pensada para vivir en un escritorio. Inkwell empezó como
 un par de apps para la mía. Luego llegó un reloj, una página del tiempo, unos
@@ -170,8 +170,8 @@ Las apps y los juegos siguen el idioma del dispositivo, **español** o
 
 ## Hardware
 
-Inkwell funciona en la **reTerminal Sticky de Seeed** (ESP32-S3, 16 MB de
-flash, 8 MB de PSRAM, papel electrónico táctil de 3,97"). Es el único
+Inkwell funciona en la **reTerminal Sticky de Seeed** (ESP32-S3, papel
+electrónico táctil de 3,97" y 800×480). Es el único
 dispositivo para el que se compila y se prueba. El firmware de base,
 CrossPoint, también funciona en los lectores Xteink; si tienes uno de esos, usa
 [CrossPoint](https://github.com/crosspoint-reader/crosspoint-reader) o
