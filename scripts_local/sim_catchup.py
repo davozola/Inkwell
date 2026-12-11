@@ -732,6 +732,23 @@ def main(env):
         "BoardConfig::hasHorizontalKeys (the X4 Pro's front row)",
         marker="hasHorizontalKeys",
     )
+    # The reader and main.cpp ask whether Back shares its pin with Power (the
+    # Sticky's single key). The simulator's profile names only Up and Down, so
+    # give it Back and Power, both unassigned: never shared, as on the X4 Pro.
+    patch(
+        src / "BoardConfig.h",
+        "    int8_t toggleSwitch = -1;\n  } input;",
+        "    int8_t toggleSwitch = -1;\n    int8_t back = -1;\n    int8_t power = -1;\n  } input;",
+        "BoardProfile input.back / input.power (unassigned)",
+        marker="int8_t back = -1;",
+    )
+    patch(
+        src / "BoardConfig.h",
+        "struct BoardProfile {\n  Board board;",
+        "constexpr int8_t PIN_UNASSIGNED = -1;\n\nstruct BoardProfile {\n  Board board;",
+        "BoardConfig::PIN_UNASSIGNED",
+        marker="PIN_UNASSIGNED",
+    )
     # Upstream's power-button classifier (#4407, 2026-11-15) asks the board how
     # its buttons report: CrossPointSettings::hasPowerDoubleClick() and
     # MappedInputManager compare BoardConfig::ACTIVE.inputStyle with
