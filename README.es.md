@@ -4,10 +4,9 @@
 </h1>
 
 <p align="center">
-  <strong>Un compañero de escritorio en tinta electrónica.</strong><br>
+  <strong>Tu reTerminal Sticky, convertida en un compañero de escritorio.</strong><br>
   Firmware libre para la reTerminal Sticky de <a href="https://www.seeedstudio.com/">Seeed</a>.<br><br>
-  Reloj, tiempo, tu música, noticias y ochenta juegos y herramientas,<br>
-  en una pantalla que descansa en su soporte y aguanta días.
+  <strong>30 apps</strong> &middot; <strong>más de 50 juegos</strong> &middot; <strong>11 relojes</strong> &middot; <strong>10 diseños de Hoy</strong> &middot; <strong>sin telemetría</strong>
 </p>
 
 <p align="center">
@@ -35,22 +34,36 @@
 </p>
 <p align="center"><sub>En el escritorio: fotos reales de una Sticky con Inkwell.</sub></p>
 
-Inkwell es un firmware libre para la **Seeed reTerminal Sticky**, la pantalla
-de papel electrónico de 3,97" con táctil, Wi-Fi y Bluetooth. Conserva el magnífico lector de libros
-[CrossPoint](https://github.com/crosspoint-reader/crosspoint-reader) y los
-juegos de [CrossPlay](https://github.com/ma-r-s/crossplay), y añade lo que
-mejor se le da a una pantalla que se queda quieta: un reloj de sobremesa con
-diez esferas, una página para el soporte, partes de navegación, un mando de
-Plexamp, un pasador de diapositivas, un Stream Deck por Bluetooth, notas de
-voz, un lector de noticias y mucho más.
+La reTerminal Sticky es un aparato precioso: una pantalla de papel electrónico
+de 3,97" con táctil, Wi-Fi, Bluetooth, micrófono y sensor de temperatura,
+pensada para estar días en tu mesa con una sola carga. **Inkwell la convierte
+en un auténtico compañero de escritorio.**
 
-Todo funciona en el propio dispositivo: sin app acompañante, sin cuentas con
-nosotros y sin servidores intermedios.
+Parte del magnífico lector de libros
+[CrossPoint](https://github.com/crosspoint-reader/crosspoint-reader) y de los
+juegos de [CrossPlay](https://github.com/ma-r-s/crossplay), y construye todo lo demás a su
+alrededor: relojes y paneles diseñados para
+papel, una suite de lectura y noticias, herramientas Bluetooth para trabajar,
+un curso de catalán y más de cincuenta juegos.
+
+### Por qué Inkwell
+
+- **Diseñado para papel electrónico, no adaptado a él.** Cada pantalla está
+  dibujada para este panel: tipografía de verdad, ilustraciones tramadas y
+  diseños que se leen desde el otro lado de la mesa.
+- **Para mirar de un vistazo.** Déjala en Hoy, en un reloj o en Markets y se
+  mantiene al día sola.
+- **Privado por diseño.** Todo funciona en el propio aparato: sin app
+  acompañante, sin cuenta de Inkwell, sin servidores intermedios y sin
+  telemetría.
+- **Se instala desde el navegador.** La conectas, pulsas un botón y en unos
+  minutos está. La tarjeta SD no se toca.
+- **En castellano e inglés.** Apps y juegos siguen el idioma del aparato.
 
 ## Qué lleva
 
 **En el soporte:** Hoy (hora, tiempo, mercados, mar y efemérides en diez
-diseños, vertical o apaisado), Reloj (diez esferas con tipografía propia),
+diseños, vertical o apaisado), Reloj (once esferas con tipografía propia, una de ellas te dice la hora con palabras),
 Weather, Naval Weather (viento en nudos, oleaje y mar de fondo, con Open-Meteo
 o meteoblue), Markets (acciones, ETF y bitcoin, con tu cartera), Casa
 (temperatura y humedad de la habitación), Pomodoro y Wallpapers (66 grabados

@@ -4,10 +4,9 @@
 </h1>
 
 <p align="center">
-  <strong>A desk companion for e-ink.</strong><br>
+  <strong>Your reTerminal Sticky, reimagined as a desk companion.</strong><br>
   Open-source firmware for the <a href="https://www.seeedstudio.com/">Seeed</a> reTerminal Sticky.<br><br>
-  A clock, the weather, your music, the news and eighty games and tools,<br>
-  on a screen that sits quietly on its stand and lasts for days.
+  <strong>30 apps</strong> &middot; <strong>50+ games</strong> &middot; <strong>11 clock faces</strong> &middot; <strong>10 Today designs</strong> &middot; <strong>no telemetry</strong>
 </p>
 
 <p align="center">
@@ -35,26 +34,40 @@
 </p>
 <p align="center"><sub>On the desk: real photos of a Sticky running Inkwell.</sub></p>
 
-Inkwell is open-source firmware for the **Seeed reTerminal Sticky**, the 3.97"
-e-paper panel with touch, Wi-Fi and Bluetooth. It keeps the excellent [CrossPoint](https://github.com/crosspoint-reader/crosspoint-reader)
-e-book reader and the games of [CrossPlay](https://github.com/ma-r-s/crossplay),
-and adds the things a screen that holds still is good at: a desk clock with
-ten faces, a morning page for the stand, sailing forecasts, a Plexamp remote,
-a slide clicker, a Bluetooth shortcut deck, voice notes, a news reader and
-more.
+The reTerminal Sticky is a lovely piece of hardware: a 3.97" e-paper screen with
+touch, Wi-Fi, Bluetooth, a microphone and a temperature sensor, made to sit on a
+desk for days on a single charge. **Inkwell turns it into a real desk
+companion.**
 
-Everything runs on the device. No companion app, no account with us, no
-server in the middle. The apps follow the reader's language setting: English,
-or Spanish when the device is set to Spanish or Catalan.
+It starts from the excellent [CrossPoint](https://github.com/crosspoint-reader/crosspoint-reader)
+e-book reader and the games of [CrossPlay](https://github.com/ma-r-s/crossplay),
+and builds everything else around them: clocks and dashboards designed
+for paper, a news and reading suite, Bluetooth tools for work, a Catalan
+course, and more than fifty games.
+
+### Why Inkwell
+
+- **Designed for e-paper, not ported to it.** Every screen is drawn for this
+  panel: real typography, dithered artwork and layouts that read from across
+  the desk.
+- **Glanceable by default.** Leave it on Today, a clock or Markets and it keeps
+  itself up to date in the background.
+- **Private by design.** Everything runs on the device. No companion app, no
+  Inkwell account, no server in the middle, no telemetry.
+- **Installs from your browser.** Plug it in, press a button, done in a few
+  minutes. Your SD card is never touched.
+- **English and Spanish.** Apps and games follow the device language.
 
 ## What's on it
 
 ### On the stand
 
+The screen that holds still, put to work: always on, always current, readable at a glance.
+
 | | |
 | --- | --- |
 | **Today** | One page with the time, weather, markets, sea state and what happened on this day. Ten designs, portrait or landscape, swipe to change. |
-| **Clock** | Ten clock faces, each with its own typography: editorial, dot matrix, poster, grotesque, noir, terminal, capsule, pixel, words and analog. |
+| **Clock** | Eleven clock faces, each with its own typography: editorial, dot matrix, poster, grotesque, noir, terminal, capsule, pixel, analog, a handwritten one, and one that tells the time in words. |
 | **Weather** | Open-Meteo forecast for up to six cities, with landscape layouts designed for a desk. |
 | **Naval Weather** | A sailor's forecast: wind in knots, waves, swell and water temperature, from Open-Meteo or meteoblue (your own key), 8:00 to 21:00. |
 | **Markets** | Stocks, ETFs (European too) and Bitcoin in a dashboard, with a portfolio of what you own. |
@@ -67,6 +80,8 @@ or Spanish when the device is set to Spanish or Catalan.
 </p>
 
 ### Reading
+
+A complete reading suite, from novels to the morning news, on a screen that's kind to your eyes.
 
 | | |
 | --- | --- |
@@ -89,6 +104,8 @@ or Spanish when the device is set to Spanish or Catalan.
 
 ### At work
 
+Your desk's quiet sidekick: it clicks your slides, fires your shortcuts and takes your notes.
+
 | | |
 | --- | --- |
 | **Presenter** | A Bluetooth slide clicker for PowerPoint, Keynote and Google Slides, with a talk timer. Pairs as a keyboard; nothing to install. |
@@ -105,7 +122,7 @@ or Spanish when the device is set to Spanish or Catalan.
 
 ### Games
 
-Over fifty, from CrossPlay and new ones: Chess, Go, Hive, Tak, Mancala,
+Over fifty games, from CrossPlay and new ones, each drawn for the panel, many with a computer opponent: Chess, Go, Hive, Tak, Mancala,
 Reversi, Sudoku, Kakuro, Slitherlink, Shikaku, Akari, Hashi, Picross, Murdle,
 Wordle, Connections, Solitaire, Hearts, Lichess tactics, six detective cases,
 and **KIDS**, ten games for small children in English, Spanish or Catalan, with
