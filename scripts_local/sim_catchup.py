@@ -696,9 +696,9 @@ def main(env):
     # set it, so the interactive window is unchanged.
     patch(
         src / "HalDisplay.cpp",
-        "SDL_WINDOW_SHOWN | SDL_WINDOW_ALLOW_HIGHDPI);",
+        "SDL_WINDOW_SHOWN | SDL_WINDOW_ALLOW_HIGHDPI |",
         '(std::getenv("CROSSPOINT_SIM_HIDDEN") ? SDL_WINDOW_HIDDEN : SDL_WINDOW_SHOWN) |\n'
-        "                                SDL_WINDOW_ALLOW_HIGHDPI);",
+        "                                SDL_WINDOW_ALLOW_HIGHDPI |",
         "HalDisplay: CROSSPOINT_SIM_HIDDEN opens the window hidden",
         marker="CROSSPOINT_SIM_HIDDEN",
     )
