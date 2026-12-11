@@ -32,17 +32,19 @@ figcaption b { color:var(--ink); font-weight:600; }
 // cols: grid template; items: [shot, caption, extra class]
 const PLATES = {
   clocks: { n:"01", t:"Clocks & dashboards", cols:"repeat(6,1fr)", items:[
-    ["g_hoy_1","Today · Dials"],["g_hoy_3","Today · Newspaper"],["g_reloj_4","Clock · Noir"],["g_reloj_8","Clock · Words"],["g_reloj_6","Clock · Capsule"],["g_reloj_9","Clock · Analog"],
-    ["g_weather","Weather"],["g_markets","Markets"],["g_naval","Naval weather"],["g_casa","Room"],["g_reloj_1","Clock · Dot matrix"],["g_pomodoro_1","Pomodoro"]]},
+    ["g_hoy_4","Today · The Daily"],["g_hoy_7","Today · Poster"],["g_reloj_4","Clock · Noir"],["g_reloj_8","Clock · Words"],["g_reloj_6","Clock · Capsule"],["g_reloj_9","Clock · Analog"],
+    ["g_weather_1","Weather"],["g_markets_1","Markets"],["g_naval_1","Naval weather"],["g_casa","Room"],["g_hoy_11","Today · Almanac"],["g_reloj_10","Clock · Handwritten"]]},
   reading: { n:"02", t:"Reading & discovery", cols:"repeat(5,1fr)", items:[
-    ["g_news_1","News"],["g_hn_2","Hacker News"],["g_wikipedia_1","Wikipedia"],["g_batch_1","The Batch"],["g_discover","Discover"]]},
-  music: { n:"03", t:"Music", cols:"repeat(4,1fr)", items:[
-    ["g_theory","Music theory"],["g_theory_2","Music theory · Rhythm"],["g_linernotes","Liner notes"],["g_fmguide_1","FM-1 guides"]]},
-  work: { n:"04", t:"Productivity & tools", cols:"repeat(5,1fr)", items:[
-    ["g_presenter","Presenter"],["g_voz","Voice"],["g_rpn","RPN 12C"],["g_parlem_1","Parlem"],["g_dita_1","Dita"]]},
+    ["g_rss_1","RSS"],["g_rss_2","RSS · a post"],["g_news_1","News"],["g_hn_2","Hacker News"],
+    ["g_batch_3","The Batch"],["g_wikipedia_1","Wikipedia"],["g_efemerides","On this day"],["g_discover_1","Discover"],["g_news","News · sections"]]},
+  music: { n:"03", t:"Music", cols:"repeat(5,1fr)", items:[
+    ["g_theory_1","Music theory · Chords"],["g_theory_2","Music theory · Changes"],["g_theory_3","Music theory · Rhythm"],["g_fmguide","FM-1 guides"],["g_fmguide_1","FM-1 · Felucca"]]},
+  work: { n:"04", t:"Productivity & tools", cols:"repeat(6,1fr)", items:[
+    ["g_presenter","Presenter"],["g_voz","Voice"],["g_rpn","RPN 12C"],["g_pomodoro","Pomodoro"],["g_deck_1","Deck · Mac shortcuts","span2"],
+    ["g_parlem","Parlem · Catalan","span2"],["g_dita_1","Dita · a saying a day","span2"]]},
   games: { n:"05", t:"Games", cols:"repeat(6,1fr)", items:[
-    ["g_chess_2","Chess"],["g_sudoku_1","Sudoku"],["g_tak_1","Tak"],["g_hive_1","Hive"],["g_kakuro_1","Kakuro"],["g_picross_2","Picross"],
-    ["g_wordle_1","Wordle"],["g_connections_1","Connections"],["g_misterios_2","Mysteries"],["g_mancala_1","Mancala"],["g_mastermind_1","Mastermind"],["g_laberint_1","Kids · Maze"]]},
+    ["g_chess_10","Chess"],["g_tak_8","Tak"],["g_hive_4","Hive"],["g_reversi_1","Reversi"],["g_sudoku_8","Sudoku"],["g_minesweeper_4","Minesweeper"],
+    ["g_mastermind_22","Mastermind"],["g_hashi_1","Hashi"],["g_slitherlink_1","Slitherlink"],["g_misterios_3","Mysteries"],["g_murdle_2","Murdle"],["g_laberint_1","Kids · Maze"]]},
 };
 const q = new URLSearchParams(location.search);
 const P = PLATES[q.get("plate") || "clocks"];
@@ -51,7 +53,7 @@ document.getElementById("n").textContent = P.n;
 document.getElementById("t").textContent = P.t;
 const g = document.getElementById("g");
 g.style.gridTemplateColumns = P.cols;
-g.innerHTML = P.items.map(([s, c, k]) => `<figure class="${k||""}"><div class="screen"><img src="screens/${s}.png"></div><figcaption>${c}</figcaption></figure>`).join("");
+g.innerHTML = P.items.map(([s, c, k]) => `<figure class="${k||""}"><div class="screen"><img src="../../../inkwell-site/screens/${s}.png"></div><figcaption>${c}</figcaption></figure>`).join("");
 window.PLATE_NAMES = Object.keys(PLATES);
 </script>
 </body></html>

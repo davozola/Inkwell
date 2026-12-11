@@ -1,79 +1,110 @@
-<p align="center">
-  <img src="docs/inkwell/banner.jpg" alt="Five photos of a reTerminal Sticky on a desk running Inkwell: a capsule clock, the Today page, a word clock, the weather and an RSS reader" width="100%">
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/inkwell/hero-dark.png">
+  <img src="docs/inkwell/hero-light.png" alt="Inkwell. A little screen. A lot to explore. Two real Inkwell screens: The Daily, a one-page newspaper with the time, weather, markets and this day in history, and the Noir clock face." width="100%">
+</picture>
 
-<h1 align="center">Inkwell</h1>
-
-<p align="center">
-  <strong>A little screen. A lot to explore.</strong><br>
-  Open-source firmware that turns the Seeed reTerminal Sticky into an e-ink desk companion.
-</p>
+Inkwell is free, open-source firmware for the Seeed
+[reTerminal Sticky](https://www.seeedstudio.com/reTerminal-Sticky-p-6861.html),
+the 3.97-inch e-paper display. It turns the Sticky into a desk companion:
+eleven clock faces and a daily dashboard, a calm reader, Bluetooth tools for
+work and more than fifty games, every screen drawn for paper. No Inkwell
+account, no companion app, no telemetry.
 
 <p align="center">
   <a href="https://davozola.github.io/Inkwell/#install"><strong>Install from your browser</strong></a> &nbsp;·&nbsp;
   <a href="https://davozola.github.io/Inkwell/">Website</a> &nbsp;·&nbsp;
   <a href="https://github.com/davozola/Inkwell/releases/latest">Latest release</a> &nbsp;·&nbsp;
-  <a href="#everything-on-it">What's on it</a> &nbsp;·&nbsp;
+  <a href="#a-tour">Tour</a> &nbsp;·&nbsp;
   <a href="README.es.md">Español</a>
 </p>
 
----
-
-The [reTerminal Sticky](https://www.seeedstudio.com/reTerminal-Sticky-p-6861.html) is a 3.97-inch e-paper
-screen with touch, Wi-Fi, Bluetooth, a microphone and a temperature sensor,
-made to sit on a desk. Inkwell started as a few apps for mine. Then came a
-clock, a weather page, a couple of games, a Catalan course, a Bluetooth slide
-clicker…
-
-Things got a little out of hand, in a good way. It's now **30 apps and 50+
-games**, every one of them drawn for e-paper rather than ported to it, and it
-installs from your browser in a few minutes.
-
-- **A desk clock with eleven faces**, and a Today page that puts your whole day on one sheet.
-- **A calm reader**: books (it's built on CrossPoint), RSS, Kagi News, Hacker News, Wikipedia.
-- **A Bluetooth sidekick** that clicks your slides and fires your shortcuts, with nothing to install on the computer.
-- **A tiny console**: Chess, Go, Hive, Tak, Mancala, logic puzzles, detective cases, and ten games for small children.
-- **No Inkwell account, no companion app, no telemetry.** Free and MIT licensed.
-
 <p align="center">
-  <img src="docs/inkwell/photos/noir-clock.jpg" width="24%" alt="Noir clock face">
-  <img src="docs/inkwell/photos/markets.jpg" width="24%" alt="The Markets panel">
-  <img src="docs/inkwell/photos/tak.jpg" width="24%" alt="Tak, a board game, on a five by five board">
-  <img src="docs/inkwell/photos/maze.jpg" width="24%" alt="A children's maze from KIDS">
+  <img src="docs/inkwell/photos/capsule-clock.jpg" width="16%" alt="A real Sticky on its stand showing the Capsule clock">
+  <img src="docs/inkwell/photos/today.jpg" width="16%" alt="The Today page on a real Sticky">
+  <img src="docs/inkwell/photos/word-clock.jpg" width="16%" alt="The word clock on a real Sticky: it is nine past ten">
+  <img src="docs/inkwell/photos/weather.jpg" width="16%" alt="The weather for Barcelona on a real Sticky">
+  <img src="docs/inkwell/photos/rss.jpg" width="16%" alt="The RSS reader on a real Sticky">
+  <img src="docs/inkwell/photos/tak.jpg" width="16%" alt="Tak on a real Sticky">
 </p>
-<p align="center"><sub>Every photo here is a real Sticky running Inkwell, shot on a desk.</sub></p>
+<p align="center"><sub>Not renders: a real Sticky running Inkwell, on a real desk.</sub></p>
 
-## Install
+## How it came about
 
-You need a reTerminal Sticky, a USB-C cable and a computer.
+The reTerminal Sticky is a lovely little thing: e-paper with touch, Wi-Fi,
+Bluetooth, a microphone and a temperature sensor, made to sit on a desk.
+Inkwell started as a few apps for mine. Then came a clock, a weather page, a
+couple of games, a Catalan course, a Bluetooth slide clicker…
 
-**From your browser (easiest).** Open the
-[install page](https://davozola.github.io/Inkwell/#install) in Chrome or Edge,
-connect the Sticky, wake it up, press **Install Inkwell** and pick it from the
-list. It takes about five minutes and the Sticky restarts into Inkwell. Your SD
-card isn't touched.
+Things got a little out of hand, in a good way. It now runs 30 apps and 50+
+games, built on the [CrossPoint](https://github.com/crosspoint-reader/crosspoint-reader)
+e-book reader and Mario Ruiz's [CrossPlay](https://github.com/ma-r-s/crossplay),
+and it installs from your browser in a few minutes.
 
-**From the terminal.** Download `inkwell-sticky-full.bin` from the
-[latest release](https://github.com/davozola/Inkwell/releases/latest), then:
+## A tour
 
-```bash
-pip install esptool
-esptool.py --chip esp32s3 --baud 921600 write_flash 0x0 inkwell-sticky-full.bin
-```
+Every picture below is a screenshot taken from the firmware itself, at the
+panel's own resolution.
 
-If esptool can't find the Sticky, add `--port` (`/dev/cu.usbmodem1101` on a
-Mac, `/dev/ttyACM0` on Linux, `COM5` on Windows). If it still doesn't show up,
-hold the boot button while plugging it in.
+### Clocks and dashboards
 
-Updates are installed the same way. Inkwell uses one large app slot on the
-Sticky, so it doesn't update itself over Wi-Fi.
+The screen you'll look at most. Eleven clock faces, each with its own type,
+and Today, which puts the time, the weather, the markets, the sea and this day
+in history on one page, in ten designs.
 
-## Everything on it
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/inkwell/tour/clocks-dark.png">
+  <img src="docs/inkwell/tour/clocks-light.png" alt="Inkwell screens: Today in The Daily and Poster designs, the Noir, Words, Capsule, Analog and Handwritten clock faces, Weather, Markets, Naval Weather, Room and the Almanac Today" width="100%">
+</picture>
+
+### Reading and discovery
+
+The CrossPoint e-book reader, and around it your own RSS feeds, Kagi News,
+Hacker News, DeepLearning.AI's The Batch, Wikipedia, On This Day and what's
+rising on GitHub, all in the same quiet layout.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/inkwell/tour/reading-dark.png">
+  <img src="docs/inkwell/tour/reading-light.png" alt="Inkwell screens: an RSS feed and post, a Kagi News story and its sections, the Hacker News front page, a story from The Batch, a Wikipedia article, On This Day and Discover" width="100%">
+</picture>
+
+### Music
+
+Scales, chords, progressions and Euclidean rhythms in Music Theory, and
+chapter-by-chapter guides to the community firmwares for the M-VAVE FM-1
+synth. Jukebox, a Plexamp remote, and Liner Notes, notes on your own record
+collection, need your Plex account and your own pack, so they're not pictured.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/inkwell/tour/music-dark.png">
+  <img src="docs/inkwell/tour/music-light.png" alt="Inkwell screens: Music Theory chords, changes and Euclidean rhythm, and the FM-1 guides" width="100%">
+</picture>
+
+### Productivity and tools
+
+The Sticky pairs over Bluetooth as a keyboard: a slide clicker with a talk
+timer, and pages of shortcut buttons for macOS and Windows. Plus voice notes,
+an HP-12C-style calculator, a focus timer, and a little Catalan every day.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/inkwell/tour/work-dark.png">
+  <img src="docs/inkwell/tour/work-light.png" alt="Inkwell screens: Presenter, Voice, RPN 12C, Pomodoro, Deck's Mac shortcuts, Parlem and Dita" width="100%">
+</picture>
+
+### Games
+
+Fifty-two of them, many with a computer opponent at three levels. These are
+real positions, played in the simulator.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/inkwell/tour/games-dark.png">
+  <img src="docs/inkwell/tour/games-light.png" alt="Inkwell games in progress: Chess, Tak, Hive, Reversi, Sudoku, Minesweeper, Mastermind, Hashi, Slitherlink, Mysteries, Murdle and the KIDS maze" width="100%">
+</picture>
+
+<details>
+<summary><strong>Everything on it</strong>: all 30 apps and 52 games, and what each one needs</summary>
 
 Sorted by when you'd reach for it. Labels say what an app needs beyond the
 Sticky itself; anything without one works offline.
-
-<img src="docs/inkwell/photos/today.jpg" width="200" align="right" alt="The Today page on a reTerminal Sticky">
 
 ### On your desk
 
@@ -130,8 +161,6 @@ Sticky itself; anything without one works offline.
 
 ### Play
 
-<img src="docs/inkwell/photos/mancala.jpg" width="200" align="right" alt="Mancala in landscape on a reTerminal Sticky">
-
 Fifty-two games, many with a computer opponent at three levels.
 
 - **Board and strategy:** Chess, Go (9×9 to 19×19), Hive, Tak, Mancala, Reversi, Checkers, Connect Four, Hex, Dots and Boxes, Battleship, Toy Battle
@@ -143,11 +172,32 @@ Fifty-two games, many with a computer opponent at three levels.
 
 Each of the apps and games Inkwell adds, in more detail: [docs/inkwell/apps.md](docs/inkwell/apps.md).
 
-<br clear="right">
+</details>
 
-<p align="center">
-  <img src="docs/inkwell/games.png" alt="Screen captures of some of Inkwell's games" width="100%">
-</p>
+## Install
+
+You need a reTerminal Sticky, a USB-C cable and a computer.
+
+**From your browser (easiest).** Open the
+[install page](https://davozola.github.io/Inkwell/#install) in Chrome or Edge,
+connect the Sticky, wake it up, press **Install Inkwell** and pick it from the
+list. It takes about five minutes and the Sticky restarts into Inkwell. Your SD
+card isn't touched.
+
+**From the terminal.** Download `inkwell-sticky-full.bin` from the
+[latest release](https://github.com/davozola/Inkwell/releases/latest), then:
+
+```bash
+pip install esptool
+esptool.py --chip esp32s3 --baud 921600 write_flash 0x0 inkwell-sticky-full.bin
+```
+
+If esptool can't find the Sticky, add `--port` (`/dev/cu.usbmodem1101` on a
+Mac, `/dev/ttyACM0` on Linux, `COM5` on Windows). If it still doesn't show up,
+hold the boot button while plugging it in.
+
+Updates are installed the same way. Inkwell uses one large app slot on the
+Sticky, so it doesn't update itself over Wi-Fi.
 
 ## What it needs, honestly
 

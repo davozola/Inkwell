@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://davozola.github.io/Inkwell/shots/social.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="Inkwell running on a reTerminal Sticky: a capsule clock and the Today page">
+<meta property="og:image:alt" content="Inkwell. A little screen. A lot to explore. The Daily and the Noir clock face, two real Inkwell screens">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo-light.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -54,36 +54,49 @@ a:hover { text-decoration-thickness:2px; }
 
 /* masthead */
 .mast { display:flex; align-items:baseline; justify-content:space-between; padding:30px 0 16px; gap:20px; }
-.mast .brand { font:600 17px var(--sans); letter-spacing:.32em; text-decoration:none; }
+.mast .brand { text-decoration:none; font-size:12px; }
+.mast .brand .sl { color:var(--mute); margin:0 .5em; }
 .mast nav { display:flex; gap:26px; }
 .mast nav a { font:500 14px var(--sans); text-decoration:none; color:var(--mute); }
 .mast nav a:hover { color:var(--ink); }
 
-/* hero */
-.hero { padding:clamp(40px,7vw,92px) 0 clamp(28px,4vw,44px); }
-h1 { font:700 clamp(46px,8.6vw,112px)/.98 var(--serif); letter-spacing:-.025em; margin:0; }
-.hero .sub { font:400 clamp(19px,2vw,24px)/1.4 var(--sans); color:var(--mute); margin:28px 0 0; max-width:34em; }
-.hero .cta { display:flex; flex-wrap:wrap; align-items:center; gap:14px 26px; margin-top:36px; }
+/* cover */
+.cover { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:56px; align-items:start; padding:clamp(30px,5vw,64px) 0 clamp(30px,4vw,52px); }
+.wordmark { font:900 clamp(76px,10.4vw,150px)/.84 var(--serif); letter-spacing:-.045em; margin:0 0 0 -.04em; }
+.tagline { font:700 clamp(30px,3.5vw,46px)/1.06 var(--sans); letter-spacing:-.025em; margin:30px 0 0; }
+.cover .sub { font:400 18px/1.55 var(--sans); color:var(--mute); margin:24px 0 0; max-width:30em; }
+.cover .cta { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
+.cover .quiet { margin-top:16px; }
+.cover-screens { display:grid; grid-template-columns:1fr 1fr; gap:24px; padding-top:8px; }
 .btn { display:inline-block; font:600 15px/1 var(--sans); padding:16px 24px; background:var(--ink); color:var(--paper); text-decoration:none; border:2px solid var(--ink); }
 .btn:hover { background:#000; }
 .btn.ghost { background:transparent; color:var(--ink); }
 .quiet { font-size:14px; color:var(--mute); }
-.verbs { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px 18px; padding:18px 0; }
+.verbs { display:flex; align-items:baseline; gap:8px 18px; padding:18px 0; flex-wrap:wrap; }
 .verbs i { font-style:normal; color:var(--mute); }
+.verbs .free { margin-left:auto; font-weight:600; }
 
-/* photo band */
-.band { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; padding:34px 0 10px; }
-.band figure, .story figure, .pair figure { margin:0; }
-.band img { aspect-ratio:3/4; object-fit:cover; width:100%; }
-figcaption { font:500 12px/1.4 var(--sans); letter-spacing:.14em; text-transform:uppercase; color:var(--mute); margin-top:10px; }
+/* a firmware screen on its panel */
+.scr { margin:0; }
+.panel { background:#e2e1da; padding:6px; box-shadow:0 0 0 1px #cfcdc5; }
+.panel img { width:100%; mix-blend-mode:multiply; }
+figcaption { font:500 11px/1.4 var(--sans); letter-spacing:.16em; text-transform:uppercase; color:var(--mute); margin-top:10px; }
 
 /* intro */
-.intro { display:grid; grid-template-columns:1fr 2fr; gap:40px; padding:64px 0; }
+.intro { display:grid; grid-template-columns:1fr 2fr; gap:40px; padding:56px 0 64px; }
 .intro p { margin:0 0 1em; font:400 clamp(20px,2.1vw,25px)/1.5 var(--serif); }
 .intro p.small { font:400 17px/1.6 var(--sans); color:var(--mute); }
+.small-h { margin:0 0 14px; font-size:12px; color:var(--mute); }
 .facts { list-style:none; padding:0; margin:0; border-top:1px solid var(--ink); }
 .facts li { display:flex; justify-content:space-between; align-items:baseline; padding:12px 0; border-bottom:1px solid var(--hair); font-size:15px; }
 .facts b { font:700 30px/1 var(--serif); }
+
+/* photos */
+.desk { padding-bottom:60px; }
+.strip { display:grid; grid-template-columns:repeat(6,1fr); gap:12px; margin-bottom:12px; }
+.strip figure, .photo-wide { margin:0; }
+.strip img { aspect-ratio:3/4; object-fit:cover; width:100%; }
+.photo-wide { margin-top:44px; max-width:460px; }
 
 /* sections */
 section { padding:0 0 84px; }
@@ -91,21 +104,18 @@ section { padding:0 0 84px; }
 h2 { font:700 clamp(34px,4.6vw,58px)/1.02 var(--serif); letter-spacing:-.02em; margin:0; }
 .head p { margin:6px 0 0; font-size:18px; color:var(--mute); max-width:36em; }
 
-/* stories */
-.story { display:grid; grid-template-columns:5fr 7fr; gap:48px; align-items:start; padding:40px 0; border-top:1px solid var(--hair); }
-.story:first-of-type { border-top:0; padding-top:0; }
-.story.flip { grid-template-columns:7fr 5fr; }
-.story.flip .text { order:2; }
-.story .num { font:600 13px var(--sans); letter-spacing:.24em; color:var(--mute); }
-.story h3 { font:700 clamp(28px,3.2vw,40px)/1.08 var(--serif); letter-spacing:-.015em; margin:10px 0 16px; }
-.story p { margin:0 0 1em; max-width:32em; }
-.story .needs { font-size:14px; color:var(--mute); border-top:1px solid var(--hair); padding-top:12px; margin-top:20px; }
-.solo { max-width:460px; }
-.pair { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-.trio { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
-.pair img, .trio img { aspect-ratio:3/4; object-fit:cover; width:100%; }
-.screens { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; align-items:end; }
-.screens img { border:1px solid var(--hair); background:#fff; width:100%; }
+/* tour plates */
+.plate { border-top:5px solid var(--ink); padding:20px 0 76px; }
+.plate-head { display:flex; align-items:baseline; gap:24px; }
+.plate-head .n { font:900 clamp(56px,7vw,96px)/.8 var(--serif); letter-spacing:-.03em; }
+.plate-head h2 { font:600 13px/1 var(--sans); letter-spacing:.3em; text-transform:uppercase; }
+.lede { font:400 clamp(18px,1.8vw,21px)/1.5 var(--serif); max-width:40em; margin:26px 0 36px; }
+.grid { display:grid; gap:34px 22px; align-items:end; }
+.g4 { grid-template-columns:repeat(4,1fr); } .g5 { grid-template-columns:repeat(5,1fr); } .g6 { grid-template-columns:repeat(6,1fr); }
+.span2 { grid-column:span 2; } .span3 { grid-column:span 3; }
+.feature { display:grid; grid-template-columns:1fr 2.2fr; gap:22px; align-items:start; }
+.split { display:grid; grid-template-columns:1fr 2.6fr; gap:40px; align-items:start; margin-top:26px; }
+.split .lede { margin-top:0; }
 
 /* catalogue */
 .cat { display:grid; grid-template-columns:repeat(3,1fr); gap:0 40px; }
@@ -158,18 +168,24 @@ footer .cols { display:flex; flex-wrap:wrap; justify-content:space-between; gap:
 footer a { color:var(--ink); }
 
 @media (max-width:900px) {
-  .intro, .head, .story, .story.flip { grid-template-columns:1fr; gap:22px; }
-  .story.flip .text { order:0; }
+  .cover, .intro, .head, .split { grid-template-columns:1fr; gap:26px; }
+  .feature { grid-template-columns:1fr; }
+  .feature .big { max-width:340px; }
+  .g6 { grid-template-columns:repeat(3,1fr); } .g5 { grid-template-columns:repeat(3,1fr); }
+  .span3 { grid-column:span 3; }
   .cat { grid-template-columns:1fr 1fr; }
   .needs-grid, .steps, .credits { grid-template-columns:1fr; gap:26px; }
-  .band { grid-template-columns:repeat(2,1fr); }
+  .strip { grid-template-columns:repeat(3,1fr); }
+  .mast nav a:not(.keep) { display:none; }
 }
 @media (max-width:600px) {
   .wrap { padding:0 20px; }
-  .mast nav a:not(.keep) { display:none; }
+  .mast { flex-direction:column; gap:10px; }
+  .g4, .g5, .g6 { grid-template-columns:repeat(2,1fr); gap:26px 14px; }
+  .span2, .span3 { grid-column:span 2; }
   .cat { grid-template-columns:1fr; }
-  .screens { grid-template-columns:repeat(2,1fr); }
-  .verbs { gap:6px; font-size:11px; letter-spacing:.14em; flex-wrap:nowrap; }
+  .verbs { gap:6px; font-size:11px; letter-spacing:.14em; }
+  .verbs .free { margin-left:0; width:100%; }
   .games { columns:1; }
   .btn { width:100%; text-align:center; }
 }
@@ -181,9 +197,9 @@ footer a { color:var(--ink); }
 
 <div class="wrap">
   <header class="mast">
-    <a class="brand" href="./" aria-label="Inkwell, home">INKWELL</a>
+    <a class="brand caps" href="./" aria-label="Inkwell, home">Open-source firmware <span class="sl">/</span> reTerminal Sticky</a>
     <nav aria-label="Main">
-      <a href="#desk">Tour</a><a href="#everything">Everything</a><a href="#needs">What it needs</a><a class="keep" href="#install">Install</a><a class="keep" href="https://github.com/davozola/Inkwell">GitHub</a>
+      <a href="#tour">Tour</a><a href="#everything">Everything</a><a href="#needs">What it needs</a><a class="keep" href="#install">Install</a><a class="keep" href="https://github.com/davozola/Inkwell">GitHub</a>
     </nav>
   </header>
   <hr class="rule">
@@ -191,148 +207,139 @@ footer a { color:var(--ink); }
 
 <main id="main">
 <div class="wrap">
-  <div class="hero">
-    <h1>A little screen.<br>A lot to explore.</h1>
-    <p class="sub">Inkwell is free, open-source firmware for the Seeed <a href="https://www.seeedstudio.com/reTerminal-Sticky-p-6861.html">reTerminal Sticky</a>. It turns that small e-paper display into a desk companion: part clock, part reader, part tiny console.</p>
-    <div class="cta">
-      <a class="btn" href="#install">Install from your browser</a>
-      <a class="btn ghost" href="https://github.com/davozola/Inkwell">Source on GitHub</a>
-      <span class="quiet" id="version-line">Free · MIT licence · a few minutes over USB</span>
+  <div class="cover">
+    <div class="cover-text">
+      <h1 class="wordmark">Inkwell.</h1>
+      <p class="tagline">A little screen.<br>A lot to explore.</p>
+      <p class="sub">Free, open-source firmware that turns the Seeed <a href="https://www.seeedstudio.com/reTerminal-Sticky-p-6861.html">reTerminal Sticky</a> into an e-ink desk companion: part clock, part reader, part tiny console. Drawn for paper.</p>
+      <div class="cta">
+        <a class="btn" href="#install">Install from your browser</a>
+        <a class="btn ghost" href="https://github.com/davozola/Inkwell">Source on GitHub</a>
+      </div>
+      <p class="quiet" id="version-line">Free · MIT licence · a few minutes over USB</p>
+    </div>
+    <div class="cover-screens">
+      <figure class="scr "><div class="panel"><img src="screens/g_hoy_4.png" width="480" height="800" loading="lazy" alt="Today in its newspaper design, The Daily: the time, the weather, the markets and this day in history"></div><figcaption>Today · The Daily</figcaption></figure>
+      <figure class="scr "><div class="panel"><img src="screens/g_reloj_4.png" width="480" height="800" loading="lazy" alt="The Noir clock face: 15:45 in white italic serif on black"></div><figcaption>Clock · Noir</figcaption></figure>
     </div>
   </div>
-  <hr class="hair">
-  <div class="verbs caps" aria-label="What it does"><span>Read</span><i aria-hidden="true">·</i><span>Play</span><i aria-hidden="true">·</i><span>Work</span><i aria-hidden="true">·</i><span>Listen</span><i aria-hidden="true">·</i><span>Explore</span></div>
-  <hr class="hair">
-
-  <div class="band">
-    <figure><img src="photos/capsule-clock-sm.jpg" srcset="photos/capsule-clock-sm.jpg 480w, photos/capsule-clock.jpg 900w" sizes="(max-width:900px) 50vw, 280px" width="480" height="640" alt="A reTerminal Sticky on its stand showing a big capsule-shaped clock reading 10:08"><figcaption>Clock · Capsule</figcaption></figure>
-    <figure><img src="photos/today-sm.jpg" srcset="photos/today-sm.jpg 480w, photos/today.jpg 900w" sizes="(max-width:900px) 50vw, 280px" width="480" height="640" alt="The Today page: an analog clock, the date, weather, markets and on this day"><figcaption>Today</figcaption></figure>
-    <figure><img src="photos/word-clock-sm.jpg" srcset="photos/word-clock-sm.jpg 480w, photos/word-clock.jpg 900w" sizes="(max-width:900px) 50vw, 280px" width="480" height="640" alt="The word clock, which reads: it is nine past ten"><figcaption>Clock · Words</figcaption></figure>
-    <figure><img src="photos/weather-sm.jpg" srcset="photos/weather-sm.jpg 480w, photos/weather.jpg 900w" sizes="(max-width:900px) 50vw, 280px" width="480" height="640" alt="The weather forecast for Barcelona, 11 degrees and overcast"><figcaption>Weather</figcaption></figure>
-  </div>
-  <p class="quiet">Every photo on this page is a real Sticky running Inkwell, shot on a desk.</p>
+  <hr class="rule">
+  <div class="verbs caps" aria-label="What it does"><span>Read</span><i aria-hidden="true">·</i><span>Play</span><i aria-hidden="true">·</i><span>Work</span><i aria-hidden="true">·</i><span>Listen</span><i aria-hidden="true">·</i><span>Explore</span><b class="free">Free &amp; open source</b></div>
 
   <div class="intro">
     <ul class="facts" aria-label="Inkwell in numbers">
       <li><span>Apps</span><b>30</b></li>
-      <li><span>Games</span><b>50+</b></li>
+      <li><span>Games</span><b>52</b></li>
       <li><span>Clock faces</span><b>11</b></li>
       <li><span>Today designs</span><b>10</b></li>
       <li><span>Inkwell accounts</span><b>0</b></li>
     </ul>
     <div>
-      <p>The reTerminal Sticky is a 3.97-inch e-paper screen with touch, Wi-Fi, Bluetooth, a microphone and a temperature sensor, built to sit on a desk. Inkwell started as a few apps for one of them. Then came a clock, a weather page, a couple of games, a Catalan course, a Bluetooth slide clicker…</p>
+      <h2 class="small-h caps">How it came about</h2>
+      <p>The reTerminal Sticky is a lovely little thing: a 3.97-inch e-paper screen with touch, Wi-Fi, Bluetooth, a microphone and a temperature sensor, made to sit on a desk. Inkwell started as a few apps for mine. Then came a clock, a weather page, a couple of games, a Catalan course, a Bluetooth slide clicker…</p>
       <p>Things got a little out of hand, in a good way.</p>
-      <p class="small">Every screen is drawn for e-paper rather than ported to it: real typography, dithered artwork, layouts you can read from across the room. It's built on the <a href="https://github.com/crosspoint-reader/crosspoint-reader">CrossPoint</a> e-book reader and Mario Ruiz's <a href="https://github.com/ma-r-s/crossplay">CrossPlay</a>, so the reading and many of the games come from them. Apps follow the device language: English, or Spanish.</p>
+      <p class="small">It's built on the <a href="https://github.com/crosspoint-reader/crosspoint-reader">CrossPoint</a> e-book reader and Mario Ruiz's <a href="https://github.com/ma-r-s/crossplay">CrossPlay</a>, so the reading and many of the games come from them. Apps follow the device language: English, or Spanish.</p>
     </div>
   </div>
 </div>
 
-<section id="desk"><div class="wrap">
-  <div class="head">
-    <h2>A short tour</h2>
-    <p>Seven things it does well. There's plenty more further down.</p>
+<section class="desk" aria-label="Photos"><div class="wrap">
+  <div class="strip">
+    <figure><img src="photos/capsule-clock-sm.jpg" srcset="photos/capsule-clock-sm.jpg 480w, photos/capsule-clock.jpg 900w" sizes="(max-width:700px) 33vw, 190px" width="480" height="640" loading="lazy" alt="A real Sticky on its stand showing the Capsule clock"><figcaption>Capsule</figcaption></figure>
+    <figure><img src="photos/today-sm.jpg" srcset="photos/today-sm.jpg 480w, photos/today.jpg 900w" sizes="(max-width:700px) 33vw, 190px" width="480" height="640" loading="lazy" alt="The Today page on a real Sticky"><figcaption>Today</figcaption></figure>
+    <figure><img src="photos/word-clock-sm.jpg" srcset="photos/word-clock-sm.jpg 480w, photos/word-clock.jpg 900w" sizes="(max-width:700px) 33vw, 190px" width="480" height="640" loading="lazy" alt="The word clock on a real Sticky: it is nine past ten"><figcaption>Words</figcaption></figure>
+    <figure><img src="photos/weather-sm.jpg" srcset="photos/weather-sm.jpg 480w, photos/weather.jpg 900w" sizes="(max-width:700px) 33vw, 190px" width="480" height="640" loading="lazy" alt="The weather for Barcelona on a real Sticky"><figcaption>Weather</figcaption></figure>
+    <figure><img src="photos/rss-sm.jpg" srcset="photos/rss-sm.jpg 480w, photos/rss.jpg 900w" sizes="(max-width:700px) 33vw, 190px" width="480" height="640" loading="lazy" alt="The RSS reader on a real Sticky"><figcaption>RSS</figcaption></figure>
+    <figure><img src="photos/tak-sm.jpg" srcset="photos/tak-sm.jpg 480w, photos/tak.jpg 900w" sizes="(max-width:700px) 33vw, 190px" width="480" height="640" loading="lazy" alt="Tak on a real Sticky"><figcaption>Tak</figcaption></figure>
+  </div>
+  <p class="quiet">Not renders: a real Sticky running Inkwell, on a real desk. Everything else on this page is a screenshot taken from the firmware itself.</p>
+</div></section>
+
+<section id="tour"><div class="wrap">
+  <div class="plate">
+    <div class="plate-head"><span class="n">01</span><h2>Clocks &amp; dashboards</h2></div>
+    <p class="lede">The screen you'll look at most. Eleven clock faces, each with its own type, and Today, which puts the time, the weather, your markets, the sea and this day in history on one page, in ten designs. The clock sets itself over Wi-Fi and checks every couple of hours.</p>
+    <div class="grid g6">
+      <figure class="scr "><div class="panel"><img src="screens/g_hoy_4.png" width="480" height="800" loading="lazy" alt="Today, The Daily design"></div><figcaption>Today · The Daily</figcaption></figure>
+      <figure class="scr "><div class="panel"><img src="screens/g_hoy_7.png" width="480" height="800" loading="lazy" alt="Today, the Poster design"></div><figcaption>Today · Poster</figcaption></figure>
+      <figure class="scr "><div class="panel"><img src="screens/g_reloj_4.png" width="480" height="800" loading="lazy" alt="The Noir clock face"></div><figcaption>Clock · Noir</figcaption></figure>
+      <figure class="scr "><div class="panel"><img src="screens/g_reloj_8.png" width="480" height="800" loading="lazy" alt="The Words clock face: it is fourteen to four"></div><figcaption>Clock · Words</figcaption></figure>
+      <figure class="scr "><div class="panel"><img src="screens/g_reloj_6.png" width="480" height="800" loading="lazy" alt="The Capsule clock face"></div><figcaption>Clock · Capsule</figcaption></figure>
+      <figure class="scr "><div class="panel"><img src="screens/g_reloj_9.png" width="480" height="800" loading="lazy" alt="The Analog clock face"></div><figcaption>Clock · Analog</figcaption></figure>
+      <figure class="scr "><div class="panel"><img src="screens/g_weather_1.png" width="480" height="800" loading="lazy" alt="Weather for Barcelona: now, hourly and the week"></div><figcaption>Weather</figcaption></figure>
+      <figure class="scr "><div class="panel"><img src="screens/g_markets_1.png" width="480" height="800" loading="lazy" alt="Markets: Bitcoin, the S&amp;P 500 and the Nasdaq with charts"></div><figcaption>Markets</figcaption></figure>
+      <figure class="scr "><div class="panel"><img src="screens/g_naval_1.png" width="480" height="800" loading="lazy" alt="Naval Weather: wind in knots, waves and swell for the week"></div><figcaption>Naval weather</figcaption></figure>
+      <figure class="scr "><div class="panel"><img src="screens/g_casa.png" width="480" height="800" loading="lazy" alt="Room: temperature and humidity from the built-in sensor"></div><figcaption>Room</figcaption></figure>
+      <figure class="scr "><div class="panel"><img src="screens/g_hoy_11.png" width="480" height="800" loading="lazy" alt="Today, the Almanac design with the moon"></div><figcaption>Today · Almanac</figcaption></figure>
+      <figure class="scr "><div class="panel"><img src="screens/g_reloj_10.png" width="480" height="800" loading="lazy" alt="The Handwritten clock face"></div><figcaption>Clock · Handwritten</figcaption></figure>
+    </div>
   </div>
 
-  <article class="story">
-    <div class="text">
-      <div class="num">01 · ON YOUR DESK</div>
-      <h3>Eleven ways to tell the time</h3>
-      <p>The clock is the thing you'll see most, so it got the most attention. Editorial serif, dot matrix, poster, grotesque, noir, terminal, capsule, pixel, analog, a handwritten one, and one that simply says <em>it is nine past ten</em>.</p>
-      <p>Swipe for the next face, tap to swap ink, turn it on its side. It sets itself from the internet and checks again every couple of hours.</p>
-      <p class="needs">Works offline once the time is set · Wi-Fi to sync</p>
+  <div class="plate">
+    <div class="plate-head"><span class="n">02</span><h2>Reading &amp; discovery</h2></div>
+    <p class="lede">The full CrossPoint e-book reader, with EPUB, fonts, a dictionary and KOReader sync. Around it, your own RSS feeds, Kagi News, Hacker News, DeepLearning.AI's <em>The Batch</em>, Wikipedia, On This Day and what's rising on GitHub, all in the same quiet layout.</p>
+    <div class="feature">
+      <figure class="scr big"><div class="panel"><img src="screens/g_rss_2.png" width="480" height="800" loading="lazy" alt="An RSS post from The Verge, set in a serif"></div><figcaption>RSS · a post</figcaption></figure>
+      <div class="grid g4">
+        <figure class="scr "><div class="panel"><img src="screens/g_rss_1.png" width="480" height="800" loading="lazy" alt="An RSS feed: the newest posts first"></div><figcaption>RSS</figcaption></figure>
+        <figure class="scr "><div class="panel"><img src="screens/g_news_1.png" width="480" height="800" loading="lazy" alt="A Kagi News story"></div><figcaption>News</figcaption></figure>
+        <figure class="scr "><div class="panel"><img src="screens/g_hn_2.png" width="480" height="800" loading="lazy" alt="The Hacker News front page"></div><figcaption>Hacker News</figcaption></figure>
+        <figure class="scr "><div class="panel"><img src="screens/g_batch_3.png" width="480" height="800" loading="lazy" alt="A story from The Batch"></div><figcaption>The Batch</figcaption></figure>
+        <figure class="scr "><div class="panel"><img src="screens/g_wikipedia_1.png" width="480" height="800" loading="lazy" alt="A Wikipedia article"></div><figcaption>Wikipedia</figcaption></figure>
+        <figure class="scr "><div class="panel"><img src="screens/g_efemerides.png" width="480" height="800" loading="lazy" alt="On This Day: science, history and culture"></div><figcaption>On this day</figcaption></figure>
+        <figure class="scr "><div class="panel"><img src="screens/g_discover_1.png" width="480" height="800" loading="lazy" alt="Discover: what's rising on GitHub"></div><figcaption>Discover</figcaption></figure>
+        <figure class="scr "><div class="panel"><img src="screens/g_news.png" width="480" height="800" loading="lazy" alt="News: the day's sections"></div><figcaption>News · sections</figcaption></figure>
+      </div>
     </div>
-    <div class="trio">
-      <figure><img src="photos/capsule-clock-sm.jpg" width="480" height="640" loading="lazy" alt="Capsule clock face"><figcaption>Capsule</figcaption></figure>
-      <figure><img src="photos/noir-clock-sm.jpg" width="480" height="640" loading="lazy" alt="Noir clock face, white serif numerals on black"><figcaption>Noir</figcaption></figure>
-      <figure><img src="photos/word-clock-sm.jpg" width="480" height="640" loading="lazy" alt="Word clock face"><figcaption>Words</figcaption></figure>
-    </div>
-  </article>
+  </div>
 
-  <article class="story flip">
-    <div class="text">
-      <div class="num">02 · ON YOUR DESK</div>
-      <h3>Your day on one page</h3>
-      <p>Today puts the time, the weather, your markets, the sea and something that happened on this day onto a single sheet you can leave on the stand. There are ten designs, from a newspaper front to an almanac with the moon, and you swipe between them.</p>
-      <p>Tap any part and its app opens. Back brings you home.</p>
-      <p class="needs">Needs Wi-Fi · weather from Open-Meteo</p>
+  <div class="plate">
+    <div class="plate-head"><span class="n">03</span><h2>Music</h2></div>
+    <div class="split">
+      <p class="lede">Scales, chords, progressions and Euclidean rhythms in Music Theory, and chapter-by-chapter guides to the community firmwares for the M-VAVE FM-1 synth. There's also Jukebox, a remote for Plexamp, and Liner Notes, notes on your own record collection; they need your Plex account and a pack you build, so they're not pictured.</p>
+      <div class="grid g5">
+        <figure class="scr "><div class="panel"><img src="screens/g_theory_1.png" width="480" height="800" loading="lazy" alt="Music Theory: chords on a keyboard"></div><figcaption>Theory · Chords</figcaption></figure>
+        <figure class="scr "><div class="panel"><img src="screens/g_theory_2.png" width="480" height="800" loading="lazy" alt="Music Theory: chord changes"></div><figcaption>Theory · Changes</figcaption></figure>
+        <figure class="scr "><div class="panel"><img src="screens/g_theory_3.png" width="480" height="800" loading="lazy" alt="Music Theory: a Euclidean rhythm on a wheel"></div><figcaption>Theory · Rhythm</figcaption></figure>
+        <figure class="scr "><div class="panel"><img src="screens/g_fmguide.png" width="480" height="800" loading="lazy" alt="FM-1 Guides: the firmwares"></div><figcaption>FM-1 guides</figcaption></figure>
+        <figure class="scr "><div class="panel"><img src="screens/g_fmguide_1.png" width="480" height="800" loading="lazy" alt="FM-1 Guides: Felucca's chapters"></div><figcaption>FM-1 · Felucca</figcaption></figure>
+      </div>
     </div>
-    <div class="pair">
-      <figure><img src="photos/today-sm.jpg" srcset="photos/today-sm.jpg 480w, photos/today.jpg 900w" sizes="(max-width:900px) 50vw, 330px" width="480" height="640" loading="lazy" alt="The Today page with clock, weather and markets"><figcaption>Today · Dials</figcaption></figure>
-      <figure><img src="photos/weather-sm.jpg" srcset="photos/weather-sm.jpg 480w, photos/weather.jpg 900w" sizes="(max-width:900px) 50vw, 330px" width="480" height="640" loading="lazy" alt="The Weather app's forecast for Barcelona"><figcaption>Weather</figcaption></figure>
-    </div>
-  </article>
+  </div>
 
-  <article class="story">
-    <div class="text">
-      <div class="num">03 · ON YOUR DESK</div>
-      <h3>Numbers worth a glance</h3>
-      <p>Three tickers out of twenty-one, Bitcoin and the indices by default, on a panel made to stand next to your monitor. Each has a detail page, and there's a portfolio view if you'd like to see what yours did today.</p>
-      <p>Next to it, Room reads the Sticky's own sensor and charts the temperature and humidity of the last 24 hours. It's a glance, not a dashboard you have to manage. Which is the point.</p>
-      <p class="needs">Markets needs Wi-Fi · Room works offline</p>
+  <div class="plate">
+    <div class="plate-head"><span class="n">04</span><h2>Productivity &amp; tools</h2></div>
+    <p class="lede">Pair the Sticky over Bluetooth and it shows up as a keyboard: a slide clicker with a talk timer, or pages of shortcut buttons for macOS and Windows, with nothing to install on the computer. Plus voice notes with your own Gemini or OpenAI key, an HP-12C-style calculator, a focus timer, and a little Catalan every day.</p>
+    <div class="grid g6">
+      <figure class="scr "><div class="panel"><img src="screens/g_presenter.png" width="480" height="800" loading="lazy" alt="Presenter, the Bluetooth slide clicker"></div><figcaption>Presenter</figcaption></figure>
+      <figure class="scr "><div class="panel"><img src="screens/g_voz.png" width="480" height="800" loading="lazy" alt="Voice notes"></div><figcaption>Voice</figcaption></figure>
+      <figure class="scr "><div class="panel"><img src="screens/g_rpn.png" width="480" height="800" loading="lazy" alt="RPN 12C, an HP-12C-style calculator"></div><figcaption>RPN 12C</figcaption></figure>
+      <figure class="scr "><div class="panel"><img src="screens/g_pomodoro.png" width="480" height="800" loading="lazy" alt="Pomodoro, a focus timer"></div><figcaption>Pomodoro</figcaption></figure>
+      <figure class="scr span2"><div class="panel"><img src="screens/g_deck_1.png" width="800" height="480" loading="lazy" alt="Deck: a page of Mac shortcuts"></div><figcaption>Deck · Mac shortcuts</figcaption></figure>
+      <figure class="scr span2"><div class="panel"><img src="screens/g_parlem.png" width="800" height="480" loading="lazy" alt="Parlem: a Catalan phrase and its translation"></div><figcaption>Parlem · Catalan</figcaption></figure>
+      <figure class="scr span2"><div class="panel"><img src="screens/g_dita_1.png" width="800" height="480" loading="lazy" alt="Dita: a Catalan saying a day"></div><figcaption>Dita · a saying a day</figcaption></figure>
     </div>
-    <div class="pair">
-      <figure><img src="photos/markets-sm.jpg" srcset="photos/markets-sm.jpg 480w, photos/markets.jpg 900w" sizes="(max-width:900px) 50vw, 230px" width="480" height="640" loading="lazy" alt="The Markets panel: Bitcoin, Nvidia and the Nasdaq with small charts"><figcaption>Markets</figcaption></figure>
-      <figure><img src="shots/casa.png" width="480" height="800" loading="lazy" alt="Screen capture of Room: temperature and humidity with a 24-hour chart" style="border:1px solid var(--hair);background:#fff"><figcaption>Room · screen capture</figcaption></figure>
-    </div>
-  </article>
+  </div>
 
-  <article class="story flip">
-    <div class="text">
-      <div class="num">04 · READ</div>
-      <h3>A calm place to read</h3>
-      <p>The full CrossPoint e-book reader is in here, with EPUB, fonts, a dictionary and KOReader sync. Around it: your own RSS feeds, Kagi News, the Hacker News front page, DeepLearning.AI's <em>The Batch</em> and Wikipedia, all in the same quiet layout.</p>
-      <p>You set up feeds from your phone with a QR code. Whatever you open is kept on the SD card for later.</p>
-      <p class="needs">Books work offline · feeds and news need Wi-Fi</p>
+  <div class="plate">
+    <div class="plate-head"><span class="n">05</span><h2>Games</h2></div>
+    <p class="lede">Fifty-two of them, many with a computer opponent at three levels. These are real positions, played move by move. E-paper turns out to be a lovely board.</p>
+    <div class="grid g6">
+      <figure class="scr "><div class="panel"><img src="screens/g_chess_10.png" width="480" height="800" loading="lazy" alt="Chess, four moves in"></div><figcaption>Chess</figcaption></figure>
+      <figure class="scr "><div class="panel"><img src="screens/g_tak_8.png" width="480" height="800" loading="lazy" alt="Tak on a five by five board"></div><figcaption>Tak</figcaption></figure>
+      <figure class="scr "><div class="panel"><img src="screens/g_hive_4.png" width="480" height="800" loading="lazy" alt="Hive, the first pieces down"></div><figcaption>Hive</figcaption></figure>
+      <figure class="scr "><div class="panel"><img src="screens/g_reversi_1.png" width="480" height="800" loading="lazy" alt="Reversi, the opening"></div><figcaption>Reversi</figcaption></figure>
+      <figure class="scr "><div class="panel"><img src="screens/g_sudoku_8.png" width="480" height="800" loading="lazy" alt="Sudoku, half solved"></div><figcaption>Sudoku</figcaption></figure>
+      <figure class="scr "><div class="panel"><img src="screens/g_minesweeper_4.png" width="480" height="800" loading="lazy" alt="Minesweeper, the first area open"></div><figcaption>Minesweeper</figcaption></figure>
+      <figure class="scr "><div class="panel"><img src="screens/g_mastermind_22.png" width="480" height="800" loading="lazy" alt="Mastermind, five guesses in"></div><figcaption>Mastermind</figcaption></figure>
+      <figure class="scr "><div class="panel"><img src="screens/g_hashi_1.png" width="480" height="800" loading="lazy" alt="Hashi, a seven by seven board"></div><figcaption>Hashi</figcaption></figure>
+      <figure class="scr "><div class="panel"><img src="screens/g_slitherlink_1.png" width="480" height="800" loading="lazy" alt="Slitherlink, a six by six board"></div><figcaption>Slitherlink</figcaption></figure>
+      <figure class="scr "><div class="panel"><img src="screens/g_misterios_3.png" width="480" height="800" loading="lazy" alt="Mysteries: the suspects and places of Last Tasting"></div><figcaption>Mysteries</figcaption></figure>
+      <figure class="scr "><div class="panel"><img src="screens/g_murdle_2.png" width="480" height="800" loading="lazy" alt="Murdle: a case's clues"></div><figcaption>Murdle</figcaption></figure>
+      <figure class="scr "><div class="panel"><img src="screens/g_laberint_1.png" width="480" height="800" loading="lazy" alt="The KIDS maze: a rabbit, a star and a carrot"></div><figcaption>Kids · Maze</figcaption></figure>
     </div>
-    <div class="solo">
-      <figure><img src="photos/rss-sm.jpg" srcset="photos/rss-sm.jpg 480w, photos/rss.jpg 900w" sizes="(max-width:900px) 50vw, 330px" width="480" height="640" loading="lazy" alt="The RSS reader showing a list of recent headlines"><figcaption>RSS</figcaption></figure>
-      
-    </div>
-  </article>
-
-  <article class="story">
-    <div class="text">
-      <div class="num">05 · PLAY</div>
-      <h3>A tiny console, opponent included</h3>
-      <p>More than fifty games, many with a computer opponent at three levels. Chess, Go, Hive, Tak and Mancala; Sudoku, Kakuro, Picross and four Japanese logic puzzles; Wordle, Connections, Murdle, six detective cases, Lichess tactics.</p>
-      <p>E-paper turns out to be a lovely board. Turn the Sticky on its side for the ones that want room.</p>
-      <p class="needs">Almost all offline · a few fetch puzzles over Wi-Fi</p>
-    </div>
-    <div>
-      <figure><img src="photos/mancala-wide.jpg" width="960" height="720" loading="lazy" alt="Mancala in landscape: the machine has 1, you have 5, your move"><figcaption>Mancala · landscape</figcaption></figure>
-    </div>
-  </article>
-
-  <article class="story flip">
-    <div class="text">
-      <div class="num">06 · PLAY</div>
-      <h3>And some for the little ones</h3>
-      <p>KIDS is ten picture games for small children, in English, Spanish or Catalan: pairs, letters, numbers, a mole to whack, a maze that's new every time, dots to join and a sheet to paint on with a finger.</p>
-      <p>Big drawings, simple controls, and the ones that need it grow with the child: more cards, bigger mazes, sums up to twenty.</p>
-      <p class="needs">Offline</p>
-    </div>
-    <div class="pair">
-      <figure><img src="photos/maze-sm.jpg" width="480" height="640" loading="lazy" alt="A children's maze with a mouse, stars and cheese"><figcaption>KIDS · Maze</figcaption></figure>
-      <figure><img src="photos/tak-sm.jpg" width="480" height="640" loading="lazy" alt="Tak on a five by five board"><figcaption>Tak</figcaption></figure>
-    </div>
-  </article>
-
-  <article class="story">
-    <div class="text">
-      <div class="num">07 · WORK</div>
-      <h3>A quiet sidekick for work</h3>
-      <p>Pair the Sticky over Bluetooth and it becomes a slide clicker with a talk timer, or a deck of shortcut buttons for macOS and Windows. It shows up as a keyboard, so there's nothing to install on the computer.</p>
-      <p>Voice records a note and, with your own Gemini or OpenAI key, turns it into a titled summary and a transcript. And there's an HP-12C-style calculator, because of course there is.</p>
-      <p class="needs">Presenter and Deck: Bluetooth · Voice: Wi-Fi and your own API key</p>
-    </div>
-    <div class="screens">
-      <figure><img src="shots/presenter.png" width="480" height="800" loading="lazy" alt="Screen capture of Presenter, the slide clicker"><figcaption>Presenter</figcaption></figure>
-      <figure><img src="shots/voz.png" width="480" height="800" loading="lazy" alt="Screen capture of Voice notes"><figcaption>Voice</figcaption></figure>
-      <figure><img src="shots/rpn.png" width="480" height="800" loading="lazy" alt="Screen capture of the RPN 12C calculator"><figcaption>RPN 12C</figcaption></figure>
-      <figure><img src="shots/theory.png" width="480" height="800" loading="lazy" alt="Screen capture of Music Theory"><figcaption>Music Theory</figcaption></figure>
-    </div>
-  </article>
+    <figure class="photo-wide"><img src="photos/mancala-wide.jpg" width="960" height="720" loading="lazy" alt="Mancala in landscape on a real Sticky: the machine has 1, you have 5, your move"><figcaption>Mancala, turned on its side · photo</figcaption></figure>
+  </div>
 </div></section>
 
 <section id="everything"><div class="wrap">

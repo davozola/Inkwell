@@ -1,0 +1,7 @@
+# The gallery shots the README hero, the tour plates and the site use.
+g_hoy_4 g_hoy_11 g_hoy_7 g_reloj_4 g_reloj_8 g_reloj_6 g_reloj_9 g_reloj_10 g_reloj_5
+g_weather_1 g_markets_1 g_naval_1 g_casa
+g_rss_1 g_rss_2 g_news g_news_1 g_hn_2 g_batch_3 g_wikipedia_1 g_discover_1 g_efemerides
+g_theory_1 g_theory_2 g_theory_3 g_fmguide g_fmguide_1
+g_presenter g_voz g_rpn g_pomodoro g_deck_1 g_parlem g_dita_1
+g_chess_10 g_sudoku_8 g_tak_8 g_hive_4 g_minesweeper_4 g_reversi_1 g_mastermind_22 g_hashi_1 g_slitherlink_1 g_misterios_3 g_murdle_2 g_laberint_1

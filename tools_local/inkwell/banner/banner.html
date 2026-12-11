@@ -32,8 +32,8 @@ body { background:var(--paper); color:var(--ink); font-family:Sans; position:rel
 .a .sub { left:124px; top:760px; }
 .a .rule.b { top:1020px; }
 .a .foot { position:absolute; left:124px; right:124px; top:1056px; display:flex; justify-content:space-between; }
-.a .s1 { left:1270px; top:190px; width:470px; }
-.a .s2 { left:1800px; top:250px; width:470px; }
+.a .s1 { left:1300px; top:196px; width:440px; }
+.a .s2 { left:1840px; top:196px; width:440px; }
 
 /* B: a contact sheet, five screens with captions, the name underneath */
 .b .row { position:absolute; left:120px; right:120px; top:96px; display:flex; justify-content:space-between; }
@@ -61,7 +61,7 @@ body { background:var(--paper); color:var(--ink); font-family:Sans; position:rel
 <script>
 const q = new URLSearchParams(location.search);
 const layout = q.get("layout") || "a", theme = q.get("theme") || "light";
-const shot = (n) => `screens/${n}.png`;
+const shot = (n) => `../../../inkwell-site/screens/${n}.png`;
 const S = (cls, n, alt) => `<div class="screen ${cls}"><img src="${shot(n)}" alt="${alt||""}"></div>`;
 document.body.className = `${layout} ${theme}`;
 const tpl = {
@@ -70,10 +70,10 @@ a: `<div class="top caps">Open-source firmware &nbsp;/&nbsp; reTerminal Sticky</
     <div class="word">Inkwell.</div>
     <div class="tag">A little screen.<br>A lot to explore.</div>
     <div class="sub">An e-ink desk companion,<br>drawn for paper.</div>
-    ${S("s1","today")}${S("s2","clock")}
+    ${S("s1","g_hoy_4")}${S("s2","g_reloj_4")}
     <div class="rule b"></div>
     <div class="foot caps"><span>Read · Play · Work · Explore</span><span>Free &amp; open source</span></div>`,
-b: `<div class="row">${["today:Today","clock:Clock · Noir","clock2:Clock · Words","clock3:Clock · Capsule","game:Mancala"].map(x=>{const [n,c]=x.split(":");return `<figure>${S("",n)}<figcaption>${c}</figcaption></figure>`}).join("")}</div>
+b: `<div class="row">${["g_hoy_4:Today","g_reloj_4:Clock · Noir","g_reloj_8:Clock · Words","g_reloj_6:Clock · Capsule","g_chess_10:Chess"].map(x=>{const [n,c]=x.split(":");return `<figure>${S("",n)}<figcaption>${c}</figcaption></figure>`}).join("")}</div>
     <div class="hair b"></div>
     <div class="word">Inkwell.</div>
     <div class="tag">A little screen.<br>A lot to explore.</div>`,
@@ -82,7 +82,7 @@ c: `<div class="vert">Inkwell.</div>
       <div class="tg">A little screen. A lot to explore.</div>
       <div class="sb">Open-source firmware that turns a small e-paper display into a desk companion.</div>
       <div class="list"><div><span>READ</span><span>01</span></div><div><span>PLAY</span><span>02</span></div><div><span>WORK</span><span>03</span></div><div><span>EXPLORE</span><span>04</span></div></div></div>
-    ${S("s1","today")}${S("s2","clock")}`,
+    ${S("s1","g_hoy_4")}${S("s2","g_reloj_6")}`,
 };
 document.getElementById("root").innerHTML = tpl[layout];
 </script>
