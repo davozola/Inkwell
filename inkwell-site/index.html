@@ -28,12 +28,20 @@
   nav .links a { margin-left:22px; text-decoration:none; color:var(--mute); font-size:15px; }
   nav .links a:hover { color:var(--ink); }
   header.hero { padding:56px 0 24px; display:grid; grid-template-columns:1.05fr 1fr; gap:48px; align-items:center; }
-  h1 { font:600 clamp(42px,6vw,72px)/1.02 Fraunces, serif; letter-spacing:-0.02em; margin:0 0 20px; }
+  h1 { font:600 clamp(36px,4.6vw,56px)/1.05 Fraunces, serif; letter-spacing:-0.02em; margin:0 0 20px; }
   .lede { font-size:20px; color:var(--mute); max-width:30em; margin:0 0 28px; }
   .btns { display:flex; gap:12px; flex-wrap:wrap; }
   .btn { display:inline-block; padding:12px 20px; border:1.5px solid var(--ink); border-radius:999px; text-decoration:none; font-weight:600; font-size:15px; }
   .btn.solid { background:var(--ink); color:var(--paper); }
+  .stats { list-style:none; display:flex; flex-wrap:wrap; gap:10px 26px; padding:0; margin:4px 0 26px; }
+  .stats li { font-size:14px; color:var(--mute); }
+  .stats b { display:block; font-size:30px; line-height:1.1; color:var(--ink); }
   .photo img { display:block; width:100%; max-width:440px; margin:0 auto; border-radius:14px; }
+  .why { display:grid; grid-template-columns:repeat(4,1fr); gap:22px; margin-top:22px; }
+  .why h3 { font-size:17px; margin:0 0 6px; }
+  .why p { margin:0; color:var(--mute); font-size:15px; line-height:1.5; }
+  @media (max-width: 860px) { .why { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width: 520px) { .why { grid-template-columns:1fr; } }
   .desk { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:28px 0 8px; }
   .desk figure { margin:0; }
   .desk img { display:block; width:100%; border-radius:10px; }
@@ -82,8 +90,9 @@
 
   <header class="hero">
     <div>
-      <h1>A desk companion for e&#8209;ink.</h1>
-      <p class="lede">Open-source firmware for the Seeed reTerminal Sticky. A clock, the weather, your music, the news, Bluetooth tools and fifty games, on a screen that sits quietly on its stand and lasts for days.</p>
+      <h1>Your reTerminal Sticky, reimagined as a desk companion.</h1>
+      <p class="lede">Open-source firmware that turns Seeed's little e-paper screen into a clock, a dashboard, a reader, a Bluetooth sidekick and a games console, all drawn for paper and all running on the device.</p>
+      <ul class="stats"><li><b>30</b>apps</li><li><b>50+</b>games</li><li><b>11</b>clock faces</li><li><b>10</b>Today designs</li></ul>
       <div class="btns">
         <a class="btn solid" href="#install">Install it</a>
         <a class="btn" href="https://github.com/davozola/Inkwell">View on GitHub</a>
@@ -94,6 +103,16 @@
 
   <div class="strip" id="strip"><figure><img src="shots/reloj.png" alt="Clock · Editorial" loading="lazy"><figcaption>Clock · Editorial</figcaption></figure><figure><img src="shots/reloj_1.png" alt="Clock · Dot matrix" loading="lazy"><figcaption>Clock · Dot matrix</figcaption></figure><figure><img src="shots/reloj_2.png" alt="Clock · Poster" loading="lazy"><figcaption>Clock · Poster</figcaption></figure><figure><img src="shots/reloj_4.png" alt="Clock · Noir" loading="lazy"><figcaption>Clock · Noir</figcaption></figure><figure><img src="shots/casa.png" alt="Room" loading="lazy"><figcaption>Room</figcaption></figure><figure><img src="shots/pomodoro.png" alt="Pomodoro" loading="lazy"><figcaption>Pomodoro</figcaption></figure><figure><img src="shots/presenter.png" alt="Presenter" loading="lazy"><figcaption>Presenter</figcaption></figure><figure><img src="shots/voz.png" alt="Voice" loading="lazy"><figcaption>Voice</figcaption></figure><figure><img src="shots/rpn.png" alt="RPN 12C" loading="lazy"><figcaption>RPN 12C</figcaption></figure><figure><img src="shots/theory.png" alt="Music Theory" loading="lazy"><figcaption>Music Theory</figcaption></figure><figure><img src="shots/today.png" alt="Today" loading="lazy"><figcaption>Today</figcaption></figure><figure><img src="shots/weather.png" alt="Weather" loading="lazy"><figcaption>Weather</figcaption></figure><figure><img src="shots/markets.png" alt="Markets" loading="lazy"><figcaption>Markets</figcaption></figure></div>
 </div>
+
+<section id="why"><div class="wrap">
+  <h2>Why Inkwell</h2>
+  <div class="why">
+    <div><h3>Designed for e&#8209;paper</h3><p>Not ported to it. Every screen is drawn for this panel: real typography, dithered artwork and layouts that read from across the desk.</p></div>
+    <div><h3>Glanceable by default</h3><p>Leave it on Today, a clock or Markets and it keeps itself up to date in the background.</p></div>
+    <div><h3>Private by design</h3><p>Everything runs on the device. No companion app, no Inkwell account, no server in the middle, no telemetry.</p></div>
+    <div><h3>Installs from your browser</h3><p>Plug it in, press a button, done in a few minutes. Your SD card is never touched.</p></div>
+  </div>
+</div></section>
 
 <section id="desk"><div class="wrap">
   <h2>On the desk</h2>
