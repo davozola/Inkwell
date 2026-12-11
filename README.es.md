@@ -22,6 +22,19 @@
   <img src="docs/inkwell/hero.png" alt="Pantallas de Inkwell: dos esferas del Reloj, Misterios, Music Theory y un reloj de matriz de puntos" width="100%">
 </p>
 
+<p align="center">
+  <img src="docs/inkwell/photos/word-clock.jpg" width="24%" alt="La reTerminal Sticky en su soporte con Inkwell">
+  <img src="docs/inkwell/photos/today.jpg" width="24%" alt="La reTerminal Sticky en su soporte con Inkwell">
+  <img src="docs/inkwell/photos/noir-clock.jpg" width="24%" alt="La reTerminal Sticky en su soporte con Inkwell">
+  <img src="docs/inkwell/photos/weather.jpg" width="24%" alt="La reTerminal Sticky en su soporte con Inkwell">
+  <br>
+  <img src="docs/inkwell/photos/markets.jpg" width="24%" alt="La reTerminal Sticky en su soporte con Inkwell">
+  <img src="docs/inkwell/photos/tak.jpg" width="24%" alt="La reTerminal Sticky en su soporte con Inkwell">
+  <img src="docs/inkwell/photos/mancala.jpg" width="24%" alt="La reTerminal Sticky en su soporte con Inkwell">
+  <img src="docs/inkwell/photos/capsule-clock.jpg" width="24%" alt="La reTerminal Sticky en su soporte con Inkwell">
+</p>
+<p align="center"><sub>En el escritorio: fotos reales de una Sticky con Inkwell.</sub></p>
+
 Inkwell es un firmware libre para la **Seeed reTerminal Sticky**, la pantalla
 de papel electrónico de 3,97" con táctil, Wi-Fi y Bluetooth. Conserva el magnífico lector de libros
 [CrossPoint](https://github.com/crosspoint-reader/crosspoint-reader) y los

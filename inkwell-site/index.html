@@ -7,7 +7,7 @@
 <meta name="description" content="Open-source firmware for the Seeed reTerminal Sticky: clock, weather, news, music, Bluetooth tools and fifty games on a quiet e-paper screen.">
 <meta property="og:title" content="Inkwell · Firmware for the Seeed reTerminal Sticky">
 <meta property="og:description" content="A desk clock, weather, news, music, Bluetooth tools and fifty games for the Seeed reTerminal Sticky e-paper display.">
-<meta property="og:image" content="https://davozola.github.io/Inkwell/shots/hero.png">
+<meta property="og:image" content="https://davozola.github.io/Inkwell/shots/social.png">
 <meta property="og:url" content="https://davozola.github.io/Inkwell/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -33,6 +33,12 @@
   .btns { display:flex; gap:12px; flex-wrap:wrap; }
   .btn { display:inline-block; padding:12px 20px; border:1.5px solid var(--ink); border-radius:999px; text-decoration:none; font-weight:600; font-size:15px; }
   .btn.solid { background:var(--ink); color:var(--paper); }
+  .photo img { display:block; width:100%; max-width:440px; margin:0 auto; border-radius:14px; }
+  .desk { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:28px 0 8px; }
+  .desk figure { margin:0; }
+  .desk img { display:block; width:100%; border-radius:10px; }
+  .desk figcaption { font-size:13px; color:var(--mute); margin-top:6px; }
+  @media (max-width: 760px) { .desk { grid-template-columns:repeat(2,1fr); } }
   .device { background:#e6e2d8; border-radius:22px; padding:18px; box-shadow:0 30px 60px -30px rgba(0,0,0,.35); }
   .device img { display:block; width:100%; border-radius:6px; border:1px solid #cfc9bc; background:#fff; }
   .strip { display:flex; gap:16px; overflow-x:auto; padding:40px 0 8px; scroll-snap-type:x mandatory; }
@@ -83,11 +89,17 @@
         <a class="btn" href="https://github.com/davozola/Inkwell">View on GitHub</a>
       </div>
     </div>
-    <div class="device"><img src="shots/hero-device.png" alt="Inkwell's Noir clock face on the Sticky, in landscape"></div>
+    <div class="photo"><img src="photos/word-clock.jpg" alt="A reTerminal Sticky on its stand with Inkwell's word clock: it is nine past ten"></div>
   </header>
 
   <div class="strip" id="strip"><figure><img src="shots/reloj.png" alt="Clock · Editorial" loading="lazy"><figcaption>Clock · Editorial</figcaption></figure><figure><img src="shots/reloj_1.png" alt="Clock · Dot matrix" loading="lazy"><figcaption>Clock · Dot matrix</figcaption></figure><figure><img src="shots/reloj_2.png" alt="Clock · Poster" loading="lazy"><figcaption>Clock · Poster</figcaption></figure><figure><img src="shots/reloj_4.png" alt="Clock · Noir" loading="lazy"><figcaption>Clock · Noir</figcaption></figure><figure><img src="shots/casa.png" alt="Room" loading="lazy"><figcaption>Room</figcaption></figure><figure><img src="shots/pomodoro.png" alt="Pomodoro" loading="lazy"><figcaption>Pomodoro</figcaption></figure><figure><img src="shots/presenter.png" alt="Presenter" loading="lazy"><figcaption>Presenter</figcaption></figure><figure><img src="shots/voz.png" alt="Voice" loading="lazy"><figcaption>Voice</figcaption></figure><figure><img src="shots/rpn.png" alt="RPN 12C" loading="lazy"><figcaption>RPN 12C</figcaption></figure><figure><img src="shots/theory.png" alt="Music Theory" loading="lazy"><figcaption>Music Theory</figcaption></figure><figure><img src="shots/today.png" alt="Today" loading="lazy"><figcaption>Today</figcaption></figure><figure><img src="shots/weather.png" alt="Weather" loading="lazy"><figcaption>Weather</figcaption></figure><figure><img src="shots/markets.png" alt="Markets" loading="lazy"><figcaption>Markets</figcaption></figure></div>
 </div>
+
+<section id="desk"><div class="wrap">
+  <h2>On the desk</h2>
+  <p class="sub">Real photos of a reTerminal Sticky running Inkwell.</p>
+  <div class="desk"><figure><img src="photos/word-clock.jpg" alt="The Sticky on its stand showing Clock · Words" loading="lazy"><figcaption>Clock · Words</figcaption></figure><figure><img src="photos/today.jpg" alt="The Sticky on its stand showing Today" loading="lazy"><figcaption>Today</figcaption></figure><figure><img src="photos/noir-clock.jpg" alt="The Sticky on its stand showing Clock · Noir" loading="lazy"><figcaption>Clock · Noir</figcaption></figure><figure><img src="photos/weather.jpg" alt="The Sticky on its stand showing Weather" loading="lazy"><figcaption>Weather</figcaption></figure><figure><img src="photos/markets.jpg" alt="The Sticky on its stand showing Markets" loading="lazy"><figcaption>Markets</figcaption></figure><figure><img src="photos/tak.jpg" alt="The Sticky on its stand showing Tak" loading="lazy"><figcaption>Tak</figcaption></figure><figure><img src="photos/mancala.jpg" alt="The Sticky on its stand showing Mancala" loading="lazy"><figcaption>Mancala</figcaption></figure><figure><img src="photos/capsule-clock.jpg" alt="The Sticky on its stand showing Clock · Capsule" loading="lazy"><figcaption>Clock · Capsule</figcaption></figure></div>
+</div></section>
 
 <section id="apps"><div class="wrap">
   <h2>Made for the stand</h2>

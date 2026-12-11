@@ -3581,6 +3581,8 @@ void foot(toybox::Screen& screen, GfxRenderer& r, const Page& page, const int st
       std::snprintf(lead, sizeof(lead), "auto %dm", page.autoMinutes % 100);
     }
     char when[toybox::kIntChars + 40];
+    // The page dots begin left of the middle; the stamp keeps clear of them.
+    const int room = width / 2 - kStyles * 7 - 8 - toybox::kMargin;
     const char* stamp = page.data.forecast.current.time;  // "2026-11-19T21:45"
     if (page.data.hasForecast && std::strlen(stamp) >= 16) {
       // Data read off the card from another day says which: it must not pass
@@ -3599,11 +3601,14 @@ void foot(toybox::Screen& screen, GfxRenderer& r, const Page& page, const int st
                                                            "jul", "aug", "sep", "oct", "nov", "dec"};
         const char* const* kMonthsShort = lang::spanish() ? kMonthsShortEs : kMonthsShortEn;
         std::snprintf(when, sizeof(when), "%s %d %s %.5s", lead, day % 32, kMonthsShort[(month + 11) % 12], stamp + 11);
-        // The page dots begin at the middle: with no room, the date goes without its lead.
-        const int room = width / 2 - kStyles * 7 - 8 - toybox::kMargin;
         if (r.getTextWidth(NOTOSANS_12_FONT_ID, when, page.autoMinutes > 0 ? kBold : kRegular) > room) {
           std::snprintf(when, sizeof(when), "%d %s %.5s", day % 32, kMonthsShort[(month + 11) % 12], stamp + 11);
         }
+      }
+      // Bold already says it fetches by itself: with no room, the time goes
+      // without its lead rather than run into the page dots.
+      if (r.getTextWidth(NOTOSANS_12_FONT_ID, when, page.autoMinutes > 0 ? kBold : kRegular) > room) {
+        std::snprintf(when, sizeof(when), "%.5s", stamp + 11);
       }
     } else {
       std::snprintf(when, sizeof(when), "%s", lead);

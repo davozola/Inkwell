@@ -22,6 +22,19 @@
   <img src="docs/inkwell/hero.png" alt="Inkwell screens: two clock faces, Mysteries, Music Theory and a dot-matrix clock" width="100%">
 </p>
 
+<p align="center">
+  <img src="docs/inkwell/photos/word-clock.jpg" width="24%" alt="The reTerminal Sticky on its stand running Inkwell">
+  <img src="docs/inkwell/photos/today.jpg" width="24%" alt="The reTerminal Sticky on its stand running Inkwell">
+  <img src="docs/inkwell/photos/noir-clock.jpg" width="24%" alt="The reTerminal Sticky on its stand running Inkwell">
+  <img src="docs/inkwell/photos/weather.jpg" width="24%" alt="The reTerminal Sticky on its stand running Inkwell">
+  <br>
+  <img src="docs/inkwell/photos/markets.jpg" width="24%" alt="The reTerminal Sticky on its stand running Inkwell">
+  <img src="docs/inkwell/photos/tak.jpg" width="24%" alt="The reTerminal Sticky on its stand running Inkwell">
+  <img src="docs/inkwell/photos/mancala.jpg" width="24%" alt="The reTerminal Sticky on its stand running Inkwell">
+  <img src="docs/inkwell/photos/capsule-clock.jpg" width="24%" alt="The reTerminal Sticky on its stand running Inkwell">
+</p>
+<p align="center"><sub>On the desk: real photos of a Sticky running Inkwell.</sub></p>
+
 Inkwell is open-source firmware for the **Seeed reTerminal Sticky**, the 3.97"
 e-paper panel with touch, Wi-Fi and Bluetooth. It keeps the excellent [CrossPoint](https://github.com/crosspoint-reader/crosspoint-reader)
 e-book reader and the games of [CrossPlay](https://github.com/ma-r-s/crossplay),
