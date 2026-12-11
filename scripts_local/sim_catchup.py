@@ -722,6 +722,16 @@ def main(env):
         "BoardConfig::isEegoA4 (never, on a host)",
         marker="isEegoA4",
     )
+    # Upstream's side-rocker boards (2026-12 sync) ask whether there are front
+    # Left/Right keys at all. The X4 Pro this simulator is has them.
+    patch(
+        src / "BoardConfig.h",
+        "inline bool isPaperMono() { return ACTIVE.board == Board::PaperMono; }",
+        "inline bool isPaperMono() { return ACTIVE.board == Board::PaperMono; }\n"
+        "inline bool hasHorizontalKeys() { return true; }",
+        "BoardConfig::hasHorizontalKeys (the X4 Pro's front row)",
+        marker="hasHorizontalKeys",
+    )
     # Upstream's power-button classifier (#4407, 2026-11-15) asks the board how
     # its buttons report: CrossPointSettings::hasPowerDoubleClick() and
     # MappedInputManager compare BoardConfig::ACTIVE.inputStyle with
