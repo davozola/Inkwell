@@ -1,0 +1,52 @@
+# The README and site gallery: one `shoot` per state, read by shots.sh when
+# GALLERY=1. Actions: TAP:x,y, SWIPE:..., W<ms> (wait), SHOT (picture now).
+# Every action other than W and SHOT is followed by its own picture.
+# Run it in CI: gh workflow run inkwell-shots.yml -f set=gallery
+LEFT="SWIPE:420,400,60,400,300"
+UP="SWIPE:240,650,240,150,300"
+
+# Clocks and dashboards
+shoot g_reloj "RELOJ" 4000 "$LEFT;$LEFT;$LEFT;$LEFT;$LEFT;$LEFT;$LEFT;$LEFT;$LEFT;$LEFT;TAP:240,400"
+shoot g_hoy "HOY" 8000 "TAP:450,779;W25000;SHOT;$LEFT;$LEFT;$LEFT;$LEFT;$LEFT;$LEFT;$LEFT;$LEFT;$LEFT"
+shoot g_markets "MARKETS" 6000 "TAP:392,731;W30000;SHOT;$UP"
+shoot g_weather "WEATHER" 8000 "TAP:406,736;W20000;SHOT;$UP;$LEFT"
+shoot g_naval "NAVAL WEATHER" 15000 "W15000;SHOT;$LEFT"
+shoot g_casa "CASA" 6000 ""
+shoot g_pomodoro "POMODORO" 4000 "TAP:240,700"
+
+# Reading and discovery
+shoot g_news "NEWS" 6000 "TAP:240,384;W60000;SHOT;TAP:240,300;W5000;SHOT"
+shoot g_hn "HACKER NEWS" 15000 "W10000;SHOT;TAP:240,250;W15000;SHOT"
+shoot g_batch "THE BATCH" 20000 "TAP:240,300;W15000;SHOT"
+shoot g_wikipedia "WIKIPEDIA" 15000 "TAP:240,300;W10000;SHOT"
+shoot g_efemerides "EFEMERIDES" 15000 ""
+shoot g_discover "DISCOVER" 20000 "TAP:240,300;W8000;SHOT"
+shoot g_rss "RSS" 8000 "W20000;SHOT"
+
+# Music
+shoot g_theory "MUSIC THEORY" 4000 "$LEFT;$LEFT;$LEFT"
+shoot g_linernotes "LINER NOTES" 5000 ""
+shoot g_jukebox "JUKEBOX" 5000 ""
+shoot g_fmguide "FM-1 GUIAS" 4000 "TAP:240,300"
+
+# Productivity and tools
+shoot g_presenter "PRESENTER" 4000 ""
+shoot g_deck "DECK" 4000 "$UP;$UP"
+shoot g_voz "VOZ" 4000 ""
+shoot g_rpn "RPN 12C" 4000 ""
+shoot g_parlem "PARLEM" 4000 "$UP"
+shoot g_dita "DITA" 4000 "$UP"
+shoot g_wallpapers "WALLPAPERS" 4000 "$LEFT;$LEFT"
+
+# Games: into a game, to see the board
+shoot g_chess "CHESS" 4000 "TAP:240,605;TAP:240,700"
+shoot g_sudoku "SUDOKU" 4000 "TAP:240,604"
+shoot g_tak "TAK" 4000 "TAP:240,469"
+shoot g_hive "HIVE" 4000 "TAP:240,245"
+shoot g_kakuro "KAKURO" 4000 "TAP:240,537"
+shoot g_picross "PICROSS" 4000 "TAP:68,250;TAP:240,757"
+shoot g_mastermind "MASTERMIND" 4000 "TAP:240,537"
+shoot g_misterios "MISTERIOS" 4000 "TAP:240,230;TAP:240,400"
+for g in MANCALA WORDLE CONNECTIONS MURDLE SOLITAIRE GO REVERSI HEARTS SLITHERLINK HASHI TACTICS LABERINT PUNTS YAHTZEE MINESWEEPER; do
+  shoot "g_$(echo "$g" | tr 'A-Z ' 'a-z_')" "$g" 4000 "TAP:240,560;TAP:240,640"
+done
