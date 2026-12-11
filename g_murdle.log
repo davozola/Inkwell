@@ -1,0 +1,31 @@
+[0] [DBG] [UI] Using Lyra theme
+[0] [INF] [MAIN] Device: xteink_x4_pro
+[0] [INF] [DEVREPORT] on; device 89d16028..; nothing pending
+[0] [DBG] [UI] Using Lyra theme
+[0] [INF] [CLK] RTC clock read: 2026-12-11 16:03
+[SIM] Frontlight: off, brightness=60%, warmth=50%
+[0] [DBG] [LIGHT] Wake policy: boot=0 ui=1 light=0 (saved on=0 restore=1)
+[0] [DBG] [MAIN] Starting Inkwell version dev-simulator
+[83] [DBG] [MAIN] Display initialized
+[SIM] open failed: /home/runner/work/Inkwell/Inkwell/sd_g_murdle/.fonts (flags=0x0 errno=2 No such file or directory)
+[83] [DBG] [SDREG] Fonts directory not found: /.fonts
+[SIM] open failed: /home/runner/work/Inkwell/Inkwell/sd_g_murdle/fonts (flags=0x0 errno=2 No such file or directory)
+[83] [DBG] [SDREG] Fonts directory not found: /fonts
+[83] [DBG] [SDREG] Discovery complete: 0 families
+[83] [DBG] [SDFS] SD font system ready (0 families discovered)
+[83] [DBG] [MAIN] Fonts setup
+[84] [DBG] [ACT] Entering activity: Boot
+[84] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[102] [DBG] [ACT] Exiting activity: Boot
+[102] [DBG] [ACT] Entering activity: Home
+[102] [INF] [SHELF] Autostart into MURDLE
+[102] [DBG] [ACT] Exiting activity: Home
+[102] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[104] [INF] [STACK] Murdle left 2048 bytes free of 16384
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_murdle.bmp
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_murdle_1.bmp
+[8785] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[8806] [INF] [MRDL] Case 1: tier 0, 6 clues, 4 rounds, 4 ms
+[8807] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_murdle_2.bmp
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_murdle_3.bmp

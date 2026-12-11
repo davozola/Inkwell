@@ -1,0 +1,53 @@
+[0] [DBG] [UI] Using Lyra theme
+[0] [INF] [MAIN] Device: xteink_x4_pro
+[0] [INF] [DEVREPORT] on; device 89d16028..; nothing pending
+[0] [DBG] [UI] Using Lyra theme
+[0] [INF] [CLK] RTC clock read: 2026-12-11 15:47
+[SIM] Frontlight: off, brightness=60%, warmth=50%
+[0] [DBG] [LIGHT] Wake policy: boot=0 ui=1 light=0 (saved on=0 restore=1)
+[0] [DBG] [MAIN] Starting Inkwell version dev-simulator
+[69] [DBG] [MAIN] Display initialized
+[SIM] open failed: /home/runner/work/Inkwell/Inkwell/sd_g_markets/.fonts (flags=0x0 errno=2 No such file or directory)
+[69] [DBG] [SDREG] Fonts directory not found: /.fonts
+[SIM] open failed: /home/runner/work/Inkwell/Inkwell/sd_g_markets/fonts (flags=0x0 errno=2 No such file or directory)
+[69] [DBG] [SDREG] Fonts directory not found: /fonts
+[69] [DBG] [SDREG] Discovery complete: 0 families
+[69] [DBG] [SDFS] SD font system ready (0 families discovered)
+[69] [DBG] [MAIN] Fonts setup
+[69] [DBG] [ACT] Entering activity: Boot
+[69] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[85] [DBG] [ACT] Exiting activity: Boot
+[85] [DBG] [ACT] Entering activity: Home
+[85] [INF] [SHELF] Autostart into MARKETS
+[85] [DBG] [ACT] Exiting activity: Home
+[86] [DBG] [ACT] Entering activity: Markets
+[86] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[87] [INF] [STACK] Markets left 2048 bytes free of 16384
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_markets.bmp
+[6688] [DBG] [WCS] Loaded 1 WiFi credentials from file
+[6688] [DBG] [WCS] Resaving JSON with obfuscated passwords
+[6689] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[6707] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[6726] [INF] [AUTO] clock put right from the network
+[6726] [INF] [MKTS] 0 of 3 histories kept from an earlier round
+[6726] [DBG] [HTTP] Downloading: https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400 -> /.crosspoint/markets/answer.tmp
+[6726] [DBG] [HTTP] wolfSSL GET: https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400 (heap 1048576, max block 1048576)
+[6797] [DBG] [HTTP] Downloaded 21506 bytes
+[6798] [DBG] [HTTP] Downloading: https://api.exchange.coinbase.com/products/BTC-USD/stats -> /.crosspoint/markets/answer.tmp
+[6798] [DBG] [HTTP] wolfSSL GET: https://api.exchange.coinbase.com/products/BTC-USD/stats (heap 1048576, max block 1048576)
+[6872] [DBG] [HTTP] Downloaded 197 bytes
+[6872] [DBG] [HTTP] Downloading: https://ts-api.cnbc.com/harmony/app/bars/.SPX/1D/20251126000000/20261213000000/adjusted/EST5EDT.json -> /.crosspoint/markets/answer.tmp
+[6872] [DBG] [HTTP] wolfSSL GET: https://ts-api.cnbc.com/harmony/app/bars/.SPX/1D/20251126000000/20261213000000/adjusted/EST5EDT.json (heap 1048576, max block 1048576)
+[7042] [DBG] [HTTP] Downloaded 39629 bytes
+[7043] [DBG] [HTTP] Downloading: https://ts-api.cnbc.com/harmony/app/bars/.IXIC/1D/20251126000000/20261213000000/adjusted/EST5EDT.json -> /.crosspoint/markets/answer.tmp
+[7043] [DBG] [HTTP] wolfSSL GET: https://ts-api.cnbc.com/harmony/app/bars/.IXIC/1D/20251126000000/20261213000000/adjusted/EST5EDT.json (heap 1048576, max block 1048576)
+[7150] [DBG] [HTTP] Downloaded 43010 bytes
+[7150] [DBG] [HTTP] Downloading: https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=.SPX%7C.IXIC&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json -> /.crosspoint/markets/answer.tmp
+[7150] [DBG] [HTTP] wolfSSL GET: https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=.SPX%7C.IXIC&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json (heap 1048576, max block 1048576)
+[7348] [DBG] [HTTP] Downloaded 1675 bytes
+[7350] [DBG] [LOOP] New max loop duration: 624 ms (activity: 624 ms)
+[7351] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_markets_1.bmp
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_markets_2.bmp
+[41608] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_markets_3.bmp

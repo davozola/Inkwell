@@ -1,0 +1,52 @@
+[0] [DBG] [UI] Using Lyra theme
+[0] [INF] [MAIN] Device: xteink_x4_pro
+[0] [INF] [DEVREPORT] on; device 89d16028..; nothing pending
+[0] [DBG] [UI] Using Lyra theme
+[0] [INF] [CLK] RTC clock read: 2026-12-11 16:05
+[SIM] Frontlight: off, brightness=60%, warmth=50%
+[0] [DBG] [LIGHT] Wake policy: boot=0 ui=1 light=0 (saved on=0 restore=1)
+[0] [DBG] [MAIN] Starting Inkwell version dev-simulator
+[127] [DBG] [MAIN] Display initialized
+[SIM] open failed: /home/runner/work/Inkwell/Inkwell/sd_g_wordle/.fonts (flags=0x0 errno=2 No such file or directory)
+[127] [DBG] [SDREG] Fonts directory not found: /.fonts
+[SIM] open failed: /home/runner/work/Inkwell/Inkwell/sd_g_wordle/fonts (flags=0x0 errno=2 No such file or directory)
+[127] [DBG] [SDREG] Fonts directory not found: /fonts
+[127] [DBG] [SDREG] Discovery complete: 0 families
+[127] [DBG] [SDFS] SD font system ready (0 families discovered)
+[127] [DBG] [MAIN] Fonts setup
+[127] [DBG] [ACT] Entering activity: Boot
+[127] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[144] [DBG] [ACT] Exiting activity: Boot
+[144] [DBG] [ACT] Entering activity: Home
+[144] [INF] [SHELF] Autostart into WORDLE
+[145] [DBG] [ACT] Exiting activity: Home
+[145] [DBG] [ACT] Entering activity: Wordle
+[SIM] open failed: /home/runner/work/Inkwell/Inkwell/sd_g_wordle/.crosspoint/wordle.ans (flags=0x0 errno=2 No such file or directory)
+[SIM] open failed: /home/runner/work/Inkwell/Inkwell/sd_g_wordle/.crosspoint/wordle.res (flags=0x0 errno=2 No such file or directory)
+[146] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[155] [INF] [STACK] Wordle left 2048 bytes free of 16384
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_wordle.bmp
+[4681] [DBG] [WCS] Loaded 1 WiFi credentials from file
+[4681] [DBG] [WCS] Resaving JSON with obfuscated passwords
+[4682] [INF] [AUTO] joined the saved network in 0 ms
+[4682] [INF] [AUTO] clock put right from the network
+[4682] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[4699] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[4718] [DBG] [HTTP] Fetching: https://raw.githubusercontent.com/mfilej/wrdl/main/solutions-era1.txt
+[4718] [DBG] [HTTP] wolfSSL GET: https://raw.githubusercontent.com/mfilej/wrdl/main/solutions-era1.txt (heap 1048576, max block 1048576)
+[4901] [DBG] [HTTP] Fetching: https://raw.githubusercontent.com/mfilej/wrdl/main/solutions.txt
+[4901] [DBG] [HTTP] wolfSSL GET: https://raw.githubusercontent.com/mfilej/wrdl/main/solutions.txt (heap 1048576, max block 1048576)
+[5063] [DBG] [HTTP] Fetching: https://raw.githubusercontent.com/mfilej/wrdl/main/valid.txt
+[5064] [DBG] [HTTP] wolfSSL GET: https://raw.githubusercontent.com/mfilej/wrdl/main/valid.txt (heap 1048576, max block 1048576)
+[5240] [DBG] [HTTP] Fetching: https://www.nytimes.com/svc/wordle/v2/2026-12-10.json
+[5240] [DBG] [HTTP] wolfSSL GET: https://www.nytimes.com/svc/wordle/v2/2026-12-10.json (heap 1048576, max block 1048576)
+[5462] [DBG] [HTTP] Fetching: https://www.nytimes.com/svc/wordle/v2/2026-12-11.json
+[5462] [DBG] [HTTP] wolfSSL GET: https://www.nytimes.com/svc/wordle/v2/2026-12-11.json (heap 1048576, max block 1048576)
+[5561] [INF] [WRDL] puzzles through day 2001
+[5561] [DBG] [LOOP] New max loop duration: 843 ms (activity: 843 ms)
+[5561] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_wordle_1.bmp
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_wordle_2.bmp
+[29384] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_wordle_3.bmp
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_wordle_4.bmp

@@ -1,0 +1,71 @@
+[0] [DBG] [UI] Using Lyra theme
+[0] [INF] [MAIN] Device: xteink_x4_pro
+[0] [INF] [DEVREPORT] on; device 89d16028..; nothing pending
+[0] [DBG] [UI] Using Lyra theme
+[0] [INF] [CLK] RTC clock read: 2026-12-11 16:01
+[SIM] Frontlight: off, brightness=60%, warmth=50%
+[0] [DBG] [LIGHT] Wake policy: boot=0 ui=1 light=0 (saved on=0 restore=1)
+[0] [DBG] [MAIN] Starting Inkwell version dev-simulator
+[103] [DBG] [MAIN] Display initialized
+[SIM] open failed: /home/runner/work/Inkwell/Inkwell/sd_g_mastermind/.fonts (flags=0x0 errno=2 No such file or directory)
+[103] [DBG] [SDREG] Fonts directory not found: /.fonts
+[SIM] open failed: /home/runner/work/Inkwell/Inkwell/sd_g_mastermind/fonts (flags=0x0 errno=2 No such file or directory)
+[103] [DBG] [SDREG] Fonts directory not found: /fonts
+[103] [DBG] [SDREG] Discovery complete: 0 families
+[103] [DBG] [SDFS] SD font system ready (0 families discovered)
+[103] [DBG] [MAIN] Fonts setup
+[103] [DBG] [ACT] Entering activity: Boot
+[104] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[130] [DBG] [ACT] Exiting activity: Boot
+[130] [DBG] [ACT] Entering activity: Home
+[130] [INF] [SHELF] Autostart into MASTERMIND
+[130] [DBG] [ACT] Exiting activity: Home
+[130] [DBG] [ACT] Entering activity: Mastermind
+[131] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[135] [INF] [STACK] Mastermind left 2048 bytes free of 16384
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_mastermind.bmp
+[4689] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_mastermind_1.bmp
+[8790] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_mastermind_2.bmp
+[12885] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_mastermind_3.bmp
+[16983] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_mastermind_4.bmp
+[21080] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_mastermind_5.bmp
+[25188] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_mastermind_6.bmp
+[31784] [DBG] [GFX] Time = 2 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_mastermind_7.bmp
+[35890] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_mastermind_8.bmp
+[39984] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_mastermind_9.bmp
+[44086] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_mastermind_10.bmp
+[48185] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_mastermind_11.bmp
+[54789] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_mastermind_12.bmp
+[58886] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[60004] [DBG] [MEM] Free: 1048576 bytes, Total: 1048576 bytes, Min Free: 1048576 bytes, MaxAlloc: 1048576 bytes
+[60005] [DBG] [MEM] PSRAM: Free: 8388608 bytes, Total: 8388608 bytes, Min Free: 8388608 bytes, MaxAlloc: 8388608 bytes
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_mastermind_13.bmp
+[62989] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_mastermind_14.bmp
+[67081] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_mastermind_15.bmp
+[71187] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_mastermind_16.bmp
+[77781] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_mastermind_17.bmp
+[81890] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_mastermind_18.bmp
+[85981] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_mastermind_19.bmp
+[90082] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_mastermind_20.bmp
+[94192] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_mastermind_21.bmp
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_mastermind_22.bmp

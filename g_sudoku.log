@@ -1,0 +1,47 @@
+[0] [DBG] [UI] Using Lyra theme
+[0] [INF] [MAIN] Device: xteink_x4_pro
+[0] [INF] [DEVREPORT] on; device 89d16028..; nothing pending
+[0] [DBG] [UI] Using Lyra theme
+[0] [INF] [CLK] RTC clock read: 2026-12-11 15:57
+[SIM] Frontlight: off, brightness=60%, warmth=50%
+[0] [DBG] [LIGHT] Wake policy: boot=0 ui=1 light=0 (saved on=0 restore=1)
+[0] [DBG] [MAIN] Starting Inkwell version dev-simulator
+[89] [DBG] [MAIN] Display initialized
+[SIM] open failed: /home/runner/work/Inkwell/Inkwell/sd_g_sudoku/.fonts (flags=0x0 errno=2 No such file or directory)
+[89] [DBG] [SDREG] Fonts directory not found: /.fonts
+[SIM] open failed: /home/runner/work/Inkwell/Inkwell/sd_g_sudoku/fonts (flags=0x0 errno=2 No such file or directory)
+[89] [DBG] [SDREG] Fonts directory not found: /fonts
+[89] [DBG] [SDREG] Discovery complete: 0 families
+[89] [DBG] [SDFS] SD font system ready (0 families discovered)
+[89] [DBG] [MAIN] Fonts setup
+[89] [DBG] [ACT] Entering activity: Boot
+[89] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[110] [DBG] [ACT] Exiting activity: Boot
+[110] [DBG] [ACT] Entering activity: Home
+[110] [INF] [SHELF] Autostart into SUDOKU
+[110] [DBG] [ACT] Exiting activity: Home
+[110] [DBG] [ACT] Entering activity: Sudoku
+[111] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[112] [INF] [STACK] Sudoku left 2048 bytes free of 16384
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_sudoku.bmp
+[4689] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[4727] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_sudoku_1.bmp
+[8782] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_sudoku_2.bmp
+[12889] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_sudoku_3.bmp
+[16986] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_sudoku_4.bmp
+[21083] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_sudoku_5.bmp
+[25183] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_sudoku_6.bmp
+[29288] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_sudoku_7.bmp
+[33383] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_sudoku_8.bmp
+[37492] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_sudoku_9.bmp
+[41588] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_sudoku_10.bmp

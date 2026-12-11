@@ -1,0 +1,54 @@
+[0] [DBG] [UI] Using Lyra theme
+[0] [INF] [MAIN] Device: xteink_x4_pro
+[0] [INF] [DEVREPORT] on; device 89d16028..; nothing pending
+[0] [DBG] [UI] Using Lyra theme
+[0] [INF] [CLK] RTC clock read: 2026-12-11 15:45
+[SIM] Frontlight: off, brightness=60%, warmth=50%
+[0] [DBG] [LIGHT] Wake policy: boot=0 ui=1 light=0 (saved on=0 restore=1)
+[0] [DBG] [MAIN] Starting Inkwell version dev-simulator
+[700] [DBG] [MAIN] Display initialized
+[SIM] open failed: /home/runner/work/Inkwell/Inkwell/sd_g_reloj/.fonts (flags=0x0 errno=2 No such file or directory)
+[700] [DBG] [SDREG] Fonts directory not found: /.fonts
+[SIM] open failed: /home/runner/work/Inkwell/Inkwell/sd_g_reloj/fonts (flags=0x0 errno=2 No such file or directory)
+[700] [DBG] [SDREG] Fonts directory not found: /fonts
+[700] [DBG] [SDREG] Discovery complete: 0 families
+[700] [DBG] [SDFS] SD font system ready (0 families discovered)
+[700] [DBG] [MAIN] Fonts setup
+[700] [DBG] [ACT] Entering activity: Boot
+[700] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[941] [DBG] [ACT] Exiting activity: Boot
+[941] [DBG] [ACT] Entering activity: Home
+[941] [INF] [SHELF] Autostart into RELOJ
+[941] [DBG] [ACT] Exiting activity: Home
+[942] [DBG] [ACT] Entering activity: Clock
+[944] [DBG] [GFX] Time = 2 ms from clearScreen to displayBuffer
+[953] [INF] [STACK] Clock left 2048 bytes free of 16384
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_reloj.bmp
+[4908] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_reloj_1.bmp
+[9005] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_reloj_2.bmp
+[12947] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[12968] [DBG] [WCS] Loaded 1 WiFi credentials from file
+[12968] [DBG] [WCS] Resaving JSON with obfuscated passwords
+[12968] [INF] [AUTO] clock put right from the network
+[12969] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[13110] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_reloj_3.bmp
+[17204] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_reloj_4.bmp
+[21308] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_reloj_5.bmp
+[25403] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_reloj_6.bmp
+[29505] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[30506] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_reloj_7.bmp
+[33606] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_reloj_8.bmp
+[37713] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_reloj_9.bmp
+[41810] [DBG] [GFX] Time = 2 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_reloj_10.bmp
+[45690] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_reloj_11.bmp

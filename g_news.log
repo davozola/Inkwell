@@ -1,0 +1,59 @@
+[0] [DBG] [UI] Using Lyra theme
+[0] [INF] [MAIN] Device: xteink_x4_pro
+[0] [INF] [DEVREPORT] on; device 89d16028..; nothing pending
+[0] [DBG] [UI] Using Lyra theme
+[0] [INF] [CLK] RTC clock read: 2026-12-11 15:49
+[SIM] Frontlight: off, brightness=60%, warmth=50%
+[0] [DBG] [LIGHT] Wake policy: boot=0 ui=1 light=0 (saved on=0 restore=1)
+[0] [DBG] [MAIN] Starting Inkwell version dev-simulator
+[57] [DBG] [MAIN] Display initialized
+[SIM] open failed: /home/runner/work/Inkwell/Inkwell/sd_g_news/.fonts (flags=0x0 errno=2 No such file or directory)
+[57] [DBG] [SDREG] Fonts directory not found: /.fonts
+[SIM] open failed: /home/runner/work/Inkwell/Inkwell/sd_g_news/fonts (flags=0x0 errno=2 No such file or directory)
+[57] [DBG] [SDREG] Fonts directory not found: /fonts
+[57] [DBG] [SDREG] Discovery complete: 0 families
+[57] [DBG] [SDFS] SD font system ready (0 families discovered)
+[57] [DBG] [MAIN] Fonts setup
+[57] [DBG] [ACT] Entering activity: Boot
+[57] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[75] [DBG] [ACT] Exiting activity: Boot
+[75] [DBG] [ACT] Entering activity: Home
+[75] [INF] [SHELF] Autostart into NEWS
+[75] [DBG] [ACT] Exiting activity: Home
+[75] [DBG] [ACT] Entering activity: News
+[76] [DBG] [WCS] Loaded 1 WiFi credentials from file
+[76] [DBG] [WCS] Resaving JSON with obfuscated passwords
+[76] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[77] [INF] [STACK] News left 2048 bytes free of 16384
+[93] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[111] [INF] [AUTO] clock put right from the network
+[111] [DBG] [HTTP] Fetching: https://news.kagi.com/api/batches/latest/categories
+[111] [DBG] [HTTP] wolfSSL GET: https://news.kagi.com/api/batches/latest/categories (heap 1048576, max block 1048576)
+[291] [DBG] [HTTP] Fetching: https://news.kagi.com/api/batches/latest/categories/10dcdacd-6eca-4c68-a959-9d99f26df9c9/stories?limit=10
+[291] [DBG] [HTTP] wolfSSL GET: https://news.kagi.com/api/batches/latest/categories/10dcdacd-6eca-4c68-a959-9d99f26df9c9/stories?limit=10 (heap 1048576, max block 1048576)
+[504] [INF] [NEWS] world: 8 kept of 8 read, try 1, heap 1048576
+[504] [DBG] [HTTP] Fetching: https://news.kagi.com/api/batches/latest/categories/63a055c0-1d3c-4322-bf92-d76392d21db6/stories?limit=10
+[504] [DBG] [HTTP] wolfSSL GET: https://news.kagi.com/api/batches/latest/categories/63a055c0-1d3c-4322-bf92-d76392d21db6/stories?limit=10 (heap 1048576, max block 1048576)
+[748] [INF] [NEWS] business: 8 kept of 9 read, try 1, heap 1048576
+[748] [DBG] [HTTP] Fetching: https://news.kagi.com/api/batches/latest/categories/d7528045-ba2a-4cb5-a399-b746506ca4ed/stories?limit=10
+[748] [DBG] [HTTP] wolfSSL GET: https://news.kagi.com/api/batches/latest/categories/d7528045-ba2a-4cb5-a399-b746506ca4ed/stories?limit=10 (heap 1048576, max block 1048576)
+[1029] [INF] [NEWS] tech: 8 kept of 9 read, try 1, heap 1048576
+[1029] [DBG] [HTTP] Fetching: https://news.kagi.com/api/batches/latest/categories/98fdcaf9-5dee-4cba-992c-b7b4b5e5c14c/stories?limit=10
+[1029] [DBG] [HTTP] wolfSSL GET: https://news.kagi.com/api/batches/latest/categories/98fdcaf9-5dee-4cba-992c-b7b4b5e5c14c/stories?limit=10 (heap 1048576, max block 1048576)
+[1253] [INF] [NEWS] ai: 7 kept of 10 read, try 1, heap 1048576
+[1253] [DBG] [HTTP] Fetching: https://news.kagi.com/api/batches/latest/categories/e7c20531-155f-45df-9a57-71c7fd443d44/stories?limit=10
+[1253] [DBG] [HTTP] wolfSSL GET: https://news.kagi.com/api/batches/latest/categories/e7c20531-155f-45df-9a57-71c7fd443d44/stories?limit=10 (heap 1048576, max block 1048576)
+[1466] [INF] [NEWS] science: 8 kept of 8 read, try 1, heap 1048576
+[1466] [DBG] [LOOP] New max loop duration: 1355 ms (activity: 1355 ms)
+[1488] [INF] [NEWS] 39 stories. 1078 KB in 1 s. Lowest free memory 1024 KB.
+[1489] [INF] [NEWS] fetch ended with no notice: Today's edition is on the card. Kagi News, 11 DEC. 39 stories. 1078 KB in 1 s. Lowest free memory 1024 KB.
+[1492] [DBG] [GFX] Time = 3 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_news.bmp
+[6710] [DBG] [GFX] Time = 23 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_news_1.bmp
+[60024] [DBG] [MEM] Free: 1048576 bytes, Total: 1048576 bytes, Min Free: 1048576 bytes, MaxAlloc: 1048576 bytes
+[60024] [DBG] [MEM] PSRAM: Free: 8388608 bytes, Total: 8388608 bytes, Min Free: 8388608 bytes, MaxAlloc: 8388608 bytes
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_news_2.bmp
+[71388] [DBG] [GFX] Time = 7 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_news_3.bmp
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_news_4.bmp

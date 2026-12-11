@@ -1,0 +1,58 @@
+[0] [DBG] [UI] Using Lyra theme
+[0] [INF] [MAIN] Device: xteink_x4_pro
+[0] [INF] [DEVREPORT] on; device 89d16028..; nothing pending
+[0] [DBG] [UI] Using Lyra theme
+[0] [INF] [CLK] RTC clock read: 2026-12-11 15:54
+[SIM] Frontlight: off, brightness=60%, warmth=50%
+[0] [DBG] [LIGHT] Wake policy: boot=0 ui=1 light=0 (saved on=0 restore=1)
+[0] [DBG] [MAIN] Starting Inkwell version dev-simulator
+[70] [DBG] [MAIN] Display initialized
+[SIM] open failed: /home/runner/work/Inkwell/Inkwell/sd_g_rss/.fonts (flags=0x0 errno=2 No such file or directory)
+[71] [DBG] [SDREG] Fonts directory not found: /.fonts
+[SIM] open failed: /home/runner/work/Inkwell/Inkwell/sd_g_rss/fonts (flags=0x0 errno=2 No such file or directory)
+[71] [DBG] [SDREG] Fonts directory not found: /fonts
+[71] [DBG] [SDREG] Discovery complete: 0 families
+[71] [DBG] [SDFS] SD font system ready (0 families discovered)
+[71] [DBG] [MAIN] Fonts setup
+[71] [DBG] [ACT] Entering activity: Boot
+[71] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[90] [DBG] [ACT] Exiting activity: Boot
+[90] [DBG] [ACT] Entering activity: Home
+[90] [INF] [SHELF] Autostart into RSS
+[90] [DBG] [ACT] Exiting activity: Home
+[90] [DBG] [ACT] Entering activity: Rss
+[SIM] open failed: /home/runner/work/Inkwell/Inkwell/sd_g_rss/.crosspoint/rss/saved/saved.tsv (flags=0x0 errno=2 No such file or directory)
+[90] [INF] [RSS] opened: 3 feeds, 0 posts, 0 read, 0 saved
+[91] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[92] [INF] [STACK] Rss left 2048 bytes free of 16384
+[108] [DBG] [ACT] Pushed to activity stack, new size = 1
+[108] [DBG] [ACT] Entering activity: WifiSelection
+[108] [DBG] [WCS] Loaded 1 WiFi credentials from file
+[108] [DBG] [WCS] Resaving JSON with obfuscated passwords
+[109] [DBG] [WIFI] Attempting saved network: Inkwell
+[209] [DBG] [LOOP] New max loop duration: 101 ms (activity: 101 ms)
+[209] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[226] [DBG] [WIFI] Connected BSSID: 02:00:00:00:00:02, channel: 1, RSSI: -45 dBm
+[227] [DBG] [WIFI] Connected with saved/open credentials, completing immediately
+[227] [DBG] [ACT] Exiting activity: WifiSelection
+[227] [DBG] [WIFI] Free heap at onExit start: 1048576 bytes
+[227] [DBG] [WIFI] Deleting WiFi scan...
+[227] [DBG] [WIFI] Free heap after scanDelete: 1048576 bytes
+[227] [DBG] [WIFI] Free heap at onExit end: 1048576 bytes
+[227] [DBG] [ACT] Popped from activity stack, new size = 0
+[227] [DBG] [ACT] Handling result for popped activity
+[227] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[244] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[521] [INF] [RSS] https://daringfireball.net/feeds/main: feed, 25 items, 20 kept, 170944 bytes, 276ms, status 200
+[524] [DBG] [GFX] Time = 3 ms from clearScreen to displayBuffer
+[843] [INF] [RSS] https://feeds.kottke.org/main: feed, 25 items, 20 kept, 140284 bytes, 318ms, status 200
+[843] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[980] [INF] [RSS] https://www.theverge.com/rss/index.xml: feed, 10 items, 10 kept, 34288 bytes, 135ms, status 200
+[980] [INF] [RSS] refresh: 3 of 3 feeds read, 0 failed
+[982] [DBG] [LOOP] New max loop duration: 739 ms (activity: 739 ms)
+[985] [DBG] [GFX] Time = 3 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_rss.bmp
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_rss_1.bmp
+[34293] [DBG] [GFX] Time = 5 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_rss_2.bmp
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_rss_3.bmp

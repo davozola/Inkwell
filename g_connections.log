@@ -1,0 +1,43 @@
+[0] [DBG] [UI] Using Lyra theme
+[0] [INF] [MAIN] Device: xteink_x4_pro
+[0] [INF] [DEVREPORT] on; device 89d16028..; nothing pending
+[0] [DBG] [UI] Using Lyra theme
+[0] [INF] [CLK] RTC clock read: 2026-12-11 16:06
+[SIM] Frontlight: off, brightness=60%, warmth=50%
+[0] [DBG] [LIGHT] Wake policy: boot=0 ui=1 light=0 (saved on=0 restore=1)
+[0] [DBG] [MAIN] Starting Inkwell version dev-simulator
+[73] [DBG] [MAIN] Display initialized
+[SIM] open failed: /home/runner/work/Inkwell/Inkwell/sd_g_connections/.fonts (flags=0x0 errno=2 No such file or directory)
+[73] [DBG] [SDREG] Fonts directory not found: /.fonts
+[SIM] open failed: /home/runner/work/Inkwell/Inkwell/sd_g_connections/fonts (flags=0x0 errno=2 No such file or directory)
+[73] [DBG] [SDREG] Fonts directory not found: /fonts
+[73] [DBG] [SDREG] Discovery complete: 0 families
+[73] [DBG] [SDFS] SD font system ready (0 families discovered)
+[73] [DBG] [MAIN] Fonts setup
+[73] [DBG] [ACT] Entering activity: Boot
+[73] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[94] [DBG] [ACT] Exiting activity: Boot
+[94] [DBG] [ACT] Entering activity: Home
+[94] [INF] [SHELF] Autostart into CONNECTIONS
+[94] [DBG] [ACT] Exiting activity: Home
+[94] [DBG] [ACT] Entering activity: Connections
+[95] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[96] [INF] [STACK] Connections left 2048 bytes free of 16384
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_connections.bmp
+[4686] [DBG] [WCS] Loaded 1 WiFi credentials from file
+[4686] [DBG] [WCS] Resaving JSON with obfuscated passwords
+[4687] [INF] [AUTO] joined the saved network in 0 ms
+[4687] [INF] [AUTO] clock put right from the network
+[4687] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[4706] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[4735] [DBG] [HTTP] Fetching: https://raw.githubusercontent.com/Eyefyre/NYT-Connections-Answers/main/connections.json
+[4735] [DBG] [HTTP] wolfSSL GET: https://raw.githubusercontent.com/Eyefyre/NYT-Connections-Answers/main/connections.json (heap 1048576, max block 1048576)
+[5092] [DBG] [LOOP] New max loop duration: 358 ms (activity: 358 ms)
+[5092] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_connections_1.bmp
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_connections_2.bmp
+[SIM] open failed: /home/runner/work/Inkwell/Inkwell/sd_g_connections/.crosspoint/connections.res (flags=0x0 errno=2 No such file or directory)
+[29391] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_connections_3.bmp
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_connections_4.bmp
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_connections_5.bmp
