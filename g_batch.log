@@ -1,0 +1,52 @@
+[0] [DBG] [UI] Using Lyra theme
+[0] [INF] [MAIN] Device: xteink_x4_pro
+[0] [INF] [DEVREPORT] on; device 89d16028..; nothing pending
+[0] [DBG] [UI] Using Lyra theme
+[0] [INF] [CLK] RTC clock read: 2026-12-28 13:33
+[SIM] Frontlight: off, brightness=60%, warmth=50%
+[0] [DBG] [LIGHT] Wake policy: boot=0 ui=1 light=0 (saved on=0 restore=1)
+[0] [DBG] [MAIN] Starting Inkwell version dev-simulator
+[65] [DBG] [MAIN] Display initialized
+[SIM] open failed: /home/runner/work/Inkwell/Inkwell/sd_g_batch/.fonts (flags=0x0 errno=2 No such file or directory)
+[65] [DBG] [SDREG] Fonts directory not found: /.fonts
+[SIM] open failed: /home/runner/work/Inkwell/Inkwell/sd_g_batch/fonts (flags=0x0 errno=2 No such file or directory)
+[65] [DBG] [SDREG] Fonts directory not found: /fonts
+[65] [DBG] [SDREG] Discovery complete: 0 families
+[65] [DBG] [SDFS] SD font system ready (0 families discovered)
+[65] [DBG] [MAIN] Fonts setup
+[65] [DBG] [ACT] Entering activity: Boot
+[66] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[83] [DBG] [ACT] Exiting activity: Boot
+[83] [DBG] [ACT] Entering activity: Home
+[83] [INF] [SHELF] Autostart into THE BATCH
+[83] [DBG] [ACT] Exiting activity: Home
+[83] [DBG] [ACT] Entering activity: Batch
+[83] [DBG] [WCS] Loaded 1 WiFi credentials from file
+[83] [DBG] [WCS] Resaving JSON with obfuscated passwords
+[84] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[85] [INF] [STACK] Batch left 2048 bytes free of 16384
+[102] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[120] [INF] [AUTO] clock put right from the network
+[120] [DBG] [HTTP] Downloading: https://r.jina.ai/https://www.deeplearning.ai/the-batch/ -> /.crosspoint/batch/answer.tmp
+[121] [DBG] [HTTP] wolfSSL GET: https://r.jina.ai/https://www.deeplearning.ai/the-batch/ (heap 1048576, max block 1048576)
+[483] [DBG] [HTTP] Downloaded 11405 bytes
+[484] [DBG] [HTTP] Downloading: https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_the_batch.xml -> /.crosspoint/batch/answer.tmp
+[484] [DBG] [HTTP] wolfSSL GET: https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_the_batch.xml (heap 1048576, max block 1048576)
+[555] [DBG] [HTTP] Downloaded 239639 bytes
+[560] [DBG] [LOOP] New max loop duration: 440 ms (activity: 440 ms)
+[560] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_batch.bmp
+[20689] [DBG] [WCS] Loaded 1 WiFi credentials from file
+[20689] [INF] [AUTO] joined the saved network in 0 ms
+[20690] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[20708] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[20726] [DBG] [HTTP] Downloading: https://r.jina.ai/https://www.deeplearning.ai/the-batch/issue-382/ -> /.crosspoint/batch/answer.tmp
+[20726] [DBG] [HTTP] wolfSSL GET: https://r.jina.ai/https://www.deeplearning.ai/the-batch/issue-382/ (heap 1048576, max block 1048576)
+[25771] [DBG] [HTTP] Downloaded 31405 bytes
+[25775] [DBG] [LOOP] New max loop duration: 5049 ms (activity: 5049 ms)
+[25776] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_batch_1.bmp
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_batch_2.bmp
+[40392] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_batch_3.bmp
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_batch_4.bmp

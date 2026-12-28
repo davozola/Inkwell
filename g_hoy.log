@@ -1,0 +1,87 @@
+[0] [DBG] [UI] Using Lyra theme
+[0] [INF] [MAIN] Device: xteink_x4_pro
+[0] [INF] [DEVREPORT] on; device 89d16028..; nothing pending
+[0] [DBG] [UI] Using Lyra theme
+[0] [INF] [CLK] RTC clock read: 2026-12-28 13:27
+[SIM] Frontlight: off, brightness=60%, warmth=50%
+[0] [DBG] [LIGHT] Wake policy: boot=0 ui=1 light=0 (saved on=0 restore=1)
+[0] [DBG] [MAIN] Starting Inkwell version dev-simulator
+[69] [DBG] [MAIN] Display initialized
+[SIM] open failed: /home/runner/work/Inkwell/Inkwell/sd_g_hoy/.fonts (flags=0x0 errno=2 No such file or directory)
+[69] [DBG] [SDREG] Fonts directory not found: /.fonts
+[SIM] open failed: /home/runner/work/Inkwell/Inkwell/sd_g_hoy/fonts (flags=0x0 errno=2 No such file or directory)
+[69] [DBG] [SDREG] Fonts directory not found: /fonts
+[69] [DBG] [SDREG] Discovery complete: 0 families
+[69] [DBG] [SDFS] SD font system ready (0 families discovered)
+[69] [DBG] [MAIN] Fonts setup
+[69] [DBG] [ACT] Entering activity: Boot
+[69] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[87] [DBG] [ACT] Exiting activity: Boot
+[87] [DBG] [ACT] Entering activity: Home
+[87] [INF] [SHELF] Autostart into HOY
+[87] [DBG] [ACT] Exiting activity: Home
+[87] [DBG] [ACT] Entering activity: Today
+[88] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[90] [INF] [STACK] Today left 2048 bytes free of 16384
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_hoy.bmp
+[8680] [DBG] [WCS] Loaded 1 WiFi credentials from file
+[8680] [DBG] [WCS] Resaving JSON with obfuscated passwords
+[8681] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[8699] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[8718] [DBG] [HTTP] Fetching: https://api.open-meteo.com/v1/forecast?latitude=41.3888&longitude=2.1590&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day,wind_direction_10m,cloud_cover&hourly=temperature_2m[8718] [DBG] [HTTP] wolfSSL GET: https://api.open-meteo.com/v1/forecast?latitude=41.3888&longitude=2.1590&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day,wind_direction_10m,cloud_cover&hourly=temperature[8955] [DBG] [HTTP] Fetching: https://marine-api.open-meteo.com/v1/marine?latitude=41.3888&longitude=2.1590&current=wave_height&hourly=wave_height,wave_direction,wave_period,wind_wave_height,swell_wave_height,swell_wave_direction,swell_wave_period,sea_sur[8955] [DBG] [HTTP] wolfSSL GET: https://marine-api.open-meteo.com/v1/marine?latitude=41.3888&longitude=2.1590&current=wave_height&hourly=wave_height,wave_direction,wave_period,wind_wave_height,swell_wave_height,swell_wave_direction,swell_wave_period,sea_[9462] [DBG] [HTTP] Fetching: https://api.open-meteo.com/v1/forecast?latitude=41.3888&longitude=2.1590&current=wind_speed_10m&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m&wind_speed_unit=kn&cell_selection=sea&models=ecmwf_ifs&timezone=auto&fore[9462] [DBG] [HTTP] wolfSSL GET: https://api.open-meteo.com/v1/forecast?latitude=41.3888&longitude=2.1590&current=wind_speed_10m&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m&wind_speed_unit=kn&cell_selection=sea&models=ecmwf_ifs&timezone=auto&f[9665] [INF] [MKTS] 0 of 3 histories kept from an earlier round
+[9665] [DBG] [HTTP] Downloading: https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400 -> /.crosspoint/markets/answer.tmp
+[9665] [DBG] [HTTP] wolfSSL GET: https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400 (heap 1048576, max block 1048576)
+[9755] [DBG] [HTTP] Downloaded 21493 bytes
+[9755] [DBG] [HTTP] Downloading: https://api.exchange.coinbase.com/products/BTC-USD/stats -> /.crosspoint/markets/answer.tmp
+[9755] [DBG] [HTTP] wolfSSL GET: https://api.exchange.coinbase.com/products/BTC-USD/stats (heap 1048576, max block 1048576)
+[9806] [DBG] [HTTP] Downloaded 197 bytes
+[9806] [DBG] [HTTP] Downloading: https://ts-api.cnbc.com/harmony/app/bars/.SPX/1D/20251213000000/20261230000000/adjusted/EST5EDT.json -> /.crosspoint/markets/answer.tmp
+[9806] [DBG] [HTTP] wolfSSL GET: https://ts-api.cnbc.com/harmony/app/bars/.SPX/1D/20251213000000/20261230000000/adjusted/EST5EDT.json (heap 1048576, max block 1048576)
+[10269] [DBG] [HTTP] Downloaded 39327 bytes
+[10270] [DBG] [HTTP] Downloading: https://ts-api.cnbc.com/harmony/app/bars/.IXIC/1D/20251213000000/20261230000000/adjusted/EST5EDT.json -> /.crosspoint/markets/answer.tmp
+[10270] [DBG] [HTTP] wolfSSL GET: https://ts-api.cnbc.com/harmony/app/bars/.IXIC/1D/20251213000000/20261230000000/adjusted/EST5EDT.json (heap 1048576, max block 1048576)
+[10590] [DBG] [HTTP] Downloaded 42682 bytes
+[10591] [DBG] [HTTP] Downloading: https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=.SPX%7C.IXIC&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json -> /.crosspoint/markets/answer.tmp
+[10591] [DBG] [HTTP] wolfSSL GET: https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=.SPX%7C.IXIC&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json (heap 1048576, max block 1048576)
+[10820] [DBG] [HTTP] Downloaded 1626 bytes
+[10822] [DBG] [HTTP] Downloading: https://en.wikipedia.org/api/rest_v1/feed/onthisday/selected/12/28 -> /.crosspoint/efemerides-en/answer.tmp
+[10822] [DBG] [HTTP] wolfSSL GET: https://en.wikipedia.org/api/rest_v1/feed/onthisday/selected/12/28 (heap 1048576, max block 1048576)
+[10926] [DBG] [HTTP] Downloaded 178848 bytes
+[10927] [DBG] [HTTP] Downloading: https://en.wikipedia.org/api/rest_v1/feed/onthisday/events/12/28 -> /.crosspoint/efemerides-en/answer.tmp
+[10927] [DBG] [HTTP] wolfSSL GET: https://en.wikipedia.org/api/rest_v1/feed/onthisday/events/12/28 (heap 1048576, max block 1048576)
+[11036] [DBG] [HTTP] Downloaded 377168 bytes
+[11039] [DBG] [LOOP] New max loop duration: 2321 ms (activity: 2321 ms)
+[11041] [DBG] [GFX] Time = 2 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_hoy_1.bmp
+[33645] [DBG] [GFX] Time = 2 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_hoy_2.bmp
+[38613] [DBG] [GFX] Time = 2 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_hoy_3.bmp
+[42717] [DBG] [GFX] Time = 10 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_hoy_4.bmp
+[46811] [DBG] [GFX] Time = 8 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_hoy_5.bmp
+[50918] [DBG] [GFX] Time = 8 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_hoy_6.bmp
+[55014] [DBG] [GFX] Time = 8 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_hoy_7.bmp
+[59105] [ERR] [GFX] !! Outside range (480, 384) -> (384, -1)
+[59105] [ERR] [GFX] !! Outside range (480, 396) -> (396, -1)
+[59105] [ERR] [GFX] !! Outside range (480, 412) -> (412, -1)
+[59105] [ERR] [GFX] !! Outside range (480, 421) -> (421, -1)
+[59105] [ERR] [GFX] !! Outside range (480, 434) -> (434, -1)
+[59105] [ERR] [GFX] !! Outside range (480, 435) -> (435, -1)
+[59105] [ERR] [GFX] !! Outside range (480, 446) -> (446, -1)
+[59105] [ERR] [GFX] !! Outside range (480, 447) -> (447, -1)
+[59105] [ERR] [GFX] !! Outside range (480, 464) -> (464, -1)
+[59105] [ERR] [GFX] !! Outside range (480, 465) -> (465, -1)
+[59109] [DBG] [GFX] Time = 7 ms from clearScreen to displayBuffer
+[60002] [DBG] [MEM] Free: 1048576 bytes, Total: 1048576 bytes, Min Free: 1048576 bytes, MaxAlloc: 1048576 bytes
+[60002] [DBG] [MEM] PSRAM: Free: 8388608 bytes, Total: 8388608 bytes, Min Free: 8388608 bytes, MaxAlloc: 8388608 bytes
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_hoy_8.bmp
+[63215] [DBG] [GFX] Time = 6 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_hoy_9.bmp
+[67313] [DBG] [GFX] Time = 8 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_hoy_10.bmp
+[71411] [DBG] [GFX] Time = 9 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_hoy_11.bmp

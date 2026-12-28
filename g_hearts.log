@@ -1,0 +1,32 @@
+[0] [DBG] [UI] Using Lyra theme
+[0] [INF] [MAIN] Device: xteink_x4_pro
+[0] [INF] [DEVREPORT] on; device 89d16028..; nothing pending
+[0] [DBG] [UI] Using Lyra theme
+[0] [INF] [CLK] RTC clock read: 2026-12-28 13:46
+[SIM] Frontlight: off, brightness=60%, warmth=50%
+[0] [DBG] [LIGHT] Wake policy: boot=0 ui=1 light=0 (saved on=0 restore=1)
+[0] [DBG] [MAIN] Starting Inkwell version dev-simulator
+[70] [DBG] [MAIN] Display initialized
+[SIM] open failed: /home/runner/work/Inkwell/Inkwell/sd_g_hearts/.fonts (flags=0x0 errno=2 No such file or directory)
+[70] [DBG] [SDREG] Fonts directory not found: /.fonts
+[SIM] open failed: /home/runner/work/Inkwell/Inkwell/sd_g_hearts/fonts (flags=0x0 errno=2 No such file or directory)
+[70] [DBG] [SDREG] Fonts directory not found: /fonts
+[70] [DBG] [SDREG] Discovery complete: 0 families
+[70] [DBG] [SDFS] SD font system ready (0 families discovered)
+[70] [DBG] [MAIN] Fonts setup
+[70] [DBG] [ACT] Entering activity: Boot
+[71] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[89] [DBG] [ACT] Exiting activity: Boot
+[89] [DBG] [ACT] Entering activity: Home
+[89] [INF] [SHELF] Autostart into HEARTS
+[89] [DBG] [ACT] Exiting activity: Home
+[SIM] open failed: /home/runner/work/Inkwell/Inkwell/sd_g_hearts/.crosspoint/hearts.skill (flags=0x0 errno=2 No such file or directory)
+[SIM] open failed: /home/runner/work/Inkwell/Inkwell/sd_g_hearts/.crosspoint/hearts.sav (flags=0x0 errno=2 No such file or directory)
+[SIM] open failed: /home/runner/work/Inkwell/Inkwell/sd_g_hearts/.crosspoint/hearts.res (flags=0x0 errno=2 No such file or directory)
+[90] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[92] [INF] [STACK] Hearts left 2048 bytes free of 16384
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_hearts.bmp
+[4688] [DBG] [HEARTS] tap (83,89) view=0 -> action=0 value=0
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_hearts_1.bmp
+[8788] [DBG] [HEARTS] tap (717,389) view=0 -> action=0 value=0
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_hearts_2.bmp

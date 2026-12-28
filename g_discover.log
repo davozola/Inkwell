@@ -1,0 +1,44 @@
+[0] [DBG] [UI] Using Lyra theme
+[0] [INF] [MAIN] Device: xteink_x4_pro
+[0] [INF] [DEVREPORT] on; device 89d16028..; nothing pending
+[0] [DBG] [UI] Using Lyra theme
+[0] [INF] [CLK] RTC clock read: 2026-12-28 13:35
+[SIM] Frontlight: off, brightness=60%, warmth=50%
+[0] [DBG] [LIGHT] Wake policy: boot=0 ui=1 light=0 (saved on=0 restore=1)
+[0] [DBG] [MAIN] Starting Inkwell version dev-simulator
+[65] [DBG] [MAIN] Display initialized
+[SIM] open failed: /home/runner/work/Inkwell/Inkwell/sd_g_discover/.fonts (flags=0x0 errno=2 No such file or directory)
+[65] [DBG] [SDREG] Fonts directory not found: /.fonts
+[SIM] open failed: /home/runner/work/Inkwell/Inkwell/sd_g_discover/fonts (flags=0x0 errno=2 No such file or directory)
+[65] [DBG] [SDREG] Fonts directory not found: /fonts
+[65] [DBG] [SDREG] Discovery complete: 0 families
+[65] [DBG] [SDFS] SD font system ready (0 families discovered)
+[65] [DBG] [MAIN] Fonts setup
+[65] [DBG] [ACT] Entering activity: Boot
+[66] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[83] [DBG] [ACT] Exiting activity: Boot
+[83] [DBG] [ACT] Entering activity: Home
+[83] [INF] [SHELF] Autostart into DISCOVER
+[83] [DBG] [ACT] Exiting activity: Home
+[83] [DBG] [ACT] Entering activity: Discover
+[84] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[85] [INF] [STACK] Discover left 2048 bytes free of 16384
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_discover.bmp
+[6689] [DBG] [WCS] Loaded 1 WiFi credentials from file
+[6689] [DBG] [WCS] Resaving JSON with obfuscated passwords
+[6690] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[6708] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[6726] [INF] [AUTO] clock put right from the network
+[6726] [DBG] [HTTP] Downloading: https://api.github.com/search/repositories?q=stars:%3E=50+created:%3E=2026-10-29+pushed:%3E=2026-12-21&sort=stars&order=desc&per_page=20 -> /.crosspoint/discover/answer.tmp
+[6726] [DBG] [HTTP] wolfSSL GET: https://api.github.com/search/repositories?q=stars:%3E=50+created:%3E=2026-10-29+pushed:%3E=2026-12-21&sort=stars&order=desc&per_page=20 (heap 1048576, max block 1048576)
+[7388] [DBG] [HTTP] Downloaded 108631 bytes
+[7390] [DBG] [HTTP] Downloading: https://api.github.com/search/repositories?q=stars:%3E=50+created:%3E=2026-10-29+pushed:%3E=2026-12-21&sort=stars&order=desc&per_page=20&page=2 -> /.crosspoint/discover/answer.tmp
+[7391] [DBG] [HTTP] wolfSSL GET: https://api.github.com/search/repositories?q=stars:%3E=50+created:%3E=2026-10-29+pushed:%3E=2026-12-21&sort=stars&order=desc&per_page=20&page=2 (heap 1048576, max block 1048576)
+[8004] [DBG] [HTTP] Downloaded 110506 bytes
+[8007] [DBG] [LOOP] New max loop duration: 1281 ms (activity: 1281 ms)
+[8008] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_discover_1.bmp
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_discover_2.bmp
+[36390] [DBG] [GFX] Time = 1 ms from clearScreen to displayBuffer
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_discover_3.bmp
+[SIM] Saved screenshot: /home/runner/work/Inkwell/Inkwell/shots/g_discover_4.bmp
